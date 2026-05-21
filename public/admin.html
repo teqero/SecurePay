@@ -1,0 +1,4402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - SecurePay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e'
+                        },
+                        secondary: {
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Fallback CSS caso Tailwind não carregue */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f9fafb;
+        }
+        
+        .header {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo i {
+            color: white;
+            font-size: 18px;
+        }
+        
+        .header-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #111827;
+            margin: 0;
+        }
+        
+        .header-subtitle {
+            font-size: 14px;
+            color: #6b7280;
+            margin: 0;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .notification-btn {
+            position: relative;
+            padding: 8px;
+            color: #6b7280;
+            background: none;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .notification-btn:hover {
+            background-color: #f3f4f6;
+            color: #374151;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            min-width: 18px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: .5;
+            }
+        }
+        
+        .notification-btn:hover {
+            color: #374151;
+        }
+        
+        .notification-dot {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 12px;
+            height: 12px;
+            background: #ef4444;
+            border-radius: 50%;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .user-details {
+            text-align: right;
+        }
+        
+        .user-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #111827;
+            margin: 0;
+        }
+        
+        .user-role {
+            font-size: 14px;
+            color: #6b7280;
+            margin: 0;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #d1d5db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .user-avatar i {
+            color: #6b7280;
+        }
+        
+        .nav {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .nav-content {
+            padding: 12px 24px;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 32px;
+        }
+        
+        .tab-btn {
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b7280;
+            background: none;
+            border: none;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        
+        .tab-btn:hover {
+            color: #374151;
+        }
+        
+        .tab-btn.active {
+            color: #0ea5e9 !important;
+            border-bottom-color: #0ea5e9 !important;
+            background-color: rgba(14, 165, 233, 0.1);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content:not(.hidden) {
+            display: block;
+        }
+        
+        .tab-btn {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tab-btn:hover {
+            color: #0ea5e9;
+            background-color: rgba(14, 165, 233, 0.05);
+        }
+        
+        .main-content {
+            padding: 24px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .stat-info h3 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b7280;
+            margin: 0 0 8px 0;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #111827;
+            margin: 0 0 4px 0;
+        }
+        
+        .stat-change {
+            font-size: 14px;
+            color: #10b981;
+            margin: 0;
+        }
+        
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .stat-icon.blue {
+            background: #dbeafe;
+        }
+        
+        .stat-icon.blue i {
+            color: #2563eb;
+            font-size: 20px;
+        }
+        
+        .stat-icon.green {
+            background: #d1fae5;
+        }
+        
+        .stat-icon.green i {
+            color: #059669;
+            font-size: 20px;
+        }
+        
+        .stat-icon.purple {
+            background: #f3e8ff;
+        }
+        
+        .stat-icon.purple i {
+            color: #7c3aed;
+            font-size: 20px;
+        }
+        
+        .stat-icon.orange {
+            background: #fed7aa;
+        }
+        
+        .stat-icon.orange i {
+            color: #ea580c;
+            font-size: 20px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 24px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+            margin: 0;
+        }
+        
+        .card-action {
+            color: #0ea5e9;
+            font-weight: 500;
+            text-decoration: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .card-action:hover {
+            color: #0284c7;
+        }
+        
+        .card-content {
+            padding: 24px;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .activity-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .activity-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .activity-dot.green {
+            background: #10b981;
+        }
+        
+        .activity-dot.blue {
+            background: #3b82f6;
+        }
+        
+        .activity-dot.yellow {
+            background: #f59e0b;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #111827;
+            margin: 0 0 2px 0;
+        }
+        
+        .activity-desc {
+            font-size: 12px;
+            color: #6b7280;
+            margin: 0;
+        }
+        
+        .activity-time {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+        
+        .escrow-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: #faf5ff;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        
+        .escrow-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .escrow-info h4 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #111827;
+            margin: 0 0 2px 0;
+        }
+        
+        .escrow-info p {
+            font-size: 12px;
+            color: #6b7280;
+            margin: 0;
+        }
+        
+        .escrow-right {
+            text-align: right;
+        }
+        
+        .escrow-amount {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+            margin: 0 0 4px 0;
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status-completed {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-failed {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .status-processing {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .status-escrow {
+            background-color: #f3e8ff;
+            color: #7c3aed;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table thead {
+            background: #f9fafb;
+        }
+        
+        .data-table th {
+            padding: 12px 24px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 500;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .data-table td {
+            padding: 16px 24px;
+            font-size: 14px;
+            color: #111827;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .data-table tbody tr:hover {
+            background: #f9fafb;
+        }
+        
+        .table-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: #0ea5e9;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0284c7;
+        }
+        
+        .btn-green {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-green:hover {
+            background: #059669;
+        }
+        
+        .btn-blue {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .btn-blue:hover {
+            background: #2563eb;
+        }
+        
+        .btn-text {
+            background: none;
+            color: #0ea5e9;
+            padding: 0;
+        }
+        
+        .btn-text:hover {
+            color: #0284c7;
+        }
+        
+        .btn-danger {
+            background: none;
+            color: #dc2626;
+            padding: 0;
+        }
+        
+        .btn-danger:hover {
+            color: #b91c1c;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+        
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 24px;
+        }
+        
+        .delivery-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            background: #f9fafb;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        
+        .delivery-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .delivery-info h4 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #111827;
+            margin: 0 0 2px 0;
+        }
+        
+        .delivery-info p {
+            font-size: 12px;
+            color: #6b7280;
+            margin: 0;
+        }
+        
+        .delivery-right {
+            text-align: right;
+        }
+        
+        .delivery-fee {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+            margin: 0 0 2px 0;
+        }
+        
+        .delivery-fee-desc {
+            font-size: 12px;
+            color: #6b7280;
+            margin: 0;
+        }
+        
+        .pending-delivery {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        
+        .pending-delivery.yellow {
+            background: #fef3c7;
+        }
+        
+        .pending-delivery.blue {
+            background: #dbeafe;
+        }
+        
+        .pending-delivery:last-child {
+            margin-bottom: 0;
+        }
+        
+        .payment-status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        
+        .payment-status:last-child {
+            margin-bottom: 0;
+        }
+        
+        .payment-status-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        
+        .payment-status-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .payment-status-label {
+            font-size: 14px;
+            color: #6b7280;
+        }
+        
+        .payment-status-value {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .payment-status-value.active {
+            color: #10b981;
+        }
+        
+        .payment-divider {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 16px;
+            margin-top: 16px;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .service-status {
+            margin-bottom: 16px;
+        }
+        
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+        
+        .form-input[type="password"] {
+            font-family: monospace;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: color 0.2s ease;
+        }
+        
+        .modal-close:hover {
+            color: #374151;
+        }
+        
+        .modal-body {
+            padding: 24px;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            padding: 20px 24px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .filter-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .filter-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+        
+        .transaction-details {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+        
+        .transaction-details h4 {
+            margin: 0 0 12px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .transaction-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+        
+        .transaction-detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .transaction-detail-label {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+        
+        .transaction-detail-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: #111827;
+        }
+        
+        /* Notification styles */
+        .notification-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            border-bottom: 1px solid #e5e7eb;
+            transition: background-color 0.2s ease;
+        }
+        
+        .notification-item:hover {
+            background-color: #f9fafb;
+        }
+        
+        .notification-item.unread {
+            background-color: #f0f9ff;
+            border-left: 4px solid #0ea5e9;
+        }
+        
+        .notification-icon {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-content h4 {
+            margin: 0 0 4px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+        }
+        
+        .notification-content p {
+            margin: 0 0 4px 0;
+            font-size: 13px;
+            color: #6b7280;
+        }
+        
+        .notification-time {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+        
+        .notification-action {
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: color 0.2s ease;
+        }
+        
+        .notification-action:hover {
+            color: #374151;
+        }
+        
+        /* Profile styles */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .profile-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .profile-info h4 {
+            margin: 0 0 4px 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+        }
+        
+        .profile-info p {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            color: #6b7280;
+        }
+        
+        .profile-status {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: #10b981;
+            color: white;
+            font-size: 12px;
+            border-radius: 16px;
+            font-weight: 500;
+        }
+        
+        .profile-section {
+            margin-bottom: 24px;
+        }
+        
+        .profile-section h5 {
+            margin: 0 0 16px 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        
+        .profile-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .profile-label {
+            font-size: 14px;
+            color: #6b7280;
+        }
+        
+        .profile-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: #111827;
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 16px;
+            background-color: #f9fafb;
+            border-radius: 8px;
+        }
+        
+        .stat-number {
+            display: block;
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #6b7280;
+        }
+        
+        /* Dropdown styles */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e5e7eb;
+            min-width: 320px;
+            z-index: 1000;
+            margin-top: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s ease;
+        }
+        
+        .dropdown-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-menu.hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+        }
+        
+        .dropdown-header {
+            padding: 16px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .dropdown-header h4 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+        }
+        
+        .dropdown-action {
+            background: none;
+            border: none;
+            color: #0ea5e9;
+            font-size: 12px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+        
+        .dropdown-action:hover {
+            background-color: #f0f9ff;
+        }
+        
+        .dropdown-content {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .dropdown-footer {
+            padding: 12px 16px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+        }
+        
+        .dropdown-link {
+            color: #0ea5e9;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .dropdown-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Profile dropdown specific styles */
+        .profile-dropdown {
+            min-width: 280px;
+        }
+        
+        .profile-preview {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .profile-avatar-small {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+        }
+        
+        .profile-info-small h4 {
+            margin: 0 0 2px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+        }
+        
+        .profile-info-small p {
+            margin: 0;
+            font-size: 12px;
+            color: #6b7280;
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: #374151;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+            border-radius: 0;
+        }
+        
+        .dropdown-item:hover {
+            background-color: #f9fafb;
+        }
+        
+        .dropdown-item i {
+            width: 16px;
+            text-align: center;
+            color: #6b7280;
+        }
+        
+        .dropdown-item span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background-color: #e5e7eb;
+            margin: 8px 0;
+        }
+        
+        /* Notifications dropdown specific styles */
+        .notifications-dropdown {
+            min-width: 380px;
+        }
+        
+        .notifications-dropdown .notification-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .notifications-dropdown .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notifications-dropdown .notification-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 12px;
+        }
+        
+        .notifications-dropdown .notification-content h4 {
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+        
+        .notifications-dropdown .notification-content p {
+            font-size: 12px;
+            margin-bottom: 2px;
+        }
+        
+        .notifications-dropdown .notification-time {
+            font-size: 11px;
+        }
+        
+        /* Arrow for dropdowns */
+        .dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            right: 20px;
+            width: 12px;
+            height: 12px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-bottom: none;
+            border-right: none;
+            transform: rotate(45deg);
+        }
+        
+        /* Close dropdowns when clicking outside */
+        .dropdown-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 999;
+        }
+        
+        /* Reports modal styles */
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .report-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+        
+        .report-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .report-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .report-card h4 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+        }
+        
+        .report-card p {
+            margin: 0 0 16px 0;
+            font-size: 14px;
+            color: #6b7280;
+        }
+        
+        /* Help modal styles */
+        .help-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        
+        .help-section {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        
+        .help-section h4 {
+            margin: 0 0 16px 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .help-section h4 i {
+            color: #0ea5e9;
+        }
+        
+        .faq-item {
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .faq-item h5 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .faq-item p {
+            margin: 0;
+            font-size: 13px;
+            color: #6b7280;
+        }
+        
+        .help-link {
+            display: block;
+            color: #0ea5e9;
+            text-decoration: none;
+            padding: 8px 0;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+        
+        .help-link:hover {
+            color: #0284c7;
+            text-decoration: underline;
+        }
+        
+        /* Profile modal improvements */
+        .profile-header {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            margin: 0 auto 16px;
+        }
+        
+        .profile-info h4 {
+            margin: 0 0 4px 0;
+            font-size: 20px;
+            font-weight: 600;
+            color: #111827;
+        }
+        
+        .profile-info p {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            color: #6b7280;
+        }
+        
+        .profile-status {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: #10b981;
+            color: white;
+            font-size: 12px;
+            border-radius: 16px;
+            font-weight: 500;
+        }
+        
+        /* Notifications filters */
+        .notifications-filters {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid #d1d5db;
+            background: white;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #6b7280;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .filter-btn:hover {
+            background-color: #f9fafb;
+            border-color: #9ca3af;
+        }
+        
+        .filter-btn.active {
+            background-color: #0ea5e9;
+            border-color: #0ea5e9;
+            color: white;
+        }
+        
+        .notifications-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .notification-item.important {
+            border-left-color: #ef4444;
+            background-color: #fef2f2;
+        }
+        
+        .notification-item.important .notification-icon {
+            background-color: #fee2e2;
+        }
+        
+        /* Edit Profile Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-section {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .form-section h4 {
+            margin: 0 0 16px 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #0ea5e9;
+        }
+        
+        .checkbox-item span {
+            font-size: 14px;
+            color: #374151;
+        }
+        
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        .toggle-switch input:checked + .toggle-slider {
+            background-color: #0ea5e9;
+        }
+        
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        .toggle-label {
+            font-size: 14px;
+            color: #374151;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div>
+                    <h1 class="header-title">SecurePay</h1>
+                    <p class="header-subtitle">Painel Administrativo</p>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="relative">
+                    <button onclick="toggleNotificationsDropdown()" class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge animate-pulse">3</span>
+                    </button>
+                    <div id="notificationsDropdown" class="dropdown-menu notifications-dropdown hidden">
+                        <div class="dropdown-header">
+                            <h4>Notificações</h4>
+                            <button onclick="markAllAsRead()" class="dropdown-action">Marcar todas como lidas</button>
+                        </div>
+                        <div class="dropdown-content">
+                            <div class="notification-item unread">
+                                <div class="notification-icon">
+                                    <i class="fas fa-bell text-blue-500"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>Nova transação criada</h4>
+                                    <p>Transação #TXN003 foi criada por João Silva</p>
+                                    <span class="notification-time">2 minutos atrás</span>
+                                </div>
+                                <button onclick="markAsRead('1')" class="notification-action">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="notification-item unread">
+                                <div class="notification-icon">
+                                    <i class="fas fa-exclamation-triangle text-yellow-500"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>Pagamento pendente</h4>
+                                    <p>Transação #TXN004 aguarda confirmação há 30 minutos</p>
+                                    <span class="notification-time">15 minutos atrás</span>
+                                </div>
+                                <button onclick="markAsRead('2')" class="notification-action">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="notification-item">
+                                <div class="notification-icon">
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>Entrega concluída</h4>
+                                    <p>Entrega #DEL001 foi concluída com sucesso</p>
+                                    <span class="notification-time">1 hora atrás</span>
+                                </div>
+                                <button onclick="markAsRead('3')" class="notification-action">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="notification-item">
+                                <div class="notification-icon">
+                                    <i class="fas fa-user-plus text-purple-500"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>Novo usuário registrado</h4>
+                                    <p>Maria Santos se registrou como vendedor</p>
+                                    <span class="notification-time">2 horas atrás</span>
+                                </div>
+                                <button onclick="markAsRead('4')" class="notification-action">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="dropdown-footer">
+                            <a href="#" onclick="viewAllNotifications()" class="dropdown-link">Ver todas as notificações</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div onclick="toggleProfileDropdown()" class="user-info">
+                        <div class="user-details">
+                            <p class="user-name">Admin</p>
+                            <p class="user-role">João Silva</p>
+                        </div>
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <div id="profileDropdown" class="dropdown-menu profile-dropdown hidden">
+                        <div class="dropdown-header">
+                            <div class="profile-preview">
+                                <div class="profile-avatar-small">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="profile-info-small">
+                                    <h4>João Silva</h4>
+                                    <p>joao@securepay.ao</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dropdown-content">
+                            <a href="#" onclick="showMyProfile()" class="dropdown-item">
+                                <i class="fas fa-user"></i>
+                                <span>Meu Perfil</span>
+                            </a>
+                            <a href="#" onclick="showSettings()" class="dropdown-item">
+                                <i class="fas fa-cog"></i>
+                                <span>Configurações</span>
+                            </a>
+                            <a href="#" onclick="showReports()" class="dropdown-item">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Relatórios</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" onclick="showHelp()" class="dropdown-item">
+                                <i class="fas fa-question-circle"></i>
+                                <span>Ajuda</span>
+                            </a>
+                            <a href="#" onclick="logout()" class="dropdown-item">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Sair</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="nav-tabs">
+                <button onclick="showTab('dashboard')" class="tab-btn active">
+                    <i class="fas fa-chart-line" style="margin-right: 8px;"></i>Dashboard
+                </button>
+                <button onclick="showTab('transactions')" class="tab-btn">
+                    <i class="fas fa-exchange-alt" style="margin-right: 8px;"></i>Transações
+                </button>
+                <button onclick="showTab('users')" class="tab-btn">
+                    <i class="fas fa-users" style="margin-right: 8px;"></i>Usuários
+                </button>
+                <button onclick="showTab('delivery')" class="tab-btn">
+                    <i class="fas fa-truck" style="margin-right: 8px;"></i>Entregas
+                </button>
+                <button onclick="showTab('settings')" class="tab-btn">
+                    <i class="fas fa-cog" style="margin-right: 8px;"></i>Configurações
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <main class="main-content">
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content">
+            <div class="stats-grid">
+                <div class="stat-card card-hover">
+                    <div class="stat-content">
+                        <div class="stat-info">
+                            <h3>Total de Transações</h3>
+                            <p class="stat-value">1,247</p>
+                            <p class="stat-change">+12.5% vs mês anterior</p>
+                        </div>
+                        <div class="stat-icon blue">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card card-hover">
+                    <div class="stat-content">
+                        <div class="stat-info">
+                            <h3>Volume Total</h3>
+                            <p class="stat-value">AOA 2.5M</p>
+                            <p class="stat-change">+8.3% vs mês anterior</p>
+                        </div>
+                        <div class="stat-icon green">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card card-hover">
+                    <div class="stat-content">
+                        <div class="stat-info">
+                            <h3>Em Escrow</h3>
+                            <p class="stat-value">AOA 450K</p>
+                            <p class="stat-change">15 transações pendentes</p>
+                        </div>
+                        <div class="stat-icon purple">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card card-hover">
+                    <div class="stat-content">
+                        <div class="stat-info">
+                            <h3>Taxa de Sucesso</h3>
+                            <p class="stat-value">99.8%</p>
+                            <p class="stat-change">+0.2% vs mês anterior</p>
+                        </div>
+                        <div class="stat-icon orange">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Atividade Recente</h3>
+                        <button class="card-action">Ver todas</button>
+                    </div>
+                    <div class="card-content">
+                        <div class="activity-item">
+                            <div class="activity-dot green"></div>
+                            <div class="activity-content">
+                                <p class="activity-title">Pagamento confirmado</p>
+                                <p class="activity-desc">MCX123456789 - AOA 150.000</p>
+                            </div>
+                            <span class="activity-time">2 min</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-dot blue"></div>
+                            <div class="activity-content">
+                                <p class="activity-title">Escrow criado</p>
+                                <p class="activity-desc">Telefone Samsung S23</p>
+                            </div>
+                            <span class="activity-time">15 min</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-dot yellow"></div>
+                            <div class="activity-content">
+                                <p class="activity-title">Entrega em andamento</p>
+                                <p class="activity-desc">Laptop Dell Inspiron</p>
+                            </div>
+                            <span class="activity-time">1 hora</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Transações em Escrow</h3>
+                        <button class="card-action">Ver todas</button>
+                    </div>
+                    <div class="card-content">
+                        <div class="escrow-item">
+                            <div class="escrow-info">
+                                <h4>#TXN004</h4>
+                                <p>iPhone 15 Pro</p>
+                            </div>
+                            <div class="escrow-right">
+                                <p class="escrow-amount">AOA 200.000</p>
+                                <span class="status-badge status-escrow">Em Escrow</span>
+                            </div>
+                        </div>
+                        <div class="escrow-item">
+                            <div class="escrow-info">
+                                <h4>#TXN005</h4>
+                                <p>MacBook Air M2</p>
+                            </div>
+                            <div class="escrow-right">
+                                <p class="escrow-amount">AOA 350.000</p>
+                                <span class="status-badge status-escrow">Em Escrow</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions Tab -->
+        <div id="transactions" class="tab-content hidden">
+            <!-- Transaction Filters -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h3 class="card-title">Filtros de Transações</h3>
+                </div>
+                <div class="card-content">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label class="form-label">Status</label>
+                            <select id="transactionStatus" class="form-input">
+                                <option value="">Todos os status</option>
+                                <option value="pending">Pendente</option>
+                                <option value="escrow">Em Escrow</option>
+                                <option value="completed">Concluído</option>
+                                <option value="failed">Falhado</option>
+                                <option value="cancelled">Cancelado</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Método de Pagamento</label>
+                            <select id="paymentMethod" class="form-input">
+                                <option value="">Todos os métodos</option>
+                                <option value="multicaixa">Multicaixa Express</option>
+                                <option value="emis">EMIS Express</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Data Inicial</label>
+                            <input type="date" id="startDate" class="form-input">
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Data Final</label>
+                            <input type="date" id="endDate" class="form-input">
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Valor Mínimo</label>
+                            <input type="number" id="minAmount" class="form-input" placeholder="AOA">
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Valor Máximo</label>
+                            <input type="number" id="maxAmount" class="form-input" placeholder="AOA">
+                        </div>
+                    </div>
+                    <div class="filter-actions">
+                        <button onclick="applyTransactionFilters()" class="btn btn-primary">
+                            <i class="fas fa-search" style="margin-right: 8px;"></i>Aplicar Filtros
+                        </button>
+                        <button onclick="clearTransactionFilters()" class="btn btn-secondary">
+                            <i class="fas fa-times" style="margin-right: 8px;"></i>Limpar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card card-hover">
+                    <div class="stat-content">
+                        <div class="stat-info">
+                            <h3>Total de Transações</h3>
+                            <p class="stat-value">1,247</p>
+                            <p class="stat-change">+12.5% vs mês anterior</p>
+                        </div>
+                        <div class="stat-icon blue">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card card-hover">
+                    <div class="stat-content">
+                        <div class="stat-info">
+                            <h3>Volume Total</h3>
+                            <p class="stat-value">AOA 2.5M</p>
+                            <p class="stat-change">+8.3% vs mês anterior</p>
+                        </div>
+                        <div class="stat-icon green">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card card-hover">
+                    <div class="stat-content">
+                        <div class="stat-info">
+                            <h3>Taxa de Sucesso</h3>
+                            <p class="stat-value">99.8%</p>
+                            <p class="stat-change">+0.2% vs mês anterior</p>
+                        </div>
+                        <div class="stat-icon orange">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card card-hover">
+                    <div class="stat-content">
+                        <div class="stat-info">
+                            <h3>Em Escrow</h3>
+                            <p class="stat-value">AOA 450K</p>
+                            <p class="stat-change">15 transações pendentes</p>
+                        </div>
+                        <div class="stat-icon purple">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions Table -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h3 class="card-title">Todas as Transações</h3>
+                    <div style="display: flex; gap: 8px;">
+                        <button onclick="exportTransactions()" class="btn btn-primary">
+                            <i class="fas fa-download" style="margin-right: 8px;"></i>Exportar CSV
+                        </button>
+                        <button onclick="exportTransactionsPDF()" class="btn btn-secondary">
+                            <i class="fas fa-file-pdf" style="margin-right: 8px;"></i>Exportar PDF
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Produto</th>
+                                <th>Comprador</th>
+                                <th>Vendedor</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                                <th>Data</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#TXN001</td>
+                                <td>Telefone Samsung S23</td>
+                                <td>João Silva</td>
+                                <td>Maria Santos</td>
+                                <td>AOA 150.000,00</td>
+                                <td>
+                                    <span class="status-badge status-completed">Concluído</span>
+                                </td>
+                                <td>Hoje, 14:30</td>
+                                <td>
+                                    <button onclick="viewTransactionDetails('TXN001')" class="btn btn-text">Ver detalhes</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#TXN002</td>
+                                <td>Laptop Dell Inspiron</td>
+                                <td>Pedro Costa</td>
+                                <td>Ana Oliveira</td>
+                                <td>AOA 75.000,00</td>
+                                <td>
+                                    <span class="status-badge status-escrow">Em Escrow</span>
+                                </td>
+                                <td>Hoje, 12:15</td>
+                                <td>
+                                    <button onclick="viewTransactionDetails('TXN002')" class="btn btn-text">Ver detalhes</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="users" class="tab-content hidden">
+            <div class="content-card">
+                <div class="card-header">
+                    <h3 class="card-title">Gestão de Usuários</h3>
+                    <button onclick="openUserModal()" class="btn btn-primary">
+                        <i class="fas fa-plus" style="margin-right: 8px;"></i>Adicionar Usuário
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Email</th>
+                                <th>Tipo</th>
+                                <th>Status</th>
+                                <th>Data</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>João Silva</td>
+                                <td>joao@email.com</td>
+                                <td>Administrador</td>
+                                <td>
+                                    <span class="status-badge status-completed">Ativo</span>
+                                </td>
+                                <td>15/12/2024</td>
+                                <td class="table-actions">
+                                    <button onclick="editUser('1')" class="btn btn-text">Editar</button>
+                                    <button onclick="toggleUserStatus('1')" class="btn btn-danger">Suspender</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Maria Santos</td>
+                                <td>maria@email.com</td>
+                                <td>Vendedor</td>
+                                <td>
+                                    <span class="status-badge status-completed">Ativo</span>
+                                </td>
+                                <td>14/12/2024</td>
+                                <td class="table-actions">
+                                    <button onclick="editUser('2')" class="btn btn-text">Editar</button>
+                                    <button onclick="toggleUserStatus('2')" class="btn btn-danger">Suspender</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delivery Tab -->
+        <div id="delivery" class="tab-content hidden">
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Entregadores</h3>
+                        <button onclick="openDeliveryModal()" class="btn btn-primary">
+                            <i class="fas fa-plus" style="margin-right: 8px;"></i>Adicionar
+                        </button>
+                    </div>
+                    <div class="card-content">
+                        <div class="delivery-item">
+                            <div class="delivery-info">
+                                <h4>Carlos Mendes</h4>
+                                <p>Zona: Luanda Centro</p>
+                            </div>
+                            <div class="delivery-right">
+                                <p class="delivery-fee">AOA 5.000</p>
+                                <p class="delivery-fee-desc">Taxa por entrega</p>
+                            </div>
+                        </div>
+                        <div class="delivery-item">
+                            <div class="delivery-info">
+                                <h4>António Silva</h4>
+                                <p>Zona: Talatona</p>
+                            </div>
+                            <div class="delivery-right">
+                                <p class="delivery-fee">AOA 7.500</p>
+                                <p class="delivery-fee-desc">Taxa por entrega</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Entregas Pendentes</h3>
+                        <button class="card-action">Ver todas</button>
+                    </div>
+                    <div class="card-content">
+                        <div class="pending-delivery yellow">
+                            <div class="delivery-info">
+                                <h4>#TXN002</h4>
+                                <p>Laptop Dell Inspiron</p>
+                                <p>Entregador: Carlos Mendes</p>
+                            </div>
+                            <div class="delivery-right">
+                                <p class="delivery-fee">AOA 5.000</p>
+                                <span class="status-badge status-pending">Pendente</span>
+                            </div>
+                        </div>
+                        <div class="pending-delivery blue">
+                            <div class="delivery-info">
+                                <h4>#TXN004</h4>
+                                <p>iPhone 15 Pro</p>
+                                <p>Entregador: António Silva</p>
+                            </div>
+                            <div class="delivery-right">
+                                <p class="delivery-fee">AOA 7.500</p>
+                                <span class="status-badge status-processing">Em Andamento</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings" class="tab-content hidden">
+            <div class="settings-grid">
+                <!-- System Settings -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Configurações do Sistema</h3>
+                        <button onclick="saveSystemSettings()" class="btn btn-green">
+                            <i class="fas fa-save" style="margin-right: 8px;"></i>Salvar
+                        </button>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-group">
+                            <label class="form-label">Taxa de Comissão (%)</label>
+                            <input type="number" id="commissionRate" value="10" min="0" max="50" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Taxa Mínima de Entrega (AOA)</label>
+                            <input type="number" id="minDeliveryFee" value="2000" min="0" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Taxa Máxima de Entrega (AOA)</label>
+                            <input type="number" id="maxDeliveryFee" value="15000" min="0" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Tempo Limite de Escrow (horas)</label>
+                            <input type="number" id="escrowTimeout" value="72" min="1" max="168" class="form-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Moeda Padrão</label>
+                            <select id="defaultCurrency" class="form-input">
+                                <option value="AOA" selected>Kwanza Angolano (AOA)</option>
+                                <option value="USD">Dólar Americano (USD)</option>
+                                <option value="EUR">Euro (EUR)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Fuso Horário</label>
+                            <select id="timezone" class="form-input">
+                                <option value="Africa/Luanda" selected>Luanda (GMT+1)</option>
+                                <option value="UTC">UTC</option>
+                                <option value="Europe/London">London (GMT+0)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configurações de IVA -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Configurações de IVA</h3>
+                        <div class="header-actions">
+                            <button onclick="testVATCalculation()" class="btn btn-blue">
+                                <i class="fas fa-calculator" style="margin-right: 8px;"></i>Testar
+                            </button>
+                            <button onclick="saveVATSettings()" class="btn btn-green">
+                                <i class="fas fa-save" style="margin-right: 8px;"></i>Salvar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="service-status">
+                            <span class="status-badge status-active">Ativo</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">IVA Padrão (%)</label>
+                            <input type="number" id="defaultVAT" value="14" min="0" max="50" step="0.1" class="form-input">
+                            <small class="form-help">Taxa de IVA padrão aplicada em Angola</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Aplicar IVA Automaticamente</label>
+                            <div class="toggle-group">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="autoApplyVAT" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <span class="toggle-label">Ativar aplicação automática do IVA</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Valor Mínimo para IVA (AOA)</label>
+                            <input type="number" id="minVATAmount" value="10000" min="0" class="form-input">
+                            <small class="form-help">Transações abaixo deste valor não aplicam IVA</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Incluir IVA no Cálculo de Comissão</label>
+                            <div class="toggle-group">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="includeVATInCommission" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <span class="toggle-label">Calcular comissão sobre valor com IVA</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Categorias com IVA Reduzido (5%)</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="vatReducedFood" checked>
+                                    <label for="vatReducedFood">Produtos Alimentares</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="vatReducedBooks" checked>
+                                    <label for="vatReducedBooks">Livros e Material Educativo</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="vatReducedMedicine" checked>
+                                    <label for="vatReducedMedicine">Medicamentos</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="vatReducedTransport" checked>
+                                    <label for="vatReducedTransport">Transporte Público</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Categorias Isentas de IVA (0%)</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="vatExemptEducation" checked>
+                                    <label for="vatExemptEducation">Serviços Educativos</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="vatExemptHealth" checked>
+                                    <label for="vatExemptHealth">Serviços de Saúde</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="vatExemptFinancial" checked>
+                                    <label for="vatExemptFinancial">Serviços Financeiros</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="vatExemptInsurance" checked>
+                                    <label for="vatExemptInsurance">Seguros</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configurações de Entrega -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Configurações de Entrega</h3>
+                        <div class="header-actions">
+                            <button onclick="testDeliveryCalculation()" class="btn btn-blue">
+                                <i class="fas fa-calculator" style="margin-right: 8px;"></i>Testar
+                            </button>
+                            <button onclick="saveDeliverySettings()" class="btn btn-green">
+                                <i class="fas fa-save" style="margin-right: 8px;"></i>Salvar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="service-status">
+                            <span class="status-badge status-active">Ativo</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Taxa Base de Entrega (AOA)</label>
+                            <input type="number" id="baseDeliveryFee" value="5000" min="0" class="form-input">
+                            <small class="form-help">Taxa mínima para qualquer entrega</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Taxa por Quilómetro (AOA/km)</label>
+                            <input type="number" id="perKmFee" value="500" min="0" step="50" class="form-input">
+                            <small class="form-help">Taxa adicional por quilómetro de distância</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Distância Máxima (km)</label>
+                            <input type="number" id="maxDeliveryDistance" value="50" min="1" class="form-input">
+                            <small class="form-help">Distância máxima para entrega (acima disso é sob consulta)</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Taxa de Entrega Urgente (%)</label>
+                            <input type="number" id="urgentDeliveryFee" value="50" min="0" max="200" step="5" class="form-input">
+                            <small class="form-help">Percentual adicional para entrega no mesmo dia</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Aplicar Taxa de Entrega Automaticamente</label>
+                            <div class="toggle-group">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="autoApplyDelivery" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <span class="toggle-label">Calcular taxa de entrega automaticamente</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Zonas de Entrega</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="deliveryZoneLuanda" checked>
+                                    <label for="deliveryZoneLuanda">Luanda (0-25km)</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="deliveryZoneBenguela" checked>
+                                    <label for="deliveryZoneBenguela">Benguela (0-30km)</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="deliveryZoneLubango" checked>
+                                    <label for="deliveryZoneLubango">Lubango (0-20km)</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="deliveryZoneHuambo" checked>
+                                    <label for="deliveryZoneHuambo">Huambo (0-15km)</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Descontos por Volume</label>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="form-label text-sm">Acima de AOA 100.000</label>
+                                    <input type="number" id="volumeDiscount1" value="10" min="0" max="50" class="form-input">
+                                    <small class="form-help">% desconto na entrega</small>
+                                </div>
+                                <div>
+                                    <label class="form-label text-sm">Acima de AOA 500.000</label>
+                                    <input type="number" id="volumeDiscount2" value="25" min="0" max="50" class="form-input">
+                                    <small class="form-help">% desconto na entrega</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Multicaixa Express Settings -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Multicaixa Express</h3>
+                        <div class="header-actions">
+                            <button onclick="testMulticaixaConnection()" class="btn btn-blue">
+                                <i class="fas fa-plug" style="margin-right: 8px;"></i>Testar
+                            </button>
+                            <button onclick="saveMulticaixaSettings()" class="btn btn-green">
+                                <i class="fas fa-save" style="margin-right: 8px;"></i>Salvar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="service-status">
+                            <span class="status-badge status-active">Ativo</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">API Key</label>
+                            <input type="password" id="multicaixaApiKey" value="mcx_sk_test_123456789" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Secret Key</label>
+                            <input type="password" id="multicaixaSecretKey" value="mcx_secret_987654321" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">URL da API</label>
+                            <input type="url" id="multicaixaApiUrl" value="https://api.multicaixa.ao/v1" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Taxa de Transação (AOA)</label>
+                            <input type="number" id="multicaixaFee" value="100" min="0" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Tempo Limite (minutos)</label>
+                            <input type="number" id="multicaixaTimeout" value="30" min="5" max="120" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Ambiente</label>
+                            <select id="multicaixaEnvironment" class="form-input">
+                                <option value="sandbox">Sandbox (Teste)</option>
+                                <option value="production" selected>Produção</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EMIS Express Settings -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="card-title">EMIS Express</h3>
+                        <div class="header-actions">
+                            <button onclick="testEmisConnection()" class="btn btn-blue">
+                                <i class="fas fa-plug" style="margin-right: 8px;"></i>Testar
+                            </button>
+                            <button onclick="saveEmisSettings()" class="btn btn-green">
+                                <i class="fas fa-save" style="margin-right: 8px;"></i>Salvar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="service-status">
+                            <span class="status-badge status-active">Ativo</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">API Key</label>
+                            <input type="password" id="emisApiKey" value="emis_sk_test_123456789" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Secret Key</label>
+                            <input type="password" id="emisSecretKey" value="emis_secret_987654321" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">URL da API</label>
+                            <input type="url" id="emisApiUrl" value="https://api.emis.ao/v1" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Taxa de Transação (AOA)</label>
+                            <input type="number" id="emisFee" value="150" min="0" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Tempo Limite (minutos)</label>
+                            <input type="number" id="emisTimeout" value="45" min="5" max="120" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Ambiente</label>
+                            <select id="emisEnvironment" class="form-input">
+                                <option value="sandbox">Sandbox (Teste)</option>
+                                <option value="production" selected>Produção</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Service Settings -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Serviço de Email</h3>
+                        <div class="header-actions">
+                            <button onclick="testEmailService()" class="btn btn-blue">
+                                <i class="fas fa-envelope" style="margin-right: 8px;"></i>Testar
+                            </button>
+                            <button onclick="saveEmailSettings()" class="btn btn-green">
+                                <i class="fas fa-save" style="margin-right: 8px;"></i>Salvar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="service-status">
+                            <span class="status-badge status-active">Ativo</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">SMTP Host</label>
+                            <input type="text" id="smtpHost" value="smtp.gmail.com" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">SMTP Port</label>
+                            <input type="number" id="smtpPort" value="587" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email de Envio</label>
+                            <input type="email" id="senderEmail" value="noreply@securepay.ao" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Senha do Email</label>
+                            <input type="password" id="senderPassword" value="********" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Nome do Remetente</label>
+                            <input type="text" id="senderName" value="SecurePay" class="form-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SMS Service Settings -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Serviço de SMS</h3>
+                        <div class="header-actions">
+                            <button onclick="testSmsService()" class="btn btn-blue">
+                                <i class="fas fa-sms" style="margin-right: 8px;"></i>Testar
+                            </button>
+                            <button onclick="saveSmsSettings()" class="btn btn-green">
+                                <i class="fas fa-save" style="margin-right: 8px;"></i>Salvar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="service-status">
+                            <span class="status-badge status-active">Ativo</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Provedor SMS</label>
+                            <select id="smsProvider" class="form-input">
+                                <option value="africastalking" selected>Africa's Talking</option>
+                                <option value="twilio">Twilio</option>
+                                <option value="nexmo">Vonage (Nexmo)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">API Key</label>
+                            <input type="password" id="smsApiKey" value="sms_key_123456789" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Username</label>
+                            <input type="text" id="smsUsername" value="securepay" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Número de Origem</label>
+                            <input type="text" id="smsFromNumber" value="+244" class="form-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Configurações de Segurança</h3>
+                        <button onclick="saveSecuritySettings()" class="btn btn-green">
+                            <i class="fas fa-save" style="margin-right: 8px;"></i>Salvar
+                        </button>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-group">
+                            <label class="form-label">Tempo de Sessão (minutos)</label>
+                            <input type="number" id="sessionTimeout" value="60" min="15" max="480" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Tentativas de Login</label>
+                            <input type="number" id="maxLoginAttempts" value="5" min="3" max="10" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Bloqueio de Conta (minutos)</label>
+                            <input type="number" id="accountLockoutTime" value="30" min="5" max="1440" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Forçar 2FA</label>
+                            <select id="forceTwoFactor" class="form-input">
+                                <option value="false">Opcional</option>
+                                <option value="true" selected>Obrigatório</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Logs de Segurança</label>
+                            <select id="securityLogs" class="form-input">
+                                <option value="basic">Básico</option>
+                                <option value="detailed" selected>Detalhado</option>
+                                <option value="debug">Debug</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Tab functionality
+        function showTab(tabName) {
+            console.log('Showing tab:', tabName);
+            
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.style.display = 'none';
+                content.classList.add('hidden');
+            });
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.style.borderBottomColor = 'transparent';
+                btn.style.color = '#6b7280';
+            });
+            
+            // Show selected tab content
+            const selectedTab = document.getElementById(tabName);
+            if (selectedTab) {
+                selectedTab.style.display = 'block';
+                selectedTab.classList.remove('hidden');
+                console.log('Tab content found and shown:', tabName);
+            } else {
+                console.error('Tab content not found:', tabName);
+            }
+            
+            // Add active class to selected tab button
+            const activeButton = event.target;
+            if (activeButton) {
+                activeButton.classList.add('active');
+                activeButton.style.borderBottomColor = '#0ea5e9';
+                activeButton.style.color = '#0ea5e9';
+            }
+        }
+
+        // Settings functions
+        function saveSystemSettings() {
+            const commissionRate = document.getElementById('commissionRate').value;
+            const minDeliveryFee = document.getElementById('minDeliveryFee').value;
+            const maxDeliveryFee = document.getElementById('maxDeliveryFee').value;
+            const escrowTimeout = document.getElementById('escrowTimeout').value;
+            const defaultCurrency = document.getElementById('defaultCurrency').value;
+            const timezone = document.getElementById('timezone').value;
+            
+            // Here you would save to backend
+            console.log('Saving system settings:', {
+                commissionRate,
+                minDeliveryFee,
+                maxDeliveryFee,
+                escrowTimeout,
+                defaultCurrency,
+                timezone
+            });
+            
+            alert('Configurações de Sistema salvas com sucesso!');
+        }
+
+        function testMulticaixaConnection() {
+            // Test Multicaixa connection
+            console.log('Testing Multicaixa connection...');
+            alert('Conexão com Multicaixa testada com sucesso!');
+        }
+
+        function saveMulticaixaSettings() {
+            const multicaixaApiKey = document.getElementById('multicaixaApiKey').value;
+            const multicaixaSecretKey = document.getElementById('multicaixaSecretKey').value;
+            const multicaixaApiUrl = document.getElementById('multicaixaApiUrl').value;
+            const multicaixaFee = document.getElementById('multicaixaFee').value;
+            const multicaixaTimeout = document.getElementById('multicaixaTimeout').value;
+            const multicaixaEnvironment = document.getElementById('multicaixaEnvironment').value;
+            
+            // Here you would save to backend
+            console.log('Saving Multicaixa settings:', {
+                multicaixaApiKey,
+                multicaixaSecretKey,
+                multicaixaApiUrl,
+                multicaixaFee,
+                multicaixaTimeout,
+                multicaixaEnvironment
+            });
+            
+            alert('Configurações de Multicaixa salvas com sucesso!');
+        }
+
+        function testEmisConnection() {
+            // Test EMIS connection
+            console.log('Testing EMIS connection...');
+            alert('Conexão com EMIS testada com sucesso!');
+        }
+
+        function saveEmisSettings() {
+            const emisApiKey = document.getElementById('emisApiKey').value;
+            const emisSecretKey = document.getElementById('emisSecretKey').value;
+            const emisApiUrl = document.getElementById('emisApiUrl').value;
+            const emisFee = document.getElementById('emisFee').value;
+            const emisTimeout = document.getElementById('emisTimeout').value;
+            const emisEnvironment = document.getElementById('emisEnvironment').value;
+            
+            // Here you would save to backend
+            console.log('Saving EMIS settings:', {
+                emisApiKey,
+                emisSecretKey,
+                emisApiUrl,
+                emisFee,
+                emisTimeout,
+                emisEnvironment
+            });
+            
+            alert('Configurações de EMIS salvas com sucesso!');
+        }
+
+        function testEmailService() {
+            // Test Email Service
+            console.log('Testing Email Service...');
+            alert('Serviço de Email testado com sucesso!');
+        }
+
+        function saveEmailSettings() {
+            const smtpHost = document.getElementById('smtpHost').value;
+            const smtpPort = document.getElementById('smtpPort').value;
+            const senderEmail = document.getElementById('senderEmail').value;
+            const senderPassword = document.getElementById('senderPassword').value;
+            const senderName = document.getElementById('senderName').value;
+            
+            // Here you would save to backend
+            console.log('Saving Email settings:', {
+                smtpHost,
+                smtpPort,
+                senderEmail,
+                senderPassword,
+                senderName
+            });
+            
+            alert('Configurações de Email salvas com sucesso!');
+        }
+
+        function testSmsService() {
+            // Test SMS Service
+            console.log('Testing SMS Service...');
+            alert('Serviço de SMS testado com sucesso!');
+        }
+
+        function saveSmsSettings() {
+            const smsProvider = document.getElementById('smsProvider').value;
+            const smsApiKey = document.getElementById('smsApiKey').value;
+            const smsUsername = document.getElementById('smsUsername').value;
+            const smsFromNumber = document.getElementById('smsFromNumber').value;
+            
+            // Here you would save to backend
+            console.log('Saving SMS settings:', {
+                smsProvider,
+                smsApiKey,
+                smsUsername,
+                smsFromNumber
+            });
+            
+            alert('Configurações de SMS salvas com sucesso!');
+        }
+
+        function saveVATSettings() {
+            const defaultVAT = document.getElementById('defaultVAT').value;
+            const autoApplyVAT = document.getElementById('autoApplyVAT').checked;
+            const minVATAmount = document.getElementById('minVATAmount').value;
+            const includeVATInCommission = document.getElementById('includeVATInCommission').checked;
+            
+            // VAT Categories
+            const vatReducedFood = document.getElementById('vatReducedFood').checked;
+            const vatReducedBooks = document.getElementById('vatReducedBooks').checked;
+            const vatReducedMedicine = document.getElementById('vatReducedMedicine').checked;
+            const vatReducedTransport = document.getElementById('vatReducedTransport').checked;
+            
+            const vatExemptEducation = document.getElementById('vatExemptEducation').checked;
+            const vatExemptHealth = document.getElementById('vatExemptHealth').checked;
+            const vatExemptFinancial = document.getElementById('vatExemptFinancial').checked;
+            const vatExemptInsurance = document.getElementById('vatExemptInsurance').checked;
+            
+            // Here you would save to backend
+            console.log('Saving VAT settings:', {
+                defaultVAT,
+                autoApplyVAT,
+                minVATAmount,
+                includeVATInCommission,
+                vatReducedFood,
+                vatReducedBooks,
+                vatReducedMedicine,
+                vatReducedTransport,
+                vatExemptEducation,
+                vatExemptHealth,
+                vatExemptFinancial,
+                vatExemptInsurance
+            });
+            
+            alert('Configurações de IVA salvas com sucesso!');
+        }
+
+        function saveDeliverySettings() {
+            const baseDeliveryFee = document.getElementById('baseDeliveryFee').value;
+            const perKmFee = document.getElementById('perKmFee').value;
+            const maxDeliveryDistance = document.getElementById('maxDeliveryDistance').value;
+            const urgentDeliveryFee = document.getElementById('urgentDeliveryFee').value;
+            const autoApplyDelivery = document.getElementById('autoApplyDelivery').checked;
+            
+            // Get zone checkboxes
+            const deliveryZoneLuanda = document.getElementById('deliveryZoneLuanda').checked;
+            const deliveryZoneBenguela = document.getElementById('deliveryZoneBenguela').checked;
+            const deliveryZoneLubango = document.getElementById('deliveryZoneLubango').checked;
+            const deliveryZoneHuambo = document.getElementById('deliveryZoneHuambo').checked;
+            
+            // Get volume discounts
+            const volumeDiscount1 = document.getElementById('volumeDiscount1').value;
+            const volumeDiscount2 = document.getElementById('volumeDiscount2').value;
+            
+            console.log('Saving delivery settings:', {
+                baseDeliveryFee,
+                perKmFee,
+                maxDeliveryDistance,
+                urgentDeliveryFee,
+                autoApplyDelivery,
+                zones: { deliveryZoneLuanda, deliveryZoneBenguela, deliveryZoneLubango, deliveryZoneHuambo },
+                volumeDiscounts: { volumeDiscount1, volumeDiscount2 }
+            });
+            
+            alert('Configurações de entrega salvas com sucesso!');
+        }
+
+        function testDeliveryCalculation() {
+            const modal = document.createElement('div');
+            modal.id = 'deliveryTestModal';
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl mx-4">
+                    <div class="flex items-center justify-between p-6 border-b border-gray-200">
+                        <h3 class="text-xl font-bold text-gray-900">Teste de Cálculo de Entrega</h3>
+                        <button onclick="closeDeliveryTestModal()" class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="p-6 space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Distância (km)</label>
+                                <input type="number" id="testDistance" value="15" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Valor do Produto (AOA)</label>
+                                <input type="number" id="testProductValue" value="150000" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Tipo de Entrega</label>
+                                <select id="testDeliveryType" class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                                    <option value="normal">Normal (2-3 dias)</option>
+                                    <option value="urgent">Urgente (mesmo dia)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Zona</label>
+                                <select id="testDeliveryZone" class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                                    <option value="luanda">Luanda</option>
+                                    <option value="benguela">Benguela</option>
+                                    <option value="lubango">Lubango</option>
+                                    <option value="huambo">Huambo</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button onclick="calculateDeliveryTest()" class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-blue-700">
+                            Calcular Taxa de Entrega
+                        </button>
+                        
+                        <div id="deliveryTestResult" class="hidden bg-gray-50 rounded-lg p-4 space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Taxa Base:</span>
+                                <span id="testBaseFee" class="font-semibold"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Taxa por Distância:</span>
+                                <span id="testDistanceFee" class="font-semibold"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Taxa Urgente:</span>
+                                <span id="testUrgentFee" class="font-semibold"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Desconto por Volume:</span>
+                                <span id="testVolumeDiscount" class="font-semibold"></span>
+                            </div>
+                            <div class="flex justify-between border-t border-gray-200 pt-2">
+                                <span class="font-semibold text-gray-700">Taxa Total:</span>
+                                <span id="testTotalFee" class="font-semibold text-green-600"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function closeDeliveryTestModal() {
+            const modal = document.getElementById('deliveryTestModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function calculateDeliveryTest() {
+            const distance = parseFloat(document.getElementById('testDistance').value);
+            const productValue = parseFloat(document.getElementById('testProductValue').value);
+            const deliveryType = document.getElementById('testDeliveryType').value;
+            const zone = document.getElementById('testDeliveryZone').value;
+            
+            // Get settings from form
+            const baseFee = parseFloat(document.getElementById('baseDeliveryFee').value);
+            const perKmFee = parseFloat(document.getElementById('perKmFee').value);
+            const urgentFee = parseFloat(document.getElementById('urgentDeliveryFee').value);
+            const volumeDiscount1 = parseFloat(document.getElementById('volumeDiscount1').value);
+            const volumeDiscount2 = parseFloat(document.getElementById('volumeDiscount2').value);
+            
+            // Calculate delivery fee
+            const distanceFee = distance * perKmFee;
+            const urgentFeeAmount = deliveryType === 'urgent' ? (baseFee + distanceFee) * (urgentFee / 100) : 0;
+            let totalFee = baseFee + distanceFee + urgentFeeAmount;
+            
+            // Apply volume discount
+            let volumeDiscount = 0;
+            if (productValue >= 500000) {
+                volumeDiscount = totalFee * (volumeDiscount2 / 100);
+            } else if (productValue >= 100000) {
+                volumeDiscount = totalFee * (volumeDiscount1 / 100);
+            }
+            totalFee -= volumeDiscount;
+            
+            // Display results
+            document.getElementById('testBaseFee').textContent = `AOA ${baseFee.toLocaleString('pt-BR')}`;
+            document.getElementById('testDistanceFee').textContent = `AOA ${distanceFee.toLocaleString('pt-BR')}`;
+            document.getElementById('testUrgentFee').textContent = `AOA ${urgentFeeAmount.toLocaleString('pt-BR')}`;
+            document.getElementById('testVolumeDiscount').textContent = `-AOA ${volumeDiscount.toLocaleString('pt-BR')}`;
+            document.getElementById('testTotalFee').textContent = `AOA ${totalFee.toLocaleString('pt-BR')}`;
+            
+            document.getElementById('deliveryTestResult').classList.remove('hidden');
+        }
+
+        function testVATCalculation() {
+            // Create test modal for VAT calculation
+            const modal = document.createElement('div');
+            modal.id = 'vatTestModal';
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl mx-4">
+                    <div class="flex items-center justify-between p-6 border-b border-gray-200">
+                        <h3 class="text-xl font-semibold text-gray-900">Teste de Cálculo de IVA</h3>
+                        <button onclick="closeVATTestModal()" class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Valor Base (AOA)</label>
+                                <input type="number" id="testBaseAmount" value="100000" class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Categoria do Produto</label>
+                                <select id="testProductCategory" class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                                    <option value="standard">Produto Padrão (14%)</option>
+                                    <option value="food">Produto Alimentar (5%)</option>
+                                    <option value="books">Livros e Material Educativo (5%)</option>
+                                    <option value="medicine">Medicamentos (5%)</option>
+                                    <option value="transport">Transporte Público (5%)</option>
+                                    <option value="education">Serviços Educativos (0%)</option>
+                                    <option value="health">Serviços de Saúde (0%)</option>
+                                    <option value="financial">Serviços Financeiros (0%)</option>
+                                    <option value="insurance">Seguros (0%)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button onclick="calculateVATTest()" class="w-full bg-primary-500 text-white px-4 py-2 rounded-md hover:bg-primary-600">
+                            <i class="fas fa-calculator mr-2"></i>Calcular IVA
+                        </button>
+                        
+                        <div id="vatTestResults" class="hidden bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-3">Resultados do Cálculo</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span>Valor Base:</span>
+                                    <span id="resultBaseAmount" class="font-semibold"></span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Taxa de IVA:</span>
+                                    <span id="resultVATRate" class="font-semibold"></span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Valor do IVA:</span>
+                                    <span id="resultVATAmount" class="font-semibold text-red-600"></span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Valor Total:</span>
+                                    <span id="resultTotalAmount" class="font-semibold text-green-600"></span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Comissão (10%):</span>
+                                    <span id="resultCommission" class="font-semibold text-blue-600"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        function closeVATTestModal() {
+            const modal = document.getElementById('vatTestModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function calculateVATTest() {
+            const baseAmount = parseFloat(document.getElementById('testBaseAmount').value);
+            const category = document.getElementById('testProductCategory').value;
+            const defaultVAT = parseFloat(document.getElementById('defaultVAT').value);
+            const minVATAmount = parseFloat(document.getElementById('minVATAmount').value);
+            const includeVATInCommission = document.getElementById('includeVATInCommission').checked;
+            
+            // Determine VAT rate based on category
+            let vatRate = 0;
+            switch(category) {
+                case 'food':
+                case 'books':
+                case 'medicine':
+                case 'transport':
+                    vatRate = 5;
+                    break;
+                case 'education':
+                case 'health':
+                case 'financial':
+                case 'insurance':
+                    vatRate = 0;
+                    break;
+                default:
+                    vatRate = defaultVAT;
+            }
+            
+            // Check if VAT should be applied (minimum amount)
+            const shouldApplyVAT = baseAmount >= minVATAmount;
+            const vatAmount = shouldApplyVAT ? (baseAmount * vatRate / 100) : 0;
+            const totalAmount = baseAmount + vatAmount;
+            
+            // Calculate commission
+            const commissionBase = includeVATInCommission ? totalAmount : baseAmount;
+            const commission = commissionBase * 0.10; // 10% commission
+            
+            // Display results
+            document.getElementById('resultBaseAmount').textContent = `AOA ${baseAmount.toLocaleString('pt-BR')}`;
+            document.getElementById('resultVATRate').textContent = `${vatRate}%`;
+            document.getElementById('resultVATAmount').textContent = `AOA ${vatAmount.toLocaleString('pt-BR')}`;
+            document.getElementById('resultTotalAmount').textContent = `AOA ${totalAmount.toLocaleString('pt-BR')}`;
+            document.getElementById('resultCommission').textContent = `AOA ${commission.toLocaleString('pt-BR')}`;
+            
+            document.getElementById('vatTestResults').classList.remove('hidden');
+        }
+
+        function saveSecuritySettings() {
+            const sessionTimeout = document.getElementById('sessionTimeout').value;
+            const maxLoginAttempts = document.getElementById('maxLoginAttempts').value;
+            const accountLockoutTime = document.getElementById('accountLockoutTime').value;
+            const forceTwoFactor = document.getElementById('forceTwoFactor').value;
+            const securityLogs = document.getElementById('securityLogs').value;
+            
+            // Here you would save to backend
+            console.log('Saving Security settings:', {
+                sessionTimeout,
+                maxLoginAttempts,
+                accountLockoutTime,
+                forceTwoFactor,
+                securityLogs
+            });
+            
+            alert('Configurações de Segurança salvas com sucesso!');
+        }
+
+        function openUserModal() {
+            // Create modal HTML
+            const modalHTML = `
+                <div id="userModal" class="modal-overlay">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Adicionar/Editar Usuário</h3>
+                            <button onclick="closeUserModal()" class="modal-close">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="userForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Nome Completo</label>
+                                        <input type="text" id="userName" class="form-input" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" id="userEmail" class="form-input" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Telefone</label>
+                                        <input type="tel" id="userPhone" class="form-input">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Tipo de Usuário</label>
+                                        <select id="userType" class="form-input" required>
+                                            <option value="">Selecionar tipo</option>
+                                            <option value="admin">Administrador</option>
+                                            <option value="seller">Vendedor</option>
+                                            <option value="buyer">Comprador</option>
+                                            <option value="delivery">Entregador</option>
+                                            <option value="staff">Funcionário</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Senha</label>
+                                        <input type="password" id="userPassword" class="form-input">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Confirmar Senha</label>
+                                        <input type="password" id="userPasswordConfirm" class="form-input">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Endereço</label>
+                                    <textarea id="userAddress" class="form-input" rows="3"></textarea>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Status</label>
+                                        <select id="userStatus" class="form-input">
+                                            <option value="active">Ativo</option>
+                                            <option value="inactive">Inativo</option>
+                                            <option value="suspended">Suspenso</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Data de Nascimento</label>
+                                        <input type="date" id="userBirthDate" class="form-input">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Observações</label>
+                                    <textarea id="userNotes" class="form-input" rows="2"></textarea>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button onclick="closeUserModal()" class="btn btn-secondary">Cancelar</button>
+                            <button onclick="saveUser()" class="btn btn-primary">Salvar Usuário</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Add modal to page
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Show modal
+            document.getElementById('userModal').style.display = 'flex';
+        }
+
+        function closeUserModal() {
+            const modal = document.getElementById('userModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function saveUser() {
+            const userName = document.getElementById('userName').value;
+            const userEmail = document.getElementById('userEmail').value;
+            const userPhone = document.getElementById('userPhone').value;
+            const userType = document.getElementById('userType').value;
+            const userPassword = document.getElementById('userPassword').value;
+            const userPasswordConfirm = document.getElementById('userPasswordConfirm').value;
+            const userAddress = document.getElementById('userAddress').value;
+            const userStatus = document.getElementById('userStatus').value;
+            const userBirthDate = document.getElementById('userBirthDate').value;
+            const userNotes = document.getElementById('userNotes').value;
+            
+            // Validation
+            if (!userName || !userEmail || !userType) {
+                alert('Por favor, preencha todos os campos obrigatórios!');
+                return;
+            }
+            
+            if (userPassword && userPassword !== userPasswordConfirm) {
+                alert('As senhas não coincidem!');
+                return;
+            }
+            
+            // Here you would save to backend
+            console.log('Saving user:', {
+                userName,
+                userEmail,
+                userPhone,
+                userType,
+                userPassword,
+                userAddress,
+                userStatus,
+                userBirthDate,
+                userNotes
+            });
+            
+            alert('Usuário salvo com sucesso!');
+            closeUserModal();
+            
+            // Refresh user table (you would reload from backend)
+            // refreshUserTable();
+        }
+
+        function editUser(userId) {
+            // Load user data and open modal in edit mode
+            console.log('Editing user:', userId);
+            
+            // For now, just open the modal
+            openUserModal();
+            
+            // In a real implementation, you would:
+            // 1. Fetch user data from backend
+            // 2. Populate the form fields
+            // 3. Change modal title to "Editar Usuário"
+            // 4. Update save function to handle updates
+        }
+
+        function deleteUser(userId) {
+            if (confirm('Tem certeza que deseja excluir este usuário?')) {
+                console.log('Deleting user:', userId);
+                alert('Usuário excluído com sucesso!');
+                // Refresh user table
+            }
+        }
+
+        function toggleUserStatus(userId) {
+            console.log('Toggling user status:', userId);
+            alert('Status do usuário alterado com sucesso!');
+            // Refresh user table
+        }
+
+        function openDeliveryModal() {
+            // Create modal HTML
+            const modalHTML = `
+                <div id="deliveryModal" class="modal-overlay">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Adicionar Entregador</h3>
+                            <button onclick="closeDeliveryModal()" class="modal-close">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="deliveryForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Nome Completo</label>
+                                        <input type="text" id="deliveryName" class="form-input" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Telefone</label>
+                                        <input type="tel" id="deliveryPhone" class="form-input" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Zona de Atuação</label>
+                                        <select id="deliveryZone" class="form-input" required>
+                                            <option value="">Selecionar zona</option>
+                                            <option value="luanda-centro">Luanda Centro</option>
+                                            <option value="talatona">Talatona</option>
+                                            <option value="kilamba">Kilamba</option>
+                                            <option value="viana">Viana</option>
+                                            <option value="cacuaco">Cacuaco</option>
+                                            <option value="belas">Belas</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Taxa por Entrega (AOA)</label>
+                                        <input type="number" id="deliveryFee" class="form-input" min="1000" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Tipo de Veículo</label>
+                                        <select id="deliveryVehicle" class="form-input">
+                                            <option value="moto">Moto</option>
+                                            <option value="carro">Carro</option>
+                                            <option value="bicicleta">Bicicleta</option>
+                                            <option value="pe">A pé</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Horário de Trabalho</label>
+                                        <select id="deliverySchedule" class="form-input">
+                                            <option value="full-time">Tempo Integral</option>
+                                            <option value="part-time">Meio Período</option>
+                                            <option value="flexible">Flexível</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Endereço</label>
+                                    <textarea id="deliveryAddress" class="form-input" rows="3"></textarea>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Status</label>
+                                        <select id="deliveryStatus" class="form-input">
+                                            <option value="active">Ativo</option>
+                                            <option value="inactive">Inativo</option>
+                                            <option value="busy">Ocupado</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Data de Contratação</label>
+                                        <input type="date" id="deliveryHireDate" class="form-input">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Observações</label>
+                                    <textarea id="deliveryNotes" class="form-input" rows="2"></textarea>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button onclick="closeDeliveryModal()" class="btn btn-secondary">Cancelar</button>
+                            <button onclick="saveDelivery()" class="btn btn-primary">Salvar Entregador</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Add modal to page
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Show modal
+            document.getElementById('deliveryModal').style.display = 'flex';
+        }
+
+        function closeDeliveryModal() {
+            const modal = document.getElementById('deliveryModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function saveDelivery() {
+            const deliveryName = document.getElementById('deliveryName').value;
+            const deliveryPhone = document.getElementById('deliveryPhone').value;
+            const deliveryZone = document.getElementById('deliveryZone').value;
+            const deliveryFee = document.getElementById('deliveryFee').value;
+            const deliveryVehicle = document.getElementById('deliveryVehicle').value;
+            const deliverySchedule = document.getElementById('deliverySchedule').value;
+            const deliveryAddress = document.getElementById('deliveryAddress').value;
+            const deliveryStatus = document.getElementById('deliveryStatus').value;
+            const deliveryHireDate = document.getElementById('deliveryHireDate').value;
+            const deliveryNotes = document.getElementById('deliveryNotes').value;
+            
+            // Validation
+            if (!deliveryName || !deliveryPhone || !deliveryZone || !deliveryFee) {
+                alert('Por favor, preencha todos os campos obrigatórios!');
+                return;
+            }
+            
+            // Here you would save to backend
+            console.log('Saving delivery person:', {
+                deliveryName,
+                deliveryPhone,
+                deliveryZone,
+                deliveryFee,
+                deliveryVehicle,
+                deliverySchedule,
+                deliveryAddress,
+                deliveryStatus,
+                deliveryHireDate,
+                deliveryNotes
+            });
+            
+            alert('Entregador salvo com sucesso!');
+            closeDeliveryModal();
+            
+            // Refresh delivery table
+            // refreshDeliveryTable();
+        }
+
+        // Transaction functions
+        function applyTransactionFilters() {
+            const status = document.getElementById('transactionStatus').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const minAmount = document.getElementById('minAmount').value;
+            const maxAmount = document.getElementById('maxAmount').value;
+            
+            console.log('Applying transaction filters:', {
+                status,
+                paymentMethod,
+                startDate,
+                endDate,
+                minAmount,
+                maxAmount
+            });
+            
+            // Here you would filter transactions from backend
+            alert('Filtros aplicados com sucesso!');
+        }
+
+        function clearTransactionFilters() {
+            document.getElementById('transactionStatus').value = '';
+            document.getElementById('paymentMethod').value = '';
+            document.getElementById('startDate').value = '';
+            document.getElementById('endDate').value = '';
+            document.getElementById('minAmount').value = '';
+            document.getElementById('maxAmount').value = '';
+            
+            console.log('Transaction filters cleared');
+            alert('Filtros limpos!');
+        }
+
+        function exportTransactions() {
+            console.log('Exporting transactions to CSV...');
+            alert('Exportação CSV iniciada! O arquivo será baixado em breve.');
+        }
+
+        function exportTransactionsPDF() {
+            console.log('Exporting transactions to PDF...');
+            alert('Exportação PDF iniciada! O arquivo será baixado em breve.');
+        }
+
+        function viewTransactionDetails(transactionId) {
+            console.log('Viewing transaction details:', transactionId);
+            
+            // Create modal with transaction details
+            const modalHTML = `
+                <div id="transactionModal" class="modal-overlay">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Detalhes da Transação #${transactionId}</h3>
+                            <button onclick="closeTransactionModal()" class="modal-close">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="transaction-details-grid">
+                                <div class="transaction-detail-item">
+                                    <span class="transaction-detail-label">Status</span>
+                                    <span class="transaction-detail-value">Em Escrow</span>
+                                </div>
+                                <div class="transaction-detail-item">
+                                    <span class="transaction-detail-label">Valor</span>
+                                    <span class="transaction-detail-value">AOA 150.000</span>
+                                </div>
+                                <div class="transaction-detail-item">
+                                    <span class="transaction-detail-label">Método de Pagamento</span>
+                                    <span class="transaction-detail-value">Multicaixa Express</span>
+                                </div>
+                                <div class="transaction-detail-item">
+                                    <span class="transaction-detail-label">Data de Criação</span>
+                                    <span class="transaction-detail-value">15/12/2024 14:30</span>
+                                </div>
+                                <div class="transaction-detail-item">
+                                    <span class="transaction-detail-label">Comprador</span>
+                                    <span class="transaction-detail-value">João Silva</span>
+                                </div>
+                                <div class="transaction-detail-item">
+                                    <span class="transaction-detail-label">Vendedor</span>
+                                    <span class="transaction-detail-value">Maria Santos</span>
+                                </div>
+                                <div class="transaction-detail-item">
+                                    <span class="transaction-detail-label">Produto</span>
+                                    <span class="transaction-detail-value">iPhone 15 Pro</span>
+                                </div>
+                                <div class="transaction-detail-item">
+                                    <span class="transaction-detail-label">Taxa de Comissão</span>
+                                    <span class="transaction-detail-value">AOA 15.000 (10%)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="transaction-details">
+                                <h4>Histórico de Status</h4>
+                                <div class="activity-item">
+                                    <div class="activity-dot green"></div>
+                                    <div class="activity-content">
+                                        <p class="activity-title">Transação criada</p>
+                                        <p class="activity-desc">15/12/2024 14:30</p>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-dot blue"></div>
+                                    <div class="activity-content">
+                                        <p class="activity-title">Pagamento confirmado</p>
+                                        <p class="activity-desc">15/12/2024 14:45</p>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-dot yellow"></div>
+                                    <div class="activity-content">
+                                        <p class="activity-title">Em escrow</p>
+                                        <p class="activity-desc">15/12/2024 14:45</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button onclick="closeTransactionModal()" class="btn btn-secondary">Fechar</button>
+                            <button onclick="approveTransaction('${transactionId}')" class="btn btn-primary">Aprovar</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            document.getElementById('transactionModal').style.display = 'flex';
+        }
+
+        function closeTransactionModal() {
+            const modal = document.getElementById('transactionModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function approveTransaction(transactionId) {
+            console.log('Approving transaction:', transactionId);
+            alert('Transação aprovada com sucesso!');
+            closeTransactionModal();
+        }
+
+        // Notification functions
+        function toggleNotificationsDropdown() {
+            const dropdown = document.getElementById('notificationsDropdown');
+            const profileDropdown = document.getElementById('profileDropdown');
+            
+            // Close other dropdown
+            profileDropdown.classList.remove('show');
+            profileDropdown.classList.add('hidden');
+            
+            // Toggle notifications dropdown
+            if (dropdown.classList.contains('hidden')) {
+                dropdown.classList.remove('hidden');
+                dropdown.classList.add('show');
+            } else {
+                dropdown.classList.remove('show');
+                dropdown.classList.add('hidden');
+            }
+            
+            // Add click outside listener
+            if (dropdown.classList.contains('show')) {
+                setTimeout(() => {
+                    document.addEventListener('click', closeNotificationsOnClickOutside);
+                }, 0);
+            }
+        }
+
+        function closeNotificationsOnClickOutside(event) {
+            const dropdown = document.getElementById('notificationsDropdown');
+            const button = event.target.closest('.notification-btn');
+            
+            if (!dropdown.contains(event.target) && !button) {
+                dropdown.classList.remove('show');
+                dropdown.classList.add('hidden');
+                document.removeEventListener('click', closeNotificationsOnClickOutside);
+            }
+        }
+
+        function markAsRead(notificationId) {
+            console.log('Marking notification as read:', notificationId);
+            // Here you would update the notification status in backend
+            
+            // Find the notification item and remove unread class
+            const notificationItem = event.target.closest('.notification-item');
+            if (notificationItem) {
+                notificationItem.classList.remove('unread');
+                
+                // Update badge count
+                const badge = document.querySelector('.notification-badge');
+                const currentCount = parseInt(badge.textContent);
+                if (currentCount > 0) {
+                    badge.textContent = currentCount - 1;
+                    if (currentCount - 1 === 0) {
+                        badge.style.display = 'none';
+                    }
+                }
+            }
+            
+            alert('Notificação marcada como lida!');
+        }
+
+        function markAllAsRead() {
+            console.log('Marking all notifications as read');
+            // Here you would update all notifications status in backend
+            
+            // Remove unread class from all notifications
+            const unreadNotifications = document.querySelectorAll('.notification-item.unread');
+            unreadNotifications.forEach(item => {
+                item.classList.remove('unread');
+            });
+            
+            // Update badge count
+            const badge = document.querySelector('.notification-badge');
+            badge.textContent = '0';
+            badge.style.display = 'none';
+            
+            alert('Todas as notificações foram marcadas como lidas!');
+        }
+
+        function viewAllNotifications() {
+            console.log('Opening all notifications...');
+            
+            // Close dropdown
+            const dropdown = document.getElementById('notificationsDropdown');
+            dropdown.classList.remove('show');
+            dropdown.classList.add('hidden');
+            
+            // Create all notifications modal
+            const modalHTML = `
+                <div id="allNotificationsModal" class="modal-overlay">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Todas as Notificações</h3>
+                            <button onclick="closeAllNotificationsModal()" class="modal-close">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="notifications-filters">
+                                <button onclick="filterNotifications('all')" class="filter-btn active">Todas</button>
+                                <button onclick="filterNotifications('unread')" class="filter-btn">Não lidas</button>
+                                <button onclick="filterNotifications('important')" class="filter-btn">Importantes</button>
+                            </div>
+                            
+                            <div class="notifications-list">
+                                <div class="notification-item unread important">
+                                    <div class="notification-icon">
+                                        <i class="fas fa-exclamation-triangle text-red-500"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <h4>Alerta de Segurança</h4>
+                                        <p>Tentativa de login suspeita detectada</p>
+                                        <span class="notification-time">1 minuto atrás</span>
+                                    </div>
+                                    <button onclick="markAsRead('security')" class="notification-action">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="notification-item unread">
+                                    <div class="notification-icon">
+                                        <i class="fas fa-bell text-blue-500"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <h4>Nova transação criada</h4>
+                                        <p>Transação #TXN003 foi criada por João Silva</p>
+                                        <span class="notification-time">2 minutos atrás</span>
+                                    </div>
+                                    <button onclick="markAsRead('1')" class="notification-action">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="notification-item unread">
+                                    <div class="notification-icon">
+                                        <i class="fas fa-exclamation-triangle text-yellow-500"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <h4>Pagamento pendente</h4>
+                                        <p>Transação #TXN004 aguarda confirmação há 30 minutos</p>
+                                        <span class="notification-time">15 minutos atrás</span>
+                                    </div>
+                                    <button onclick="markAsRead('2')" class="notification-action">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="notification-item">
+                                    <div class="notification-icon">
+                                        <i class="fas fa-check-circle text-green-500"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <h4>Entrega concluída</h4>
+                                        <p>Entrega #DEL001 foi concluída com sucesso</p>
+                                        <span class="notification-time">1 hora atrás</span>
+                                    </div>
+                                    <button onclick="markAsRead('3')" class="notification-action">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="notification-item">
+                                    <div class="notification-icon">
+                                        <i class="fas fa-user-plus text-purple-500"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <h4>Novo usuário registrado</h4>
+                                        <p>Maria Santos se registrou como vendedor</p>
+                                        <span class="notification-time">2 horas atrás</span>
+                                    </div>
+                                    <button onclick="markAsRead('4')" class="notification-action">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="notification-item">
+                                    <div class="notification-icon">
+                                        <i class="fas fa-database text-orange-500"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <h4>Backup concluído</h4>
+                                        <p>Backup automático do sistema foi concluído</p>
+                                        <span class="notification-time">3 horas atrás</span>
+                                    </div>
+                                    <button onclick="markAsRead('5')" class="notification-action">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button onclick="markAllAsRead()" class="btn btn-secondary">Marcar todas como lidas</button>
+                            <button onclick="closeAllNotificationsModal()" class="btn btn-primary">Fechar</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            document.getElementById('allNotificationsModal').style.display = 'flex';
+        }
+
+        function closeAllNotificationsModal() {
+            const modal = document.getElementById('allNotificationsModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function filterNotifications(type) {
+            console.log('Filtering notifications by:', type);
+            
+            // Remove active class from all filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Here you would filter notifications based on type
+            alert(`Filtro aplicado: ${type}`);
+        }
+
+        // User profile functions
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profileDropdown');
+            const notificationsDropdown = document.getElementById('notificationsDropdown');
+            
+            // Close other dropdown
+            notificationsDropdown.classList.remove('show');
+            notificationsDropdown.classList.add('hidden');
+            
+            // Toggle profile dropdown
+            if (dropdown.classList.contains('hidden')) {
+                dropdown.classList.remove('hidden');
+                dropdown.classList.add('show');
+            } else {
+                dropdown.classList.remove('show');
+                dropdown.classList.add('hidden');
+            }
+            
+            // Add click outside listener
+            if (dropdown.classList.contains('show')) {
+                setTimeout(() => {
+                    document.addEventListener('click', closeProfileOnClickOutside);
+                }, 0);
+            }
+        }
+
+        function closeProfileOnClickOutside(event) {
+            const dropdown = document.getElementById('profileDropdown');
+            const button = event.target.closest('.user-info');
+            
+            if (!dropdown.contains(event.target) && !button) {
+                dropdown.classList.remove('show');
+                dropdown.classList.add('hidden');
+                document.removeEventListener('click', closeProfileOnClickOutside);
+            }
+        }
+
+        // Profile dropdown functions
+        function showMyProfile() {
+            console.log('Opening my profile...');
+            
+            // Close dropdown
+            const dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.remove('show');
+            dropdown.classList.add('hidden');
+            
+            // Create profile modal
+            const modalHTML = `
+                <div id="myProfileModal" class="modal-overlay">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Meu Perfil</h3>
+                            <button onclick="closeMyProfileModal()" class="modal-close">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="profile-header">
+                                <div class="profile-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="profile-info">
+                                    <h4>João Silva</h4>
+                                    <p>Administrador</p>
+                                    <span class="profile-status">Online</span>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-details">
+                                <div class="profile-section">
+                                    <h5>Informações Pessoais</h5>
+                                    <div class="profile-grid">
+                                        <div class="profile-item">
+                                            <span class="profile-label">Email:</span>
+                                            <span class="profile-value">joao@securepay.ao</span>
+                                        </div>
+                                        <div class="profile-item">
+                                            <span class="profile-label">Telefone:</span>
+                                            <span class="profile-value">+244 912 345 678</span>
+                                        </div>
+                                        <div class="profile-item">
+                                            <span class="profile-label">Último acesso:</span>
+                                            <span class="profile-value">Hoje, 14:30</span>
+                                        </div>
+                                        <div class="profile-item">
+                                            <span class="profile-label">Membro desde:</span>
+                                            <span class="profile-value">15/01/2024</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="profile-section">
+                                    <h5>Estatísticas</h5>
+                                    <div class="profile-stats">
+                                        <div class="stat-item">
+                                            <span class="stat-number">1,247</span>
+                                            <span class="stat-label">Transações</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">AOA 2.5M</span>
+                                            <span class="stat-label">Volume</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">99.8%</span>
+                                            <span class="stat-label">Taxa de Sucesso</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button onclick="closeMyProfileModal()" class="btn btn-secondary">Fechar</button>
+                            <button onclick="editMyProfile()" class="btn btn-primary">Editar Perfil</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            document.getElementById('myProfileModal').style.display = 'flex';
+        }
+
+        function closeMyProfileModal() {
+            const modal = document.getElementById('myProfileModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function editMyProfile() {
+            console.log('Opening edit profile form...');
+            
+            // Close the profile modal first
+            closeMyProfileModal();
+            
+            // Create edit profile modal
+            const modalHTML = `
+                <div id="editProfileModal" class="modal-overlay">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Editar Perfil</h3>
+                            <button onclick="closeEditProfileModal()" class="modal-close">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="editProfileForm" onsubmit="saveProfileChanges(event)">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Nome Completo</label>
+                                        <input type="text" name="fullName" value="João Silva" class="form-input" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" name="email" value="joao@securepay.ao" class="form-input" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Telefone</label>
+                                        <input type="tel" name="phone" value="+244 912 345 678" class="form-input" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Cargo</label>
+                                        <input type="text" name="position" value="Administrador" class="form-input" readonly>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Data de Nascimento</label>
+                                        <input type="date" name="birthDate" value="1990-05-15" class="form-input">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Endereço</label>
+                                        <input type="text" name="address" value="Luanda, Angola" class="form-input">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Nova Senha</label>
+                                        <input type="password" name="newPassword" class="form-input" placeholder="Deixe em branco para manter a atual">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Confirmar Nova Senha</label>
+                                        <input type="password" name="confirmPassword" class="form-input" placeholder="Confirme a nova senha">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-section">
+                                    <h4>Preferências</h4>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label class="form-label">Idioma</label>
+                                            <select name="language" class="form-input">
+                                                <option value="pt">Português</option>
+                                                <option value="en">English</option>
+                                                <option value="es">Español</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label class="form-label">Fuso Horário</label>
+                                            <select name="timezone" class="form-input">
+                                                <option value="Africa/Luanda">Luanda (GMT+1)</option>
+                                                <option value="UTC">UTC</option>
+                                                <option value="Europe/London">London (GMT+0)</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label class="form-label">Moeda Padrão</label>
+                                            <select name="currency" class="form-input">
+                                                <option value="AOA">AOA (Kwanza)</option>
+                                                <option value="USD">USD (Dólar)</option>
+                                                <option value="EUR">EUR (Euro)</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label class="form-label">Notificações</label>
+                                            <div class="checkbox-group">
+                                                <label class="checkbox-item">
+                                                    <input type="checkbox" name="emailNotifications" checked>
+                                                    <span>Notificações por Email</span>
+                                                </label>
+                                                <label class="checkbox-item">
+                                                    <input type="checkbox" name="smsNotifications">
+                                                    <span>Notificações por SMS</span>
+                                                </label>
+                                                <label class="checkbox-item">
+                                                    <input type="checkbox" name="pushNotifications" checked>
+                                                    <span>Notificações Push</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-section">
+                                    <h4>Segurança</h4>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label class="form-label">Senha Atual</label>
+                                            <input type="password" name="currentPassword" class="form-input" placeholder="Digite sua senha atual">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label class="form-label">Autenticação de Dois Fatores</label>
+                                            <div class="toggle-group">
+                                                <label class="toggle-switch">
+                                                    <input type="checkbox" name="twoFactorAuth">
+                                                    <span class="toggle-slider"></span>
+                                                </label>
+                                                <span class="toggle-label">Ativar 2FA</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button onclick="closeEditProfileModal()" class="btn btn-secondary">Cancelar</button>
+                            <button onclick="saveProfileChanges()" class="btn btn-primary">Salvar Alterações</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            document.getElementById('editProfileModal').style.display = 'flex';
+        }
+
+        function closeEditProfileModal() {
+            const modal = document.getElementById('editProfileModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function saveProfileChanges(event) {
+            if (event) {
+                event.preventDefault();
+            }
+            
+            console.log('Saving profile changes...');
+            
+            // Get form data
+            const form = document.getElementById('editProfileForm');
+            const formData = new FormData(form);
+            
+            // Validate passwords if changing
+            const newPassword = formData.get('newPassword');
+            const confirmPassword = formData.get('confirmPassword');
+            const currentPassword = formData.get('currentPassword');
+            
+            if (newPassword && newPassword !== confirmPassword) {
+                alert('As senhas não coincidem!');
+                return;
+            }
+            
+            if (newPassword && !currentPassword) {
+                alert('Digite sua senha atual para alterar a senha!');
+                return;
+            }
+            
+            // Simulate API call
+            setTimeout(() => {
+                alert('Perfil atualizado com sucesso!');
+                closeEditProfileModal();
+                
+                // Update the profile display
+                updateProfileDisplay(formData);
+            }, 1000);
+        }
+
+        function updateProfileDisplay(formData) {
+            // Update the profile modal with new data
+            const name = formData.get('fullName');
+            const email = formData.get('email');
+            const phone = formData.get('phone');
+            
+            // Here you would update the profile display in the main profile modal
+            console.log('Profile updated:', { name, email, phone });
+        }
+
+        function showSettings() {
+            console.log('Opening settings...');
+            
+            // Close dropdown
+            const dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.remove('show');
+            dropdown.classList.add('hidden');
+            
+            // Navigate to settings tab
+            showTab('settings');
+        }
+
+        function showReports() {
+            console.log('Opening reports...');
+            
+            // Close dropdown
+            const dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.remove('show');
+            dropdown.classList.add('hidden');
+            
+            // Create reports modal
+            const modalHTML = `
+                <div id="reportsModal" class="modal-overlay">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Relatórios</h3>
+                            <button onclick="closeReportsModal()" class="modal-close">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="reports-grid">
+                                <div class="report-card">
+                                    <div class="report-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <h4>Relatório de Transações</h4>
+                                    <p>Análise detalhada de todas as transações</p>
+                                    <button onclick="generateTransactionReport()" class="btn btn-primary">Gerar</button>
+                                </div>
+                                
+                                <div class="report-card">
+                                    <div class="report-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <h4>Relatório de Usuários</h4>
+                                    <p>Estatísticas de usuários e atividades</p>
+                                    <button onclick="generateUserReport()" class="btn btn-primary">Gerar</button>
+                                </div>
+                                
+                                <div class="report-card">
+                                    <div class="report-icon">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                    </div>
+                                    <h4>Relatório Financeiro</h4>
+                                    <p>Análise de receitas e comissões</p>
+                                    <button onclick="generateFinancialReport()" class="btn btn-primary">Gerar</button>
+                                </div>
+                                
+                                <div class="report-card">
+                                    <div class="report-icon">
+                                        <i class="fas fa-truck"></i>
+                                    </div>
+                                    <h4>Relatório de Entregas</h4>
+                                    <p>Performance e estatísticas de entregas</p>
+                                    <button onclick="generateDeliveryReport()" class="btn btn-primary">Gerar</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button onclick="closeReportsModal()" class="btn btn-secondary">Fechar</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            document.getElementById('reportsModal').style.display = 'flex';
+        }
+
+        function closeReportsModal() {
+            const modal = document.getElementById('reportsModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function generateTransactionReport() {
+            console.log('Generating transaction report...');
+            alert('Relatório de transações será gerado e baixado!');
+        }
+
+        function generateUserReport() {
+            console.log('Generating user report...');
+            alert('Relatório de usuários será gerado e baixado!');
+        }
+
+        function generateFinancialReport() {
+            console.log('Generating financial report...');
+            alert('Relatório financeiro será gerado e baixado!');
+        }
+
+        function generateDeliveryReport() {
+            console.log('Generating delivery report...');
+            alert('Relatório de entregas será gerado e baixado!');
+        }
+
+        function showHelp() {
+            console.log('Opening help...');
+            
+            // Close dropdown
+            const dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.remove('show');
+            dropdown.classList.add('hidden');
+            
+            // Create help modal
+            const modalHTML = `
+                <div id="helpModal" class="modal-overlay">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Central de Ajuda</h3>
+                            <button onclick="closeHelpModal()" class="modal-close">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="help-sections">
+                                <div class="help-section">
+                                    <h4><i class="fas fa-question-circle"></i> Perguntas Frequentes</h4>
+                                    <div class="faq-item">
+                                        <h5>Como adicionar um novo usuário?</h5>
+                                        <p>Vá para a aba "Usuários" e clique em "Adicionar Usuário".</p>
+                                    </div>
+                                    <div class="faq-item">
+                                        <h5>Como configurar pagamentos?</h5>
+                                        <p>Acesse "Configurações" e configure as APIs de pagamento.</p>
+                                    </div>
+                                    <div class="faq-item">
+                                        <h5>Como gerar relatórios?</h5>
+                                        <p>Use o menu de perfil e selecione "Relatórios".</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="help-section">
+                                    <h4><i class="fas fa-phone"></i> Contato</h4>
+                                    <p><strong>Email:</strong> suporte@securepay.ao</p>
+                                    <p><strong>Telefone:</strong> +244 912 345 678</p>
+                                    <p><strong>Horário:</strong> Segunda a Sexta, 8h às 18h</p>
+                                </div>
+                                
+                                <div class="help-section">
+                                    <h4><i class="fas fa-book"></i> Documentação</h4>
+                                    <a href="#" class="help-link">Manual do Administrador</a>
+                                    <a href="#" class="help-link">Guia de Configuração</a>
+                                    <a href="#" class="help-link">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button onclick="closeHelpModal()" class="btn btn-secondary">Fechar</button>
+                            <button onclick="contactSupport()" class="btn btn-primary">Contactar Suporte</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            document.getElementById('helpModal').style.display = 'flex';
+        }
+
+        function closeHelpModal() {
+            const modal = document.getElementById('helpModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function contactSupport() {
+            console.log('Contacting support...');
+            alert('Redirecionando para o suporte...');
+        }
+
+        function logout() {
+            console.log('Logging out...');
+            
+            if (confirm('Tem certeza que deseja sair?')) {
+                // Close dropdown
+                const dropdown = document.getElementById('profileDropdown');
+                dropdown.classList.remove('show');
+                dropdown.classList.add('hidden');
+                
+                // Simulate logout
+                alert('Sessão encerrada com sucesso!');
+                window.location.href = '/login';
+            }
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load initial data
+            console.log('Admin dashboard loaded');
+            
+            // Show dashboard tab by default
+            showTab('dashboard');
+            
+            // Add click event listeners to all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const tabName = this.getAttribute('onclick').match(/showTab\('([^']+)'\)/)[1];
+                    showTab(tabName);
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

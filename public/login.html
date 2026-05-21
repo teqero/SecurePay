@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SecurePay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Fallback CSS caso Tailwind não carregue */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-container {
+            max-width: 400px;
+            width: 100%;
+            margin: 0 16px;
+        }
+        
+        .logo-container {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        
+        .logo i {
+            color: white;
+            font-size: 32px;
+        }
+        
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            color: #6b7280;
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 32px;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+        
+        .form-label i {
+            margin-right: 8px;
+            color: #0ea5e9;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+        
+        .password-container {
+            position: relative;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+        }
+        
+        .toggle-password:hover {
+            color: #374151;
+        }
+        
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox-container input {
+            margin-right: 8px;
+        }
+        
+        .forgot-password {
+            color: #0ea5e9;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .forgot-password:hover {
+            color: #0284c7;
+        }
+        
+        .login-button {
+            width: 100%;
+            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+            color: white;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .login-button:hover {
+            background: linear-gradient(135deg, #0284c7 0%, #7c3aed 100%);
+            transform: scale(1.02);
+        }
+        
+        .divider {
+            margin: 24px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-top: 1px solid #d1d5db;
+        }
+        
+        .divider span {
+            padding: 0 16px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        
+        .social-button {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+        
+        .social-button.facebook {
+            background: #1877f2;
+            color: white;
+        }
+        
+        .social-button.facebook:hover {
+            background: #166fe5;
+        }
+        
+        .social-button.google {
+            background: #ea4335;
+            color: white;
+        }
+        
+        .social-button.google:hover {
+            background: #d33b2e;
+        }
+        
+        .register-link {
+            text-align: center;
+            margin-top: 24px;
+        }
+        
+        .register-link a {
+            color: #0ea5e9;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .register-link a:hover {
+            color: #0284c7;
+        }
+        
+        .security-info {
+            margin-top: 24px;
+            text-align: center;
+        }
+        
+        .security-item {
+            display: inline-flex;
+            align-items: center;
+            margin: 0 16px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+        
+        .security-item i {
+            margin-right: 4px;
+        }
+        
+        .security-item.ssl i {
+            color: #10b981;
+        }
+        
+        .security-item.twofa i {
+            color: #3b82f6;
+        }
+        
+        .security-item.protection i {
+            color: #8b5cf6;
+        }
+        
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            max-width: 400px;
+            width: 100%;
+            margin: 0 16px;
+        }
+        
+        .modal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .modal-icon {
+            width: 40px;
+            height: 40px;
+            background: #fef2f2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+        
+        .modal-icon i {
+            color: #dc2626;
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+        }
+        
+        .modal-message {
+            color: #6b7280;
+            margin-bottom: 16px;
+        }
+        
+        .modal-button {
+            width: 100%;
+            background: #dc2626;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .modal-button:hover {
+            background: #b91c1c;
+        }
+        
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e'
+                        },
+                        secondary: {
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="login-container">
+        <!-- Logo e Título -->
+        <div class="logo-container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h1 class="title">SecurePay</h1>
+            <p class="subtitle">Faça login na sua conta</p>
+        </div>
+
+        <!-- Formulário de Login -->
+        <div class="form-container">
+            <form id="loginForm" class="space-y-6">
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email" class="form-label">
+                        <i class="fas fa-envelope"></i>Email
+                    </label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        required
+                        class="form-input"
+                        placeholder="seu@email.com"
+                    >
+                </div>
+
+                <!-- Senha -->
+                <div class="form-group">
+                    <label for="password" class="form-label">
+                        <i class="fas fa-lock"></i>Senha
+                    </label>
+                    <div class="password-container">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            required
+                            class="form-input"
+                            placeholder="••••••••"
+                        >
+                        <button 
+                            type="button" 
+                            id="togglePassword"
+                            class="toggle-password"
+                        >
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lembrar de mim e Esqueci a senha -->
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="remember">
+                        <span>Lembrar de mim</span>
+                    </label>
+                    <a href="#" class="forgot-password">
+                        Esqueci a senha
+                    </a>
+                </div>
+
+                <!-- Botão de Login -->
+                <button 
+                    type="submit" 
+                    class="login-button"
+                >
+                    <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i>Entrar
+                </button>
+            </form>
+
+            <!-- Divisor -->
+            <div class="divider">
+                <span>ou</span>
+            </div>
+
+            <!-- Botões de Login Social -->
+            <div>
+                <button class="social-button facebook">
+                    <i class="fab fa-facebook-f" style="margin-right: 8px;"></i>Continuar com Facebook
+                </button>
+                <button class="social-button google">
+                    <i class="fab fa-google" style="margin-right: 8px;"></i>Continuar com Google
+                </button>
+            </div>
+
+            <!-- Link para Registro -->
+            <div class="register-link">
+                <p>
+                    Não tem uma conta? 
+                    <a href="/register">Registre-se aqui</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Informações de Segurança -->
+        <div class="security-info">
+            <div class="security-item ssl">
+                <i class="fas fa-shield-alt"></i>
+                <span>SSL Seguro</span>
+            </div>
+            <div class="security-item twofa">
+                <i class="fas fa-lock"></i>
+                <span>2FA Disponível</span>
+            </div>
+            <div class="security-item protection">
+                <i class="fas fa-user-shield"></i>
+                <span>Proteção de Dados</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Erro -->
+    <div id="errorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3 class="modal-title">Erro de Login</h3>
+            </div>
+            <p id="errorMessage" class="modal-message">Credenciais inválidas. Tente novamente.</p>
+            <button onclick="closeErrorModal()" class="modal-button">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Handle form submission
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right: 8px;"></i>Entrando...';
+            submitBtn.disabled = true;
+            this.classList.add('loading');
+            
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email,
+                        password,
+                        remember
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Store token if provided
+                    if (data.token) {
+                        localStorage.setItem('token', data.token);
+                    }
+                    
+                    // Store user info
+                    if (data.user) {
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                    }
+                    
+                    // Redirect based on user role
+                    const role = data.user?.role || 'buyer';
+                    switch(role) {
+                        case 'admin':
+                            window.location.href = '/admin';
+                            break;
+                        case 'seller':
+                            window.location.href = '/seller-dashboard';
+                            break;
+                        case 'delivery':
+                            window.location.href = '/delivery-dashboard';
+                            break;
+                        default:
+                            window.location.href = '/dashboard';
+                    }
+                } else {
+                    showError(data.error || 'Erro ao fazer login');
+                }
+            } catch (error) {
+                console.error('Erro no login:', error);
+                showError('Erro de conexão. Tente novamente.');
+            } finally {
+                // Restore button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                this.classList.remove('loading');
+            }
+        });
+
+        function showError(message) {
+            document.getElementById('errorMessage').textContent = message;
+            document.getElementById('errorModal').classList.add('show');
+        }
+
+        function closeErrorModal() {
+            document.getElementById('errorModal').classList.remove('show');
+        }
+
+        // Auto-fill for demo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if we're in demo mode
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('demo') === 'true') {
+                document.getElementById('email').value = 'admin@securepay.ao';
+                document.getElementById('password').value = 'admin123';
+            }
+        });
+    </script>
+</body>
+</html> 
