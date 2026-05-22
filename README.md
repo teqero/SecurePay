@@ -106,6 +106,56 @@ node test-integrations.js
 node test-admin.js
 ```
 
+## 📱 Componente Mobile (Android e iOS)
+
+Foi adicionada uma aplicacao mobile em [mobile/package.json](mobile/package.json), preparada com Expo para correr em Android e iOS.
+
+### O que esta incluido
+
+- App mobile com navegacao por abas simples
+- Tela Home com resumo funcional do SecurePay
+- Tela Login integrada ao endpoint `/api/auth/login`
+- Tela API para verificar conectividade com `/health` e `/api/test`
+- Configuracao de URL da API por variavel de ambiente
+
+### Como executar o mobile
+
+1. Entrar na pasta mobile:
+
+```bash
+cd mobile
+```
+
+2. Instalar dependencias:
+
+```bash
+npm install
+```
+
+3. Configurar URL da API (opcional, recomendado em dispositivo fisico):
+
+```bash
+cp .env.example .env
+```
+
+4. Iniciar Expo:
+
+```bash
+npm run start
+```
+
+5. Abrir no simulador/emulador:
+
+- Android: `npm run android`
+- iOS: `npm run ios`
+
+### URL da API no mobile
+
+- Android emulator: `http://10.0.2.2:3001`
+- iOS simulator: `http://localhost:3001`
+- Dispositivo fisico: usar o IP local da maquina no `.env`
+
+
 ## 👤 Usuários de Teste
 
 ### Administrador
