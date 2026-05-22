@@ -1613,6 +1613,208 @@
             color: #374151;
         }
     </style>
+    <style>
+        :root {
+            --bg: #070b14;
+            --panel: rgba(13, 22, 44, 0.62);
+            --panel-strong: rgba(17, 28, 54, 0.9);
+            --text: #e6eeff;
+            --muted: #98a7cf;
+            --primary: #38bdf8;
+            --secondary: #8b5cf6;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --border: rgba(120, 151, 255, 0.18);
+            --glow: 0 0 0 1px rgba(56, 189, 248, 0.15), 0 8px 30px rgba(20, 30, 80, 0.4);
+        }
+
+        body {
+            background:
+                radial-gradient(900px 600px at 15% -10%, rgba(56, 189, 248, 0.15), transparent 60%),
+                radial-gradient(900px 700px at 85% -15%, rgba(139, 92, 246, 0.18), transparent 62%),
+                linear-gradient(160deg, #060912 0%, #0a1020 40%, #0c1528 100%) !important;
+            color: var(--text);
+        }
+
+        .header,
+        .nav,
+        .stat-card,
+        .content-card,
+        .modal-content,
+        .dropdown-menu,
+        .escrow-item,
+        .delivery-item,
+        .pending-delivery,
+        .form-input,
+        .data-table thead,
+        .settings-grid .content-card {
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border) !important;
+            box-shadow: var(--glow);
+        }
+
+        .header,
+        .nav,
+        .stat-card,
+        .content-card,
+        .modal-content,
+        .dropdown-menu,
+        .escrow-item,
+        .delivery-item,
+        .pending-delivery,
+        .settings-grid .content-card {
+            background: var(--panel) !important;
+        }
+
+        .header-title,
+        .card-title,
+        .stat-value,
+        .data-table td,
+        .data-table th,
+        .form-label,
+        .user-name,
+        .profile-info h4,
+        .modal-header h3 {
+            color: var(--text) !important;
+        }
+
+        .header-subtitle,
+        .stat-info h3,
+        .activity-desc,
+        .user-role,
+        .profile-label,
+        .transaction-detail-label,
+        .payment-status-label,
+        .form-help,
+        .notification-time {
+            color: var(--muted) !important;
+        }
+
+        .logo {
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35), 0 8px 24px rgba(139, 92, 246, 0.2);
+        }
+
+        .tab-btn {
+            color: #a8b8dd !important;
+            border-radius: 10px;
+            border: 1px solid transparent;
+        }
+
+        .tab-btn:hover {
+            color: var(--text) !important;
+            border-color: rgba(56, 189, 248, 0.4);
+            background: rgba(56, 189, 248, 0.12) !important;
+        }
+
+        .tab-btn.active {
+            color: #dff6ff !important;
+            border-bottom-color: transparent !important;
+            border: 1px solid rgba(56, 189, 248, 0.5) !important;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(139, 92, 246, 0.2)) !important;
+            box-shadow: 0 6px 18px rgba(56, 189, 248, 0.22);
+        }
+
+        .btn {
+            border: 1px solid rgba(130, 154, 255, 0.22);
+            box-shadow: 0 8px 20px rgba(9, 16, 36, 0.45);
+            transition: all .22s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%) !important;
+            color: #eff7ff !important;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, rgba(148, 163, 184, 0.18), rgba(100, 116, 139, 0.3)) !important;
+            color: #d7e4ff !important;
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%) !important;
+            color: #edfff2 !important;
+        }
+
+        .btn-blue {
+            background: linear-gradient(135deg, #2563eb 0%, #22d3ee 100%) !important;
+            color: #eff7ff !important;
+        }
+
+        .btn-danger {
+            color: #fca5a5 !important;
+        }
+
+        .form-input,
+        select.form-input,
+        textarea.form-input {
+            background: rgba(6, 14, 30, 0.62) !important;
+            color: #e5efff !important;
+            border: 1px solid rgba(120, 151, 255, 0.2) !important;
+        }
+
+        .form-input:focus,
+        select.form-input:focus,
+        textarea.form-input:focus {
+            border-color: rgba(56, 189, 248, 0.7) !important;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2) !important;
+        }
+
+        .data-table thead {
+            background: rgba(14, 24, 48, 0.9) !important;
+        }
+
+        .data-table tbody tr:hover {
+            background: rgba(56, 189, 248, 0.08) !important;
+        }
+
+        .status-badge.status-completed,
+        .status-badge.status-active {
+            background: rgba(34, 197, 94, 0.2) !important;
+            color: #86efac !important;
+        }
+
+        .status-badge.status-pending {
+            background: rgba(245, 158, 11, 0.22) !important;
+            color: #fde68a !important;
+        }
+
+        .status-badge.status-processing {
+            background: rgba(59, 130, 246, 0.22) !important;
+            color: #93c5fd !important;
+        }
+
+        .status-badge.status-escrow {
+            background: rgba(139, 92, 246, 0.24) !important;
+            color: #d8b4fe !important;
+        }
+
+        .toast-futuristic {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 12000;
+            background: rgba(10, 18, 36, 0.9);
+            border: 1px solid rgba(120, 151, 255, 0.28);
+            color: #e6f1ff;
+            border-radius: 12px;
+            padding: 12px 16px;
+            min-width: 250px;
+            box-shadow: var(--glow);
+            animation: toastIn .25s ease;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
 <body class="bg-gray-50">
     <!-- Header -->
@@ -2678,6 +2880,24 @@
     </main>
 
     <script>
+        // UX helpers
+        function showToast(message, type = 'success') {
+            const existing = document.querySelector('.toast-futuristic');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.className = 'toast-futuristic';
+            const icon = type === 'error' ? 'fa-circle-xmark' : type === 'warning' ? 'fa-triangle-exclamation' : 'fa-circle-check';
+            toast.innerHTML = `<i class="fas ${icon}" style="margin-right:8px;color:${type === 'error' ? '#fca5a5' : type === 'warning' ? '#fde68a' : '#86efac'}"></i>${message}`;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 220);
+            }, 2200);
+        }
+
         // Tab functionality
         function showTab(tabName) {
             console.log('Showing tab:', tabName);
@@ -2735,13 +2955,13 @@
                 timezone
             });
             
-            alert('Configurações de Sistema salvas com sucesso!');
+            showToast('Configurações de Sistema salvas com sucesso!');
         }
 
         function testMulticaixaConnection() {
             // Test Multicaixa connection
             console.log('Testing Multicaixa connection...');
-            alert('Conexão com Multicaixa testada com sucesso!');
+            showToast('Conexão com Multicaixa testada com sucesso!');
         }
 
         function saveMulticaixaSettings() {
@@ -2762,13 +2982,13 @@
                 multicaixaEnvironment
             });
             
-            alert('Configurações de Multicaixa salvas com sucesso!');
+            showToast('Configurações de Multicaixa salvas com sucesso!');
         }
 
         function testEmisConnection() {
             // Test EMIS connection
             console.log('Testing EMIS connection...');
-            alert('Conexão com EMIS testada com sucesso!');
+            showToast('Conexão com EMIS testada com sucesso!');
         }
 
         function saveEmisSettings() {
@@ -2789,13 +3009,13 @@
                 emisEnvironment
             });
             
-            alert('Configurações de EMIS salvas com sucesso!');
+            showToast('Configurações de EMIS salvas com sucesso!');
         }
 
         function testEmailService() {
             // Test Email Service
             console.log('Testing Email Service...');
-            alert('Serviço de Email testado com sucesso!');
+            showToast('Serviço de Email testado com sucesso!');
         }
 
         function saveEmailSettings() {
@@ -2814,13 +3034,13 @@
                 senderName
             });
             
-            alert('Configurações de Email salvas com sucesso!');
+            showToast('Configurações de Email salvas com sucesso!');
         }
 
         function testSmsService() {
             // Test SMS Service
             console.log('Testing SMS Service...');
-            alert('Serviço de SMS testado com sucesso!');
+            showToast('Serviço de SMS testado com sucesso!');
         }
 
         function saveSmsSettings() {
@@ -2837,7 +3057,7 @@
                 smsFromNumber
             });
             
-            alert('Configurações de SMS salvas com sucesso!');
+            showToast('Configurações de SMS salvas com sucesso!');
         }
 
         function saveVATSettings() {
@@ -2873,7 +3093,7 @@
                 vatExemptInsurance
             });
             
-            alert('Configurações de IVA salvas com sucesso!');
+            showToast('Configurações de IVA salvas com sucesso!');
         }
 
         function saveDeliverySettings() {
@@ -2903,7 +3123,7 @@
                 volumeDiscounts: { volumeDiscount1, volumeDiscount2 }
             });
             
-            alert('Configurações de entrega salvas com sucesso!');
+            showToast('Configurações de entrega salvas com sucesso!');
         }
 
         function testDeliveryCalculation() {
@@ -3166,7 +3386,7 @@
                 securityLogs
             });
             
-            alert('Configurações de Segurança salvas com sucesso!');
+            showToast('Configurações de Segurança salvas com sucesso!');
         }
 
         function openUserModal() {
@@ -3306,7 +3526,7 @@
                 userNotes
             });
             
-            alert('Usuário salvo com sucesso!');
+            showToast('Usuário salvo com sucesso!');
             closeUserModal();
             
             // Refresh user table (you would reload from backend)
@@ -3330,14 +3550,14 @@
         function deleteUser(userId) {
             if (confirm('Tem certeza que deseja excluir este usuário?')) {
                 console.log('Deleting user:', userId);
-                alert('Usuário excluído com sucesso!');
+                showToast('Usuário excluído com sucesso!');
                 // Refresh user table
             }
         }
 
         function toggleUserStatus(userId) {
             console.log('Toggling user status:', userId);
-            alert('Status do usuário alterado com sucesso!');
+            showToast('Status do usuário alterado com sucesso!');
             // Refresh user table
         }
 
@@ -3484,7 +3704,7 @@
                 deliveryNotes
             });
             
-            alert('Entregador salvo com sucesso!');
+            showToast('Entregador salvo com sucesso!');
             closeDeliveryModal();
             
             // Refresh delivery table
@@ -3510,7 +3730,7 @@
             });
             
             // Here you would filter transactions from backend
-            alert('Filtros aplicados com sucesso!');
+            showToast('Filtros aplicados com sucesso!');
         }
 
         function clearTransactionFilters() {
@@ -3522,17 +3742,17 @@
             document.getElementById('maxAmount').value = '';
             
             console.log('Transaction filters cleared');
-            alert('Filtros limpos!');
+            showToast('Filtros limpos!');
         }
 
         function exportTransactions() {
             console.log('Exporting transactions to CSV...');
-            alert('Exportação CSV iniciada! O arquivo será baixado em breve.');
+            showToast('Exportação CSV iniciada! O arquivo será baixado em breve.');
         }
 
         function exportTransactionsPDF() {
             console.log('Exporting transactions to PDF...');
-            alert('Exportação PDF iniciada! O arquivo será baixado em breve.');
+            showToast('Exportação PDF iniciada! O arquivo será baixado em breve.');
         }
 
         function viewTransactionDetails(transactionId) {
@@ -3630,7 +3850,7 @@
 
         function approveTransaction(transactionId) {
             console.log('Approving transaction:', transactionId);
-            alert('Transação aprovada com sucesso!');
+            showToast('Transação aprovada com sucesso!');
             closeTransactionModal();
         }
 
@@ -3691,7 +3911,7 @@
                 }
             }
             
-            alert('Notificação marcada como lida!');
+            showToast('Notificação marcada como lida!');
         }
 
         function markAllAsRead() {
@@ -3709,7 +3929,7 @@
             badge.textContent = '0';
             badge.style.display = 'none';
             
-            alert('Todas as notificações foram marcadas como lidas!');
+            showToast('Todas as notificações foram marcadas como lidas!');
         }
 
         function viewAllNotifications() {
@@ -3854,7 +4074,7 @@
             event.target.classList.add('active');
             
             // Here you would filter notifications based on type
-            alert(`Filtro aplicado: ${type}`);
+            showToast(`Filtro aplicado: ${type}`);
         }
 
         // User profile functions
@@ -4159,13 +4379,13 @@
             }
             
             if (newPassword && !currentPassword) {
-                alert('Digite sua senha atual para alterar a senha!');
+                showToast('Digite sua senha atual para alterar a senha!', 'warning');
                 return;
             }
             
             // Simulate API call
             setTimeout(() => {
-                alert('Perfil atualizado com sucesso!');
+                showToast('Perfil atualizado com sucesso!');
                 closeEditProfileModal();
                 
                 // Update the profile display
@@ -4272,22 +4492,22 @@
 
         function generateTransactionReport() {
             console.log('Generating transaction report...');
-            alert('Relatório de transações será gerado e baixado!');
+            showToast('Relatório de transações será gerado e baixado!');
         }
 
         function generateUserReport() {
             console.log('Generating user report...');
-            alert('Relatório de usuários será gerado e baixado!');
+            showToast('Relatório de usuários será gerado e baixado!');
         }
 
         function generateFinancialReport() {
             console.log('Generating financial report...');
-            alert('Relatório financeiro será gerado e baixado!');
+            showToast('Relatório financeiro será gerado e baixado!');
         }
 
         function generateDeliveryReport() {
             console.log('Generating delivery report...');
-            alert('Relatório de entregas será gerado e baixado!');
+            showToast('Relatório de entregas será gerado e baixado!');
         }
 
         function showHelp() {
@@ -4362,7 +4582,7 @@
 
         function contactSupport() {
             console.log('Contacting support...');
-            alert('Redirecionando para o suporte...');
+            showToast('Redirecionando para o suporte...');
         }
 
         function logout() {
@@ -4375,7 +4595,7 @@
                 dropdown.classList.add('hidden');
                 
                 // Simulate logout
-                alert('Sessão encerrada com sucesso!');
+                showToast('Sessão encerrada com sucesso!');
                 window.location.href = '/login';
             }
         }
