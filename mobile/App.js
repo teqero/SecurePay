@@ -1,9 +1,13 @@
 import React, { useMemo, useState } from 'react';
-import { SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import HomeScreen from './src/screens/HomeScreen';
 import LoginScreen from './src/screens/LoginScreen';
 import ApiScreen from './src/screens/ApiScreen';
+import { securePayApi } from './src/services/api';
+
+const SESSION_KEY = 'securepay.mobile.session';
 
 const TABS = {
   home: 'home',
@@ -14,15 +18,67 @@ const TABS = {
 export default function App() {
   const [activeTab, setActiveTab] = useState(TABS.home);
   const [session, setSession] = useState(null);
+  const [booting, setBooting] = useState(true);
+
+  React.useEffect(() => {
+    let mounted = true;
+
+    async function hydrateSession() {
+      try {
+        const storedSession = await AsyncStorage.getItem(SESSION_KEY);
+        if (!storedSession || !mounted) {
+          return;
+        }
+
+        const parsedSession = JSON.parse(storedSession);
+        const token = parsedSession?.token;
+
+        if (!token) {
+          await AsyncStorage.removeItem(SESSION_KEY);
+          return;
+        }
+
+        const verifyResponse = await securePayApi.verify(token);
+        if (!mounted) {
+          return;
+        }
+
+        setSession({
+          ...parsedSession,
+          user: verifyResponse.user || parsedSession.user,
+        });
+      } catch (error) {
+        await AsyncStorage.removeItem(SESSION_KEY);
+      } finally {
+        if (mounted) {
+          setBooting(false);
+        }
+      }
+    }
+
+    hydrateSession();
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  async function handleLoggedIn(payload) {
+    setSession(payload);
+    setActiveTab(TABS.home);
+    await AsyncStorage.setItem(SESSION_KEY, JSON.stringify(payload));
+  }
+
+  async function handleLogout() {
+    setSession(null);
+    await AsyncStorage.removeItem(SESSION_KEY);
+  }
 
   const Screen = useMemo(() => {
     if (activeTab === TABS.login) {
       return (
         <LoginScreen
-          onLoggedIn={(payload) => {
-            setSession(payload);
-            setActiveTab(TABS.home);
-          }}
+          onLoggedIn={handleLoggedIn}
         />
       );
     }
@@ -35,10 +91,19 @@ export default function App() {
       <HomeScreen
         session={session}
         onGoToLogin={() => setActiveTab(TABS.login)}
-        onLogout={() => setSession(null)}
+        onLogout={handleLogout}
       />
     );
   }, [activeTab, session]);
+
+  if (booting) {
+    return (
+      <SafeAreaView style={styles.loadingArea}>
+        <ActivityIndicator size="large" color="#0d4fdd" />
+        <Text style={styles.loadingText}>A restaurar sessao...</Text>
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -84,6 +149,17 @@ function TabButton({ label, active, onPress }) {
 }
 
 const styles = StyleSheet.create({
+  loadingArea: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#f5f7fa',
+    gap: 12,
+  },
+  loadingText: {
+    color: '#284067',
+    fontWeight: '600',
+  },
   safeArea: {
     flex: 1,
     backgroundColor: '#f5f7fa',

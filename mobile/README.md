@@ -49,3 +49,4 @@ Depois:
 - Home com resumo do componente mobile
 - Login com `/api/auth/login`
 - Verificacao de API com `/health` e `/api/test`
+- Sessao persistida com restauracao automatica ao abrir a app
