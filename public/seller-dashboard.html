@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,558 +11,108 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                            900: '#0c4a6e'
-                        },
-                        secondary: {
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            700: '#6d28d9'
-                        }
+                        primary: { 50:'#f0f9ff',100:'#e0f2fe',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',900:'#0c4a6e' },
+                        secondary: { 500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9' }
                     }
                 }
             }
         }
     </script>
     <style>
-        .card-hover {
-            transition: all 0.3s ease;
+        :root {
+            --bg-main:#f8fafc; --bg-card:#ffffff; --bg-soft:#f1f5f9; --border:#e2e8f0;
+            --text-main:#0f172a; --text-muted:#64748b; --accent:#0ea5e9; --accent2:#8b5cf6;
         }
-        .card-hover:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        html[data-theme="dark"]{
+            --bg-main:#070b1a; --bg-card:rgba(17,27,58,.62); --bg-soft:rgba(15,23,42,.7); --border:rgba(100,140,255,.25);
+            --text-main:#e7ecff; --text-muted:#99a9d6; --accent:#22d3ee; --accent2:#8b5cf6;
         }
-        .status-badge {
-            padding: 0.25rem 0.75rem;
-            border-radius: 9999px;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
-        .status-pending { background-color: #fef3c7; color: #92400e; }
-        .status-completed { background-color: #d1fae5; color: #065f46; }
-        .status-failed { background-color: #fee2e2; color: #991b1b; }
-        .status-processing { background-color: #dbeafe; color: #1e40af; }
-        .status-escrow { background-color: #f3e8ff; color: #7c3aed; }
-        .status-active { background-color: #dcfce7; color: #166534; }
-        .status-inactive { background-color: #f3f4f6; color: #374151; }
+        body{background:var(--bg-main);color:var(--text-main);}
+        .theme-card{background:var(--bg-card)!important;border-color:var(--border)!important;}
+        html[data-theme="dark"] .theme-card{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+        .muted{color:var(--text-muted)!important;}
+        .card-hover{transition:all .3s ease;}
+        .card-hover:hover{transform:translateY(-2px);box-shadow:0 10px 25px -5px rgba(0,0,0,.18);}
+        .status-badge{padding:.25rem .75rem;border-radius:9999px;font-size:.75rem;font-weight:600;}
+        .status-pending{background-color:#fef3c7;color:#92400e;}
+        .status-completed{background-color:#d1fae5;color:#065f46;}
+        .status-escrow{background-color:#f3e8ff;color:#7c3aed;}
+        .status-active{background-color:#dcfce7;color:#166534;}
+        .toast{position:fixed;top:24px;right:24px;z-index:9999;min-width:280px;max-width:420px;padding:12px 14px;border-radius:12px;color:#fff;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);}
+        .toast.success{background:linear-gradient(135deg,rgba(52,211,153,.9),rgba(16,185,129,.9));}
+        .toast.error{background:linear-gradient(135deg,rgba(248,113,113,.92),rgba(239,68,68,.92));}
     </style>
 </head>
-<body class="bg-gray-50">
-    <!-- Header -->
-    <header class="bg-white shadow-sm border-b border-gray-200">
-        <div class="flex items-center justify-between px-6 py-4">
-            <div class="flex items-center space-x-4">
-                <div class="w-10 h-10 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-lg flex items-center justify-center">
-                    <i class="fas fa-shield-alt text-white text-lg"></i>
-                </div>
-                <div>
-                    <h1 class="text-2xl font-bold text-gray-900">SecurePay</h1>
-                    <p class="text-sm text-gray-500">Dashboard do Vendedor</p>
-                </div>
+<body>
+<header class="theme-card shadow-sm border-b">
+    <div class="flex items-center justify-between px-6 py-4">
+        <div class="flex items-center space-x-4">
+            <div class="w-10 h-10 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-lg flex items-center justify-center">
+                <i class="fas fa-shield-alt text-white text-lg"></i>
             </div>
-            
-            <div class="flex items-center space-x-4">
-                <div class="relative">
-                    <button class="relative p-2 text-gray-500 hover:text-gray-700" onclick="toggleNotifications()">
-                        <i class="fas fa-bell text-xl"></i>
-                        <span class="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full"></span>
-                    </button>
-                </div>
-                <div class="flex items-center space-x-3">
-                    <div class="text-right">
-                        <p class="text-sm font-medium text-gray-900" id="userName">Maria Santos</p>
-                        <p class="text-sm text-gray-500">Vendedor</p>
-                    </div>
-                    <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
-                        <i class="fas fa-user text-gray-600"></i>
-                    </div>
-                </div>
+            <div>
+                <h1 class="text-2xl font-bold" id="brandTitle">SecurePay</h1>
+                <p class="text-sm muted">Dashboard do Vendedor</p>
             </div>
         </div>
-    </header>
-
-    <!-- Navigation -->
-    <nav class="bg-white shadow-sm border-b border-gray-200">
-        <div class="px-6 py-3">
-            <div class="flex space-x-8">
-                <button onclick="showTab('overview')" class="tab-btn active px-3 py-2 text-sm font-medium text-primary-600 border-b-2 border-primary-600">
-                    <i class="fas fa-chart-line mr-2"></i>Visão Geral
-                </button>
-                <button onclick="showTab('products')" class="tab-btn px-3 py-2 text-sm font-medium text-gray-500 hover:text-gray-700">
-                    <i class="fas fa-box mr-2"></i>Meus Produtos
-                </button>
-                <button onclick="showTab('sales')" class="tab-btn px-3 py-2 text-sm font-medium text-gray-500 hover:text-gray-700">
-                    <i class="fas fa-shopping-cart mr-2"></i>Vendas
-                </button>
-                <button onclick="showTab('earnings')" class="tab-btn px-3 py-2 text-sm font-medium text-gray-500 hover:text-gray-700">
-                    <i class="fas fa-money-bill-wave mr-2"></i>Ganhos
-                </button>
-                <button onclick="showTab('profile')" class="tab-btn px-3 py-2 text-sm font-medium text-gray-500 hover:text-gray-700">
-                    <i class="fas fa-user mr-2"></i>Perfil
-                </button>
+        <div class="flex items-center space-x-4">
+            <button onclick="toggleTheme()" class="px-3 py-2 rounded-lg border theme-card text-sm">
+                <i class="fas fa-moon mr-2" id="themeIcon"></i><span id="themeLabel">Escuro</span>
+            </button>
+            <button class="relative p-2 muted hover:text-gray-700" onclick="toggleNotifications()">
+                <i class="fas fa-bell text-xl"></i><span class="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full"></span>
+            </button>
+            <div class="flex items-center space-x-3">
+                <div class="text-right">
+                    <p class="text-sm font-medium" id="userName">Maria Santos</p>
+                    <p class="text-sm muted">Vendedor</p>
+                </div>
+                <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center"><i class="fas fa-user text-gray-600"></i></div>
             </div>
         </div>
-    </nav>
+    </div>
+</header>
 
-    <!-- Content -->
-    <main class="p-6">
-        <!-- Overview Tab -->
-        <div id="overview" class="tab-content">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 card-hover">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-sm font-medium text-gray-500">Total de Vendas</p>
-                            <p class="text-2xl font-bold text-gray-900">24</p>
-                            <p class="text-sm text-green-600">+5 este mês</p>
-                        </div>
-                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-chart-line text-blue-600 text-xl"></i>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 card-hover">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-sm font-medium text-gray-500">Receita Total</p>
-                            <p class="text-2xl font-bold text-gray-900">AOA 1.2M</p>
-                            <p class="text-sm text-green-600">+18% vs mês anterior</p>
-                        </div>
-                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-money-bill-wave text-green-600 text-xl"></i>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 card-hover">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-sm font-medium text-gray-500">Em Escrow</p>
-                            <p class="text-2xl font-bold text-gray-900">AOA 350K</p>
-                            <p class="text-sm text-purple-600">8 vendas pendentes</p>
-                        </div>
-                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-shield-alt text-purple-600 text-xl"></i>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 card-hover">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-sm font-medium text-gray-500">Avaliação Média</p>
-                            <p class="text-2xl font-bold text-gray-900">4.9</p>
-                            <p class="text-sm text-yellow-600">★★★★★</p>
-                        </div>
-                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-star text-yellow-600 text-xl"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Recent Activity -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200">
-                    <div class="flex items-center justify-between p-6 border-b border-gray-200">
-                        <h3 class="text-lg font-semibold text-gray-900">Vendas Recentes</h3>
-                        <button onclick="showTab('sales')" class="text-primary-600 hover:text-primary-700 font-medium">Ver todas</button>
-                    </div>
-                    <div class="p-6">
-                        <div class="space-y-4">
-                            <div class="flex items-center justify-between p-4 bg-purple-50 rounded-lg">
-                                <div>
-                                    <p class="text-sm font-medium text-gray-900">iPhone 15 Pro</p>
-                                    <p class="text-xs text-gray-500">Comprador: João Silva</p>
-                                    <p class="text-xs text-gray-500">Venda: #SALE001</p>
-                                </div>
-                                <div class="text-right">
-                                    <p class="text-sm font-semibold text-gray-900">AOA 200.000</p>
-                                    <span class="status-badge status-escrow">Em Escrow</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between p-4 bg-green-50 rounded-lg">
-                                <div>
-                                    <p class="text-sm font-medium text-gray-900">MacBook Air M2</p>
-                                    <p class="text-xs text-gray-500">Comprador: Pedro Costa</p>
-                                    <p class="text-xs text-gray-500">Venda: #SALE002</p>
-                                </div>
-                                <div class="text-right">
-                                    <p class="text-sm font-semibold text-gray-900">AOA 350.000</p>
-                                    <span class="status-badge status-completed">Concluída</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200">
-                    <div class="flex items-center justify-between p-6 border-b border-gray-200">
-                        <h3 class="text-lg font-semibold text-gray-900">Atividade Recente</h3>
-                        <button class="text-primary-600 hover:text-primary-700 font-medium">Ver todas</button>
-                    </div>
-                    <div class="p-6">
-                        <div class="space-y-4">
-                            <div class="flex items-center space-x-3">
-                                <div class="w-2 h-2 bg-green-500 rounded-full"></div>
-                                <div class="flex-1">
-                                    <p class="text-sm font-medium text-gray-900">Venda confirmada</p>
-                                    <p class="text-xs text-gray-500">iPhone 15 Pro - AOA 200.000</p>
-                                </div>
-                                <span class="text-xs text-gray-400">2 min</span>
-                            </div>
-                            <div class="flex items-center space-x-3">
-                                <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
-                                <div class="flex-1">
-                                    <p class="text-sm font-medium text-gray-900">Produto adicionado</p>
-                                    <p class="text-xs text-gray-500">Samsung Galaxy S23</p>
-                                </div>
-                                <span class="text-xs text-gray-400">1 hora</span>
-                            </div>
-                            <div class="flex items-center space-x-3">
-                                <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
-                                <div class="flex-1">
-                                    <p class="text-sm font-medium text-gray-900">Entrega em andamento</p>
-                                    <p class="text-xs text-gray-500">MacBook Air M2</p>
-                                </div>
-                                <span class="text-xs text-gray-400">3 horas</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<nav class="theme-card shadow-sm border-b">
+    <div class="px-6 py-3">
+        <div class="flex space-x-8">
+            <button onclick="showTab('overview', event)" class="tab-btn active px-3 py-2 text-sm font-medium text-primary-600 border-b-2 border-primary-600"><i class="fas fa-chart-line mr-2"></i>Visão Geral</button>
+            <button onclick="showTab('products', event)" class="tab-btn px-3 py-2 text-sm font-medium muted"><i class="fas fa-box mr-2"></i>Meus Produtos</button>
+            <button onclick="showTab('sales', event)" class="tab-btn px-3 py-2 text-sm font-medium muted"><i class="fas fa-shopping-cart mr-2"></i>Vendas</button>
+            <button onclick="showTab('earnings', event)" class="tab-btn px-3 py-2 text-sm font-medium muted"><i class="fas fa-money-bill-wave mr-2"></i>Ganhos</button>
+            <button onclick="showTab('profile', event)" class="tab-btn px-3 py-2 text-sm font-medium muted"><i class="fas fa-user mr-2"></i>Perfil</button>
         </div>
+    </div>
+</nav>
 
-        <!-- Products Tab -->
-        <div id="products" class="tab-content hidden">
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200">
-                <div class="flex items-center justify-between p-6 border-b border-gray-200">
-                    <h3 class="text-lg font-semibold text-gray-900">Meus Produtos</h3>
-                    <button onclick="openAddProductModal()" class="px-4 py-2 bg-primary-500 text-white rounded-lg text-sm font-medium hover:bg-primary-600">
-                        <i class="fas fa-plus mr-2"></i>Adicionar Produto
-                    </button>
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full">
-                        <thead class="bg-gray-50">
-                            <tr>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Produto</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Preço</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estoque</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vendas</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-white divide-y divide-gray-200">
-                            <tr class="hover:bg-gray-50">
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="flex items-center">
-                                        <div class="w-10 h-10 bg-gray-200 rounded-lg flex items-center justify-center mr-3">
-                                            <i class="fas fa-mobile-alt text-gray-500"></i>
-                                        </div>
-                                        <div>
-                                            <div class="text-sm font-medium text-gray-900">iPhone 15 Pro</div>
-                                            <div class="text-sm text-gray-500">Smartphone Apple</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">AOA 200.000,00</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">5</td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="status-badge status-active">Ativo</span>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">12</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                    <button onclick="editProduct('PROD001')" class="text-primary-600 hover:text-primary-900 mr-2">Editar</button>
-                                    <button onclick="toggleProductStatus('PROD001')" class="text-yellow-600 hover:text-yellow-900">Pausar</button>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-gray-50">
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="flex items-center">
-                                        <div class="w-10 h-10 bg-gray-200 rounded-lg flex items-center justify-center mr-3">
-                                            <i class="fas fa-laptop text-gray-500"></i>
-                                        </div>
-                                        <div>
-                                            <div class="text-sm font-medium text-gray-900">MacBook Air M2</div>
-                                            <div class="text-sm text-gray-500">Laptop Apple</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">AOA 350.000,00</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">3</td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="status-badge status-active">Ativo</span>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">8</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                    <button onclick="editProduct('PROD002')" class="text-primary-600 hover:text-primary-900 mr-2">Editar</button>
-                                    <button onclick="toggleProductStatus('PROD002')" class="text-yellow-600 hover:text-yellow-900">Pausar</button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+<main class="p-6">
+    <div id="overview" class="tab-content">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="theme-card rounded-xl shadow-sm border p-6 card-hover"><p class="text-sm muted">Total de Vendas</p><p class="text-2xl font-bold">24</p><p class="text-sm text-green-600">+5 este mês</p></div>
+            <div class="theme-card rounded-xl shadow-sm border p-6 card-hover"><p class="text-sm muted">Receita Total</p><p class="text-2xl font-bold">AOA 1.2M</p><p class="text-sm text-green-600">+18% vs mês anterior</p></div>
+            <div class="theme-card rounded-xl shadow-sm border p-6 card-hover"><p class="text-sm muted">Em Escrow</p><p class="text-2xl font-bold">AOA 350K</p><p class="text-sm text-purple-600">8 vendas pendentes</p></div>
+            <div class="theme-card rounded-xl shadow-sm border p-6 card-hover"><p class="text-sm muted">Avaliação Média</p><p class="text-2xl font-bold">4.9</p><p class="text-sm text-yellow-600">★★★★★</p></div>
         </div>
+    </div>
+    <div id="products" class="tab-content hidden"><div class="theme-card rounded-xl shadow-sm border p-6"><h3 class="text-lg font-semibold mb-4">Meus Produtos</h3><button onclick="openAddProductModal()" class="px-4 py-2 bg-primary-500 text-white rounded-lg">Adicionar Produto</button></div></div>
+    <div id="sales" class="tab-content hidden"><div class="theme-card rounded-xl shadow-sm border p-6"><h3 class="text-lg font-semibold mb-4">Histórico de Vendas</h3><button onclick="viewSaleDetails('SALE001')" class="px-4 py-2 bg-primary-500 text-white rounded-lg">Ver venda exemplo</button></div></div>
+    <div id="earnings" class="tab-content hidden"><div class="theme-card rounded-xl shadow-sm border p-6"><h3 class="text-lg font-semibold mb-4">Ganhos</h3><p class="muted">Resumo financeiro e transações.</p></div></div>
+    <div id="profile" class="tab-content hidden"><div class="theme-card rounded-xl shadow-sm border p-6"><h3 class="text-lg font-semibold mb-4">Perfil da Loja</h3><button onclick="editStore()" class="px-4 py-2 bg-primary-500 text-white rounded-lg mr-2">Editar Loja</button><button onclick="configurePayment()" class="px-4 py-2 bg-secondary-500 text-white rounded-lg">Configurar Pagamento</button></div></div>
+</main>
 
-        <!-- Sales Tab -->
-        <div id="sales" class="tab-content hidden">
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200">
-                <div class="flex items-center justify-between p-6 border-b border-gray-200">
-                    <h3 class="text-lg font-semibold text-gray-900">Histórico de Vendas</h3>
-                    <div class="flex space-x-2">
-                        <select class="px-3 py-2 border border-gray-300 rounded-lg text-sm">
-                            <option>Todos os status</option>
-                            <option>Pendente</option>
-                            <option>Em Escrow</option>
-                            <option>Concluído</option>
-                            <option>Cancelado</option>
-                        </select>
-                        <button class="px-4 py-2 bg-primary-500 text-white rounded-lg text-sm font-medium hover:bg-primary-600">
-                            <i class="fas fa-download mr-2"></i>Exportar
-                        </button>
-                    </div>
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full">
-                        <thead class="bg-gray-50">
-                            <tr>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Venda</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Produto</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Comprador</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Valor</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Comissão</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-white divide-y divide-gray-200">
-                            <tr class="hover:bg-gray-50">
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#SALE001</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">iPhone 15 Pro</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">João Silva</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">AOA 200.000,00</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">AOA 20.000,00</td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="status-badge status-escrow">Em Escrow</span>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Hoje, 14:30</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                    <button onclick="viewSaleDetails('SALE001')" class="text-primary-600 hover:text-primary-900">Ver</button>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-gray-50">
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#SALE002</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">MacBook Air M2</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Pedro Costa</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">AOA 350.000,00</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">AOA 35.000,00</td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="status-badge status-completed">Concluída</span>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Ontem, 16:45</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                    <button onclick="viewSaleDetails('SALE002')" class="text-primary-600 hover:text-primary-900">Ver</button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <!-- Earnings Tab -->
-        <div id="earnings" class="tab-content hidden">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200">
-                    <div class="flex items-center justify-between p-6 border-b border-gray-200">
-                        <h3 class="text-lg font-semibold text-gray-900">Resumo de Ganhos</h3>
-                        <button class="text-primary-600 hover:text-primary-700 font-medium">Ver relatório</button>
-                    </div>
-                    <div class="p-6 space-y-6">
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-600">Ganhos este mês:</span>
-                            <span class="text-lg font-semibold text-gray-900">AOA 180.000,00</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-600">Ganhos totais:</span>
-                            <span class="text-lg font-semibold text-gray-900">AOA 1.200.000,00</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-600">Em escrow:</span>
-                            <span class="text-lg font-semibold text-purple-600">AOA 160.000,00</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-600">Taxa de comissão:</span>
-                            <span class="text-sm font-medium text-gray-900">10%</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200">
-                    <div class="flex items-center justify-between p-6 border-b border-gray-200">
-                        <h3 class="text-lg font-semibold text-gray-900">Últimas Transações</h3>
-                        <button class="text-primary-600 hover:text-primary-700 font-medium">Ver todas</button>
-                    </div>
-                    <div class="p-6">
-                        <div class="space-y-4">
-                            <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg">
-                                <div>
-                                    <p class="text-sm font-medium text-gray-900">MacBook Air M2</p>
-                                    <p class="text-xs text-gray-500">Venda #SALE002</p>
-                                </div>
-                                <div class="text-right">
-                                    <p class="text-sm font-semibold text-gray-900">AOA 35.000</p>
-                                    <span class="status-badge status-completed">Pago</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between p-3 bg-purple-50 rounded-lg">
-                                <div>
-                                    <p class="text-sm font-medium text-gray-900">iPhone 15 Pro</p>
-                                    <p class="text-xs text-gray-500">Venda #SALE001</p>
-                                </div>
-                                <div class="text-right">
-                                    <p class="text-sm font-semibold text-gray-900">AOA 20.000</p>
-                                    <span class="status-badge status-escrow">Em Escrow</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Profile Tab -->
-        <div id="profile" class="tab-content hidden">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200">
-                    <div class="flex items-center justify-between p-6 border-b border-gray-200">
-                        <h3 class="text-lg font-semibold text-gray-900">Informações da Loja</h3>
-                        <button onclick="editStore()" class="px-4 py-2 bg-primary-500 text-white rounded-lg text-sm font-medium hover:bg-primary-600">
-                            <i class="fas fa-edit mr-2"></i>Editar
-                        </button>
-                    </div>
-                    <div class="p-6 space-y-4">
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Nome da Loja</label>
-                            <p class="text-gray-900">TechStore Angola</p>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Descrição</label>
-                            <p class="text-gray-900">Loja especializada em produtos tecnológicos de alta qualidade</p>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Categoria</label>
-                            <p class="text-gray-900">Tecnologia</p>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Zona de Atuação</label>
-                            <p class="text-gray-900">Luanda Centro</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200">
-                    <div class="flex items-center justify-between p-6 border-b border-gray-200">
-                        <h3 class="text-lg font-semibold text-gray-900">Configurações de Pagamento</h3>
-                        <button onclick="configurePayment()" class="px-4 py-2 bg-secondary-500 text-white rounded-lg text-sm font-medium hover:bg-secondary-600">
-                            <i class="fas fa-cog mr-2"></i>Configurar
-                        </button>
-                    </div>
-                    <div class="p-6 space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-700">Conta bancária</span>
-                            <span class="text-sm text-gray-900">•••• 1234</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-700">Transferência automática</span>
-                            <button class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium">
-                                Ativado
-                            </button>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-700">Notificações de pagamento</span>
-                            <button class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium">
-                                Ativado
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <script>
-        // Tab functionality
-        function showTab(tabName) {
-            // Hide all tab contents
-            const tabContents = document.querySelectorAll('.tab-content');
-            tabContents.forEach(content => content.classList.add('hidden'));
-            
-            // Remove active class from all tab buttons
-            const tabButtons = document.querySelectorAll('.tab-btn');
-            tabButtons.forEach(btn => {
-                btn.classList.remove('active', 'text-primary-600', 'border-primary-600');
-                btn.classList.add('text-gray-500', 'hover:text-gray-700');
-            });
-            
-            // Show selected tab content
-            document.getElementById(tabName).classList.remove('hidden');
-            
-            // Add active class to selected tab button
-            event.target.classList.add('active', 'text-primary-600', 'border-primary-600');
-            event.target.classList.remove('text-gray-500', 'hover:text-gray-700');
-        }
-
-        // Product functions
-        function openAddProductModal() {
-            alert('Modal de adicionar produto será implementado!');
-        }
-
-        function editProduct(productId) {
-            alert(`Editar produto ${productId}`);
-        }
-
-        function toggleProductStatus(productId) {
-            if (confirm('Deseja alterar o status do produto?')) {
-                alert(`Status do produto ${productId} alterado`);
-            }
-        }
-
-        // Sale functions
-        function viewSaleDetails(saleId) {
-            alert(`Ver detalhes da venda ${saleId}`);
-        }
-
-        // Profile functions
-        function editStore() {
-            alert('Editar informações da loja será implementado!');
-        }
-
-        function configurePayment() {
-            alert('Configurar pagamentos será implementado!');
-        }
-
-        function toggleNotifications() {
-            alert('Painel de notificações será implementado!');
-        }
-
-        // Load user data
-        document.addEventListener('DOMContentLoaded', function() {
-            const user = JSON.parse(localStorage.getItem('user') || '{}');
-            if (user.name) {
-                document.getElementById('userName').textContent = user.name;
-            }
-        });
-    </script>
+<script>
+function showToast(message,type='success'){const ex=document.querySelector('.toast');if(ex)ex.remove();const t=document.createElement('div');t.className=`toast ${type}`;t.textContent=message;document.body.appendChild(t);setTimeout(()=>{t.style.opacity='0';setTimeout(()=>t.remove(),180)},2300);}
+function showTab(tabName,e){document.querySelectorAll('.tab-content').forEach(c=>c.classList.add('hidden'));document.getElementById(tabName).classList.remove('hidden');document.querySelectorAll('.tab-btn').forEach(btn=>{btn.classList.remove('text-primary-600','border-primary-600');btn.classList.add('muted');});const target=e?.currentTarget||event?.currentTarget;if(target){target.classList.add('text-primary-600','border-primary-600');target.classList.remove('muted');}}
+function openAddProductModal(){showToast('Modal de adicionar produto será implementado!');}
+function editProduct(productId){showToast(`Editar produto ${productId}`);}
+function toggleProductStatus(productId){showToast(`Status do produto ${productId} alterado`);}
+function viewSaleDetails(saleId){showToast(`Ver detalhes da venda ${saleId}`);}
+function editStore(){showToast('Editar informações da loja será implementado!');}
+function configurePayment(){showToast('Configurar pagamentos será implementado!');}
+function toggleNotifications(){showToast('Painel de notificações será implementado!');}
+function applyTheme(theme){document.documentElement.setAttribute('data-theme',theme);localStorage.setItem('securepay_theme',theme);document.getElementById('themeLabel').textContent=theme==='dark'?'Claro':'Escuro';document.getElementById('themeIcon').className=theme==='dark'?'fas fa-sun mr-2':'fas fa-moon mr-2';}
+function toggleTheme(){const current=document.documentElement.getAttribute('data-theme')||'light';applyTheme(current==='dark'?'light':'dark');}
+document.addEventListener('DOMContentLoaded',()=>{const saved=localStorage.getItem('securepay_theme')||'light';applyTheme(saved);const user=JSON.parse(localStorage.getItem('user')||'{}');if(user.name)document.getElementById('userName').textContent=user.name;});
+</script>
 </body>
-</html> 
+</html>

@@ -11,112 +11,64 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                            900: '#0c4a6e'
-                        },
-                        secondary: {
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            700: '#6d28d9'
-                        }
+                        primary: { 50:'#f0f9ff',100:'#e0f2fe',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',900:'#0c4a6e' },
+                        secondary: { 500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9' }
                     }
                 }
             }
         }
     </script>
 </head>
-<body class="bg-gradient-to-br from-primary-50 to-secondary-50 min-h-screen flex items-center justify-center py-8">
+<body class="min-h-screen flex items-center justify-center py-8" style="background:
+radial-gradient(1000px 500px at -10% -20%, rgba(34,211,238,.20), transparent 60%),
+radial-gradient(900px 500px at 120% 120%, rgba(139,92,246,.18), transparent 60%),
+linear-gradient(140deg, #070b1a 0%, #111b3a 100%); color:#e7ecff;">
     <div class="max-w-2xl w-full mx-4">
-        <!-- Logo e Título -->
         <div class="text-center mb-8">
-            <div class="w-20 h-20 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <div class="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:linear-gradient(135deg,#22d3ee 0%,#8b5cf6 100%); box-shadow:0 10px 30px rgba(34,211,238,.3);">
                 <i class="fas fa-shield-alt text-white text-3xl"></i>
             </div>
-            <h1 class="text-3xl font-bold text-gray-900 mb-2">SecurePay</h1>
-            <p class="text-gray-600">Crie sua conta e comece a usar</p>
+            <h1 class="text-3xl font-bold mb-2" style="color:#e7ecff;">SecurePay</h1>
+            <p style="color:#99a9d6;">Crie sua conta e comece a usar</p>
         </div>
 
-        <!-- Formulário de Registro -->
-        <div class="bg-white rounded-2xl shadow-xl p-8">
+        <div class="rounded-2xl shadow-xl p-8" style="background:rgba(17,27,58,.55); border:1px solid rgba(100,140,255,.28); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);">
             <form id="registerForm" class="space-y-6">
-                <!-- Informações Pessoais -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">
-                            <i class="fas fa-user mr-2 text-primary-500"></i>Nome
+                        <label for="firstName" class="block text-sm font-medium mb-2" style="color:#c5d3ff;">
+                            <i class="fas fa-user mr-2" style="color:#22d3ee;"></i>Nome
                         </label>
-                        <input 
-                            type="text" 
-                            id="firstName" 
-                            name="firstName" 
-                            required
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
-                            placeholder="Seu nome"
-                        >
+                        <input type="text" id="firstName" name="firstName" required class="w-full px-4 py-3 border rounded-lg transition-colors" style="border-color:rgba(120,154,255,.35); background:rgba(10,16,34,.55); color:#e7ecff;" placeholder="Seu nome">
                     </div>
-                    
                     <div>
-                        <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">
-                            <i class="fas fa-user mr-2 text-primary-500"></i>Sobrenome
+                        <label for="lastName" class="block text-sm font-medium mb-2" style="color:#c5d3ff;">
+                            <i class="fas fa-user mr-2" style="color:#22d3ee;"></i>Sobrenome
                         </label>
-                        <input 
-                            type="text" 
-                            id="lastName" 
-                            name="lastName" 
-                            required
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
-                            placeholder="Seu sobrenome"
-                        >
+                        <input type="text" id="lastName" name="lastName" required class="w-full px-4 py-3 border rounded-lg transition-colors" style="border-color:rgba(120,154,255,.35); background:rgba(10,16,34,.55); color:#e7ecff;" placeholder="Seu sobrenome">
                     </div>
                 </div>
 
-                <!-- Email e Telefone -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
-                            <i class="fas fa-envelope mr-2 text-primary-500"></i>Email
+                        <label for="email" class="block text-sm font-medium mb-2" style="color:#c5d3ff;">
+                            <i class="fas fa-envelope mr-2" style="color:#22d3ee;"></i>Email
                         </label>
-                        <input 
-                            type="email" 
-                            id="email" 
-                            name="email" 
-                            required
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
-                            placeholder="seu@email.com"
-                        >
+                        <input type="email" id="email" name="email" required class="w-full px-4 py-3 border rounded-lg transition-colors" style="border-color:rgba(120,154,255,.35); background:rgba(10,16,34,.55); color:#e7ecff;" placeholder="seu@email.com">
                     </div>
-                    
                     <div>
-                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">
-                            <i class="fas fa-phone mr-2 text-primary-500"></i>Telefone
+                        <label for="phone" class="block text-sm font-medium mb-2" style="color:#c5d3ff;">
+                            <i class="fas fa-phone mr-2" style="color:#22d3ee;"></i>Telefone
                         </label>
-                        <input 
-                            type="tel" 
-                            id="phone" 
-                            name="phone" 
-                            required
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
-                            placeholder="923000000"
-                        >
+                        <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 border rounded-lg transition-colors" style="border-color:rgba(120,154,255,.35); background:rgba(10,16,34,.55); color:#e7ecff;" placeholder="923000000">
                     </div>
                 </div>
 
-                <!-- Tipo de Conta -->
                 <div>
-                    <label for="accountType" class="block text-sm font-medium text-gray-700 mb-2">
-                        <i class="fas fa-users mr-2 text-primary-500"></i>Tipo de Conta
+                    <label for="accountType" class="block text-sm font-medium mb-2" style="color:#c5d3ff;">
+                        <i class="fas fa-users mr-2" style="color:#22d3ee;"></i>Tipo de Conta
                     </label>
-                    <select 
-                        id="accountType" 
-                        name="accountType" 
-                        required
-                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
-                    >
+                    <select id="accountType" name="accountType" required class="w-full px-4 py-3 border rounded-lg transition-colors" style="border-color:rgba(120,154,255,.35); background:rgba(10,16,34,.55); color:#e7ecff;">
                         <option value="">Selecione o tipo de conta</option>
                         <option value="buyer">Comprador - Quero comprar produtos</option>
                         <option value="seller">Vendedor - Quero vender produtos</option>
@@ -124,16 +76,11 @@
                     </select>
                 </div>
 
-                <!-- Zona de Atuação (para vendedores e entregadores) -->
                 <div id="zoneField" class="hidden">
-                    <label for="zone" class="block text-sm font-medium text-gray-700 mb-2">
-                        <i class="fas fa-map-marker-alt mr-2 text-primary-500"></i>Zona de Atuação
+                    <label for="zone" class="block text-sm font-medium mb-2" style="color:#c5d3ff;">
+                        <i class="fas fa-map-marker-alt mr-2" style="color:#22d3ee;"></i>Zona de Atuação
                     </label>
-                    <select 
-                        id="zone" 
-                        name="zone" 
-                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
-                    >
+                    <select id="zone" name="zone" class="w-full px-4 py-3 border rounded-lg transition-colors" style="border-color:rgba(120,154,255,.35); background:rgba(10,16,34,.55); color:#e7ecff;">
                         <option value="">Selecione sua zona</option>
                         <option value="Luanda Centro">Luanda Centro</option>
                         <option value="Talatona">Talatona</option>
@@ -146,46 +93,22 @@
                     </select>
                 </div>
 
-                <!-- Taxa de Entrega (apenas para entregadores) -->
                 <div id="deliveryFeeField" class="hidden">
-                    <label for="deliveryFee" class="block text-sm font-medium text-gray-700 mb-2">
-                        <i class="fas fa-money-bill-wave mr-2 text-primary-500"></i>Taxa de Entrega (AOA)
+                    <label for="deliveryFee" class="block text-sm font-medium mb-2" style="color:#c5d3ff;">
+                        <i class="fas fa-money-bill-wave mr-2" style="color:#22d3ee;"></i>Taxa de Entrega (AOA)
                     </label>
-                    <input 
-                        type="number" 
-                        id="deliveryFee" 
-                        name="deliveryFee" 
-                        min="2000" 
-                        max="15000"
-                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
-                        placeholder="5000"
-                    >
-                    <p class="text-xs text-gray-500 mt-1">Taxa deve estar entre AOA 2.000 e AOA 15.000</p>
+                    <input type="number" id="deliveryFee" name="deliveryFee" min="2000" max="15000" class="w-full px-4 py-3 border rounded-lg transition-colors" style="border-color:rgba(120,154,255,.35); background:rgba(10,16,34,.55); color:#e7ecff;" placeholder="5000">
+                    <p class="text-xs mt-1" style="color:#99a9d6;">Taxa deve estar entre AOA 2.000 e AOA 15.000</p>
                 </div>
 
-                <!-- Senha -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
-                            <i class="fas fa-lock mr-2 text-primary-500"></i>Senha
+                        <label for="password" class="block text-sm font-medium mb-2" style="color:#c5d3ff;">
+                            <i class="fas fa-lock mr-2" style="color:#22d3ee;"></i>Senha
                         </label>
                         <div class="relative">
-                            <input 
-                                type="password" 
-                                id="password" 
-                                name="password" 
-                                required
-                                minlength="8"
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors pr-12"
-                                placeholder="••••••••"
-                            >
-                            <button 
-                                type="button" 
-                                id="togglePassword"
-                                class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
-                            >
-                                <i class="fas fa-eye"></i>
-                            </button>
+                            <input type="password" id="password" name="password" required minlength="8" class="w-full px-4 py-3 border rounded-lg transition-colors pr-12" style="border-color:rgba(120,154,255,.35); background:rgba(10,16,34,.55); color:#e7ecff;" placeholder="••••••••">
+                            <button type="button" id="togglePassword" class="absolute right-3 top-1/2 transform -translate-y-1/2" style="color:#8fa2d6;"><i class="fas fa-eye"></i></button>
                         </div>
                         <div id="passwordStrength" class="mt-2">
                             <div class="flex space-x-1">
@@ -194,245 +117,127 @@
                                 <div class="h-2 flex-1 bg-gray-200 rounded"></div>
                                 <div class="h-2 flex-1 bg-gray-200 rounded"></div>
                             </div>
-                            <p class="text-xs text-gray-500 mt-1">Força da senha</p>
+                            <p class="text-xs mt-1" style="color:#99a9d6;">Força da senha</p>
                         </div>
                     </div>
-                    
                     <div>
-                        <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-2">
-                            <i class="fas fa-lock mr-2 text-primary-500"></i>Confirmar Senha
+                        <label for="confirmPassword" class="block text-sm font-medium mb-2" style="color:#c5d3ff;">
+                            <i class="fas fa-lock mr-2" style="color:#22d3ee;"></i>Confirmar Senha
                         </label>
                         <div class="relative">
-                            <input 
-                                type="password" 
-                                id="confirmPassword" 
-                                name="confirmPassword" 
-                                required
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors pr-12"
-                                placeholder="••••••••"
-                            >
-                            <button 
-                                type="button" 
-                                id="toggleConfirmPassword"
-                                class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
-                            >
-                                <i class="fas fa-eye"></i>
-                            </button>
+                            <input type="password" id="confirmPassword" name="confirmPassword" required class="w-full px-4 py-3 border rounded-lg transition-colors pr-12" style="border-color:rgba(120,154,255,.35); background:rgba(10,16,34,.55); color:#e7ecff;" placeholder="••••••••">
+                            <button type="button" id="toggleConfirmPassword" class="absolute right-3 top-1/2 transform -translate-y-1/2" style="color:#8fa2d6;"><i class="fas fa-eye"></i></button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Termos e Condições -->
                 <div class="flex items-start">
-                    <input 
-                        type="checkbox" 
-                        id="terms" 
-                        required
-                        class="mt-1 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
-                    >
-                    <label for="terms" class="ml-2 text-sm text-gray-600">
-                        Concordo com os 
-                        <a href="#" class="text-primary-600 hover:text-primary-700 font-medium">Termos de Serviço</a> 
-                        e 
-                        <a href="#" class="text-primary-600 hover:text-primary-700 font-medium">Política de Privacidade</a>
+                    <input type="checkbox" id="terms" required class="mt-1 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                    <label for="terms" class="ml-2 text-sm" style="color:#99a9d6;">
+                        Concordo com os <a href="#" class="font-medium" style="color:#22d3ee;">Termos de Serviço</a> e
+                        <a href="#" class="font-medium" style="color:#22d3ee;">Política de Privacidade</a>
                     </label>
                 </div>
 
-                <!-- Botão de Registro -->
-                <button 
-                    type="submit" 
-                    class="w-full bg-gradient-to-r from-primary-500 to-secondary-500 text-white py-3 px-4 rounded-lg font-medium hover:from-primary-600 hover:to-secondary-600 focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105"
-                >
+                <button type="submit" class="w-full text-white py-3 px-4 rounded-lg font-medium transition-all duration-200 transform hover:scale-105" style="background:linear-gradient(135deg,#22d3ee 0%,#8b5cf6 100%); box-shadow:0 10px 25px rgba(34,211,238,.22);">
                     <i class="fas fa-user-plus mr-2"></i>Criar Conta
                 </button>
             </form>
 
-            <!-- Divisor -->
             <div class="my-6 flex items-center">
                 <div class="flex-1 border-t border-gray-300"></div>
-                <span class="px-4 text-sm text-gray-500">ou</span>
+                <span class="px-4 text-sm" style="color:#99a9d6;">ou</span>
                 <div class="flex-1 border-t border-gray-300"></div>
             </div>
 
-            <!-- Botões de Registro Social -->
             <div class="space-y-3">
-                <button class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-blue-700 transition-colors">
-                    <i class="fab fa-facebook-f mr-2"></i>Registrar com Facebook
-                </button>
-                <button class="w-full bg-red-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-red-700 transition-colors">
-                    <i class="fab fa-google mr-2"></i>Registrar com Google
-                </button>
+                <button class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-blue-700 transition-colors"><i class="fab fa-facebook-f mr-2"></i>Registrar com Facebook</button>
+                <button class="w-full bg-red-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-red-700 transition-colors"><i class="fab fa-google mr-2"></i>Registrar com Google</button>
             </div>
 
-            <!-- Link para Login -->
             <div class="text-center mt-6">
-                <p class="text-gray-600">
-                    Já tem uma conta? 
-                    <a href="/login" class="text-primary-600 hover:text-primary-700 font-medium">
-                        Faça login aqui
-                    </a>
-                </p>
+                <p style="color:#99a9d6;">Já tem uma conta? <a href="/login" class="font-medium" style="color:#22d3ee;">Faça login aqui</a></p>
             </div>
         </div>
 
-        <!-- Informações de Segurança -->
         <div class="mt-6 text-center">
-            <div class="flex items-center justify-center space-x-4 text-sm text-gray-500">
-                <div class="flex items-center">
-                    <i class="fas fa-shield-alt text-green-500 mr-1"></i>
-                    <span>SSL Seguro</span>
-                </div>
-                <div class="flex items-center">
-                    <i class="fas fa-lock text-blue-500 mr-1"></i>
-                    <span>2FA Disponível</span>
-                </div>
-                <div class="flex items-center">
-                    <i class="fas fa-user-shield text-purple-500 mr-1"></i>
-                    <span>Proteção de Dados</span>
-                </div>
+            <div class="flex items-center justify-center space-x-4 text-sm" style="color:#99a9d6;">
+                <div class="flex items-center"><i class="fas fa-shield-alt text-green-500 mr-1"></i><span>SSL Seguro</span></div>
+                <div class="flex items-center"><i class="fas fa-lock text-blue-500 mr-1"></i><span>2FA Disponível</span></div>
+                <div class="flex items-center"><i class="fas fa-user-shield text-purple-500 mr-1"></i><span>Proteção de Dados</span></div>
             </div>
-        </div>
-    </div>
-
-    <!-- Modal de Sucesso -->
-    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
-        <div class="bg-white rounded-lg p-6 max-w-sm mx-4">
-            <div class="flex items-center mb-4">
-                <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
-                    <i class="fas fa-check text-green-600"></i>
-                </div>
-                <h3 class="text-lg font-semibold text-gray-900">Conta Criada!</h3>
-            </div>
-            <p class="text-gray-600 mb-4">Sua conta foi criada com sucesso. Você será redirecionado para o dashboard.</p>
-            <button onclick="closeSuccessModal()" class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition-colors">
-                OK
-            </button>
-        </div>
-    </div>
-
-    <!-- Modal de Erro -->
-    <div id="errorModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
-        <div class="bg-white rounded-lg p-6 max-w-sm mx-4">
-            <div class="flex items-center mb-4">
-                <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-3">
-                    <i class="fas fa-exclamation-triangle text-red-600"></i>
-                </div>
-                <h3 class="text-lg font-semibold text-gray-900">Erro no Registro</h3>
-            </div>
-            <p id="errorMessage" class="text-gray-600 mb-4">Ocorreu um erro ao criar sua conta.</p>
-            <button onclick="closeErrorModal()" class="w-full bg-red-600 text-white py-2 px-4 rounded-lg hover:bg-red-700 transition-colors">
-                OK
-            </button>
         </div>
     </div>
 
     <script>
-        // Toggle password visibility
         document.getElementById('togglePassword').addEventListener('click', function() {
             const passwordInput = document.getElementById('password');
             const icon = this.querySelector('i');
-            
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                icon.classList.remove('fa-eye');
-                icon.classList.add('fa-eye-slash');
-            } else {
-                passwordInput.type = 'password';
-                icon.classList.remove('fa-eye-slash');
-                icon.classList.add('fa-eye');
-            }
+            if (passwordInput.type === 'password') { passwordInput.type = 'text'; icon.classList.replace('fa-eye','fa-eye-slash'); }
+            else { passwordInput.type = 'password'; icon.classList.replace('fa-eye-slash','fa-eye'); }
         });
 
         document.getElementById('toggleConfirmPassword').addEventListener('click', function() {
             const passwordInput = document.getElementById('confirmPassword');
             const icon = this.querySelector('i');
-            
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                icon.classList.remove('fa-eye');
-                icon.classList.add('fa-eye-slash');
-            } else {
-                passwordInput.type = 'password';
-                icon.classList.remove('fa-eye-slash');
-                icon.classList.add('fa-eye');
-            }
+            if (passwordInput.type === 'password') { passwordInput.type = 'text'; icon.classList.replace('fa-eye','fa-eye-slash'); }
+            else { passwordInput.type = 'password'; icon.classList.replace('fa-eye-slash','fa-eye'); }
         });
 
-        // Show/hide fields based on account type
         document.getElementById('accountType').addEventListener('change', function() {
             const accountType = this.value;
             const zoneField = document.getElementById('zoneField');
             const deliveryFeeField = document.getElementById('deliveryFeeField');
-            
-            // Hide all optional fields
             zoneField.classList.add('hidden');
             deliveryFeeField.classList.add('hidden');
-            
-            // Show relevant fields
-            if (accountType === 'seller' || accountType === 'delivery') {
-                zoneField.classList.remove('hidden');
-            }
-            
-            if (accountType === 'delivery') {
-                deliveryFeeField.classList.remove('hidden');
-            }
+            if (accountType === 'seller' || accountType === 'delivery') zoneField.classList.remove('hidden');
+            if (accountType === 'delivery') deliveryFeeField.classList.remove('hidden');
         });
 
-        // Password strength indicator
         document.getElementById('password').addEventListener('input', function() {
             const password = this.value;
             const strengthBars = document.querySelectorAll('#passwordStrength .h-2');
             const strengthText = document.querySelector('#passwordStrength p');
-            
-            let strength = 0;
-            let color = 'bg-gray-200';
-            let text = 'Fraca';
-            
+            let strength = 0, color = 'bg-gray-200', text = 'Fraca';
             if (password.length >= 8) strength++;
             if (/[a-z]/.test(password)) strength++;
             if (/[A-Z]/.test(password)) strength++;
             if (/[0-9]/.test(password)) strength++;
             if (/[^A-Za-z0-9]/.test(password)) strength++;
-            
-            switch(strength) {
-                case 0:
-                case 1:
-                    color = 'bg-red-500';
-                    text = 'Muito fraca';
-                    break;
-                case 2:
-                    color = 'bg-orange-500';
-                    text = 'Fraca';
-                    break;
-                case 3:
-                    color = 'bg-yellow-500';
-                    text = 'Média';
-                    break;
-                case 4:
-                    color = 'bg-blue-500';
-                    text = 'Forte';
-                    break;
-                case 5:
-                    color = 'bg-green-500';
-                    text = 'Muito forte';
-                    break;
-            }
-            
-            strengthBars.forEach((bar, index) => {
-                if (index < strength) {
-                    bar.className = `h-2 flex-1 ${color} rounded`;
-                } else {
-                    bar.className = 'h-2 flex-1 bg-gray-200 rounded';
-                }
-            });
-            
+            switch(strength){case 0:case 1:color='bg-red-500';text='Muito fraca';break;case 2:color='bg-orange-500';text='Fraca';break;case 3:color='bg-yellow-500';text='Média';break;case 4:color='bg-blue-500';text='Forte';break;case 5:color='bg-green-500';text='Muito forte';break;}
+            strengthBars.forEach((bar, i) => { bar.className = i < strength ? `h-2 flex-1 ${color} rounded` : 'h-2 flex-1 bg-gray-200 rounded'; });
             strengthText.textContent = text;
         });
 
-        // Handle form submission
+        function showToast(message, type = 'success') {
+            const existing = document.querySelector('.toast-futuristic');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.className = 'toast-futuristic';
+            toast.style.position = 'fixed';
+            toast.style.top = '24px';
+            toast.style.right = '24px';
+            toast.style.minWidth = '280px';
+            toast.style.maxWidth = '420px';
+            toast.style.padding = '12px 14px';
+            toast.style.borderRadius = '12px';
+            toast.style.color = '#fff';
+            toast.style.fontWeight = '500';
+            toast.style.zIndex = '9999';
+            toast.style.boxShadow = '0 10px 30px rgba(0,0,0,.35)';
+            toast.style.border = '1px solid rgba(255,255,255,.2)';
+            toast.style.backdropFilter = 'blur(8px)';
+            toast.style.background = type === 'error' ? 'linear-gradient(135deg, rgba(248,113,113,.92), rgba(239,68,68,.92))' : 'linear-gradient(135deg, rgba(52,211,153,.9), rgba(16,185,129,.9))';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateY(-8px)'; setTimeout(() => toast.remove(), 200); }, 2600);
+        }
+
+        function showSuccess() { showToast('Conta criada com sucesso! Redirecionando...', 'success'); }
+        function showError(message) { showToast(message, 'error'); }
+
         document.getElementById('registerForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            
             const formData = new FormData(this);
             const data = {
                 firstName: formData.get('firstName'),
@@ -445,57 +250,32 @@
                 zone: formData.get('zone'),
                 deliveryFee: formData.get('deliveryFee')
             };
-            
-            // Validation
-            if (data.password !== data.confirmPassword) {
-                showError('As senhas não coincidem');
-                return;
-            }
-            
-            if (data.password.length < 8) {
-                showError('A senha deve ter pelo menos 8 caracteres');
-                return;
-            }
-            
-            if (data.accountType === 'delivery' && (!data.zone || !data.deliveryFee)) {
-                showError('Para entregadores, zona e taxa de entrega são obrigatórios');
-                return;
-            }
-            
-            // Show loading state
+            if (data.password !== data.confirmPassword) return showError('As senhas não coincidem');
+            if (data.password.length < 8) return showError('A senha deve ter pelo menos 8 caracteres');
+            if (data.accountType === 'delivery' && (!data.zone || !data.deliveryFee)) return showError('Para entregadores, zona e taxa de entrega são obrigatórios');
+
             const submitBtn = this.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerHTML;
             submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Criando conta...';
             submitBtn.disabled = true;
-            
+
             try {
                 const response = await fetch('/api/auth/register', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(data)
                 });
-                
                 const result = await response.json();
-                
+
                 if (result.success) {
                     showSuccess();
-                    // Redirect after 2 seconds
                     setTimeout(() => {
                         const role = data.accountType;
                         switch(role) {
-                            case 'admin':
-                                window.location.href = '/admin';
-                                break;
-                            case 'seller':
-                                window.location.href = '/seller-dashboard';
-                                break;
-                            case 'delivery':
-                                window.location.href = '/delivery-dashboard';
-                                break;
-                            default:
-                                window.location.href = '/dashboard';
+                            case 'admin': window.location.href = '/admin'; break;
+                            case 'seller': window.location.href = '/seller-dashboard'; break;
+                            case 'delivery': window.location.href = '/delivery-dashboard'; break;
+                            default: window.location.href = '/dashboard';
                         }
                     }, 2000);
                 } else {
@@ -505,32 +285,10 @@
                 console.error('Erro no registro:', error);
                 showError('Erro de conexão. Tente novamente.');
             } finally {
-                // Restore button
                 submitBtn.innerHTML = originalText;
                 submitBtn.disabled = false;
             }
         });
-
-        function showSuccess() {
-            document.getElementById('successModal').classList.remove('hidden');
-            document.getElementById('successModal').classList.add('flex');
-        }
-
-        function showError(message) {
-            document.getElementById('errorMessage').textContent = message;
-            document.getElementById('errorModal').classList.remove('hidden');
-            document.getElementById('errorModal').classList.add('flex');
-        }
-
-        function closeSuccessModal() {
-            document.getElementById('successModal').classList.add('hidden');
-            document.getElementById('successModal').classList.remove('flex');
-        }
-
-        function closeErrorModal() {
-            document.getElementById('errorModal').classList.add('hidden');
-            document.getElementById('errorModal').classList.remove('flex');
-        }
     </script>
 </body>
-</html> 
+</html>

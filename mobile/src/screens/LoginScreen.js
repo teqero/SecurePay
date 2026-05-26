@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { securePayApi } from '../services/api';
 
-export default function LoginScreen({ onLoggedIn }) {
-  const [email, setEmail] = useState('admin@securepay.ao');
-  const [password, setPassword] = useState('admin123');
+export default function LoginScreen({ theme, onLoggedIn }) {
+  const styles = useMemo(() => createStyles(theme), [theme]);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -28,13 +29,14 @@ export default function LoginScreen({ onLoggedIn }) {
   return (
     <View style={styles.card}>
       <Text style={styles.title}>Entrar na conta</Text>
-      <Text style={styles.caption}>Use os utilizadores de teste do SecurePay.</Text>
+      <Text style={styles.caption}>Acesso seguro para compradores, vendedores, entregadores e equipa operacional.</Text>
 
       <TextInput
         style={styles.input}
         value={email}
         onChangeText={setEmail}
         placeholder="Email"
+        placeholderTextColor={theme.muted}
         autoCapitalize="none"
         keyboardType="email-address"
       />
@@ -43,6 +45,7 @@ export default function LoginScreen({ onLoggedIn }) {
         value={password}
         onChangeText={setPassword}
         placeholder="Senha"
+        placeholderTextColor={theme.muted}
         secureTextEntry
       />
 
@@ -60,35 +63,38 @@ export default function LoginScreen({ onLoggedIn }) {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(theme) {
+  return StyleSheet.create({
   card: {
-    backgroundColor: '#ffffff',
+    backgroundColor: theme.card,
     borderWidth: 1,
-    borderColor: '#e0e7f5',
-    borderRadius: 12,
-    padding: 14,
-    gap: 10,
+    borderColor: theme.border,
+    borderRadius: 20,
+    padding: 18,
+    gap: 12,
   },
   title: {
-    fontSize: 18,
-    fontWeight: '800',
-    color: '#0b1c3d',
+    fontSize: 22,
+    fontWeight: '900',
+    color: theme.text,
   },
   caption: {
-    color: '#4c5970',
+    color: theme.muted,
     fontSize: 13,
+    lineHeight: 19,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#d6ddeb',
-    borderRadius: 10,
+    borderColor: theme.border,
+    borderRadius: 14,
     paddingHorizontal: 12,
-    paddingVertical: 10,
-    backgroundColor: '#fbfcff',
+    paddingVertical: 12,
+    backgroundColor: theme.input,
+    color: theme.text,
   },
   button: {
-    backgroundColor: '#0d4fdd',
-    borderRadius: 10,
+    backgroundColor: theme.primary,
+    borderRadius: 14,
     paddingVertical: 12,
     alignItems: 'center',
   },
@@ -100,11 +106,12 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   success: {
-    color: '#0f8f4f',
+    color: theme.success,
     fontSize: 13,
   },
   error: {
-    color: '#c73434',
+    color: theme.danger,
     fontSize: 13,
   },
 });
+}

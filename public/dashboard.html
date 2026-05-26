@@ -30,25 +30,99 @@
         }
     </script>
     <style>
+        :root {
+            --text: #e6eeff;
+            --muted: #9ca9cc;
+            --panel: rgba(14, 24, 49, 0.66);
+            --border: rgba(120, 151, 255, 0.2);
+            --glow: 0 0 0 1px rgba(56, 189, 248, 0.12), 0 8px 30px rgba(20, 30, 80, 0.35);
+        }
+
+        body {
+            background:
+                radial-gradient(900px 650px at 10% -20%, rgba(56, 189, 248, 0.16), transparent 60%),
+                radial-gradient(900px 700px at 90% -20%, rgba(139, 92, 246, 0.18), transparent 62%),
+                linear-gradient(160deg, #060912 0%, #0a1020 45%, #0c1528 100%) !important;
+            color: var(--text);
+        }
+
+        header, nav, .bg-white, .modal-content, table, thead, tbody tr {
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        header, nav, .bg-white {
+            background: var(--panel) !important;
+            border-color: var(--border) !important;
+            box-shadow: var(--glow);
+        }
+
+        .text-gray-900, .text-gray-700 {
+            color: var(--text) !important;
+        }
+
+        .text-gray-500, .text-gray-600, .text-gray-400 {
+            color: var(--muted) !important;
+        }
+
         .card-hover {
             transition: all 0.3s ease;
         }
         .card-hover:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 14px 30px rgba(10, 18, 40, 0.45);
         }
+
+        .tab-btn {
+            border-radius: 10px;
+            border: 1px solid transparent;
+            transition: all .2s ease;
+        }
+
+        .tab-btn:hover {
+            background: rgba(56, 189, 248, 0.12) !important;
+            border-color: rgba(56, 189, 248, 0.35);
+            color: #e6f7ff !important;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(139, 92, 246, 0.18)) !important;
+            border: 1px solid rgba(56, 189, 248, 0.5) !important;
+            color: #dcf3ff !important;
+        }
+
         .status-badge {
             padding: 0.25rem 0.75rem;
             border-radius: 9999px;
             font-size: 0.75rem;
             font-weight: 600;
         }
-        .status-pending { background-color: #fef3c7; color: #92400e; }
-        .status-completed { background-color: #d1fae5; color: #065f46; }
-        .status-failed { background-color: #fee2e2; color: #991b1b; }
-        .status-processing { background-color: #dbeafe; color: #1e40af; }
-        .status-escrow { background-color: #f3e8ff; color: #7c3aed; }
-        .status-delivered { background-color: #dcfce7; color: #166534; }
+        .status-pending { background-color: rgba(245, 158, 11, .22); color: #fde68a; }
+        .status-completed { background-color: rgba(34, 197, 94, .22); color: #86efac; }
+        .status-failed { background-color: rgba(239, 68, 68, .22); color: #fecaca; }
+        .status-processing { background-color: rgba(59, 130, 246, .22); color: #93c5fd; }
+        .status-escrow { background-color: rgba(139, 92, 246, .24); color: #d8b4fe; }
+        .status-delivered { background-color: rgba(16, 185, 129, .22); color: #6ee7b7; }
+
+        .toast-futuristic {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 12000;
+            background: rgba(10, 18, 36, 0.92);
+            border: 1px solid rgba(120, 151, 255, 0.28);
+            color: #e6f1ff;
+            border-radius: 12px;
+            padding: 12px 16px;
+            min-width: 250px;
+            box-shadow: var(--glow);
+            animation: toastIn .25s ease;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body class="bg-gray-50">
@@ -69,16 +143,62 @@
                 <div class="relative">
                     <button class="relative p-2 text-gray-500 hover:text-gray-700" onclick="toggleNotifications()">
                         <i class="fas fa-bell text-xl"></i>
-                        <span class="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full"></span>
+                        <span id="notificationDot" class="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full"></span>
                     </button>
-                </div>
-                <div class="flex items-center space-x-3">
-                    <div class="text-right">
-                        <p class="text-sm font-medium text-gray-900" id="userName">João Silva</p>
-                        <p class="text-sm text-gray-500">Comprador</p>
+                    <div id="notificationsPanel" class="hidden absolute right-0 mt-2 w-80 rounded-xl border border-gray-200 bg-white shadow-lg z-[13000]">
+                        <div class="flex items-center justify-between p-4 border-b border-gray-200">
+                            <h4 class="text-sm font-semibold text-gray-900">Notificações</h4>
+                            <button onclick="markAllNotificationsAsRead()" class="text-xs text-primary-600 hover:text-primary-700">Marcar todas</button>
+                        </div>
+                        <div id="notificationsList" class="max-h-72 overflow-y-auto">
+                            <div class="p-4 border-b border-gray-100 flex items-start justify-between gap-2 notification-item" data-read="false">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">Pagamento confirmado</p>
+                                    <p class="text-xs text-gray-500">Pedido #ORD001 confirmado agora</p>
+                                </div>
+                                <button onclick="markNotificationAsRead(this)" class="text-xs text-primary-600 hover:text-primary-700">Lida</button>
+                            </div>
+                            <div class="p-4 border-b border-gray-100 flex items-start justify-between gap-2 notification-item" data-read="false">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">Entrega atualizada</p>
+                                    <p class="text-xs text-gray-500">Entregador saiu para entrega</p>
+                                </div>
+                                <button onclick="markNotificationAsRead(this)" class="text-xs text-primary-600 hover:text-primary-700">Lida</button>
+                            </div>
+                            <div class="p-4 flex items-start justify-between gap-2 notification-item" data-read="true">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-700">Perfil atualizado</p>
+                                    <p class="text-xs text-gray-500">As suas preferências foram salvas</p>
+                                </div>
+                                <span class="text-xs text-green-600">Lida</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
-                        <i class="fas fa-user text-gray-600"></i>
+                </div>
+                <div class="relative">
+                    <div class="flex items-center space-x-3 cursor-pointer" onclick="toggleProfileMenu()">
+                        <div class="text-right">
+                            <p class="text-sm font-medium text-gray-900" id="userName">João Silva</p>
+                            <p class="text-sm text-gray-500">Comprador</p>
+                        </div>
+                        <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-gray-600"></i>
+                        </div>
+                    </div>
+                    <div id="profileMenu" class="hidden absolute right-0 mt-2 w-56 rounded-xl border border-gray-200 bg-white shadow-lg z-[13000]">
+                        <button onclick="goToProfileTab()" class="w-full text-left px-4 py-3 text-sm text-gray-700 hover:bg-gray-50">
+                            <i class="fas fa-user mr-2"></i>Ver perfil
+                        </button>
+                        <button onclick="openEditProfileModal()" class="w-full text-left px-4 py-3 text-sm text-gray-700 hover:bg-gray-50">
+                            <i class="fas fa-pen mr-2"></i>Editar perfil
+                        </button>
+                        <button onclick="openChangePasswordModal()" class="w-full text-left px-4 py-3 text-sm text-gray-700 hover:bg-gray-50">
+                            <i class="fas fa-key mr-2"></i>Alterar senha
+                        </button>
+                        <hr class="border-gray-100">
+                        <button onclick="logout()" class="w-full text-left px-4 py-3 text-sm text-red-600 hover:bg-red-50">
+                            <i class="fas fa-right-from-bracket mr-2"></i>Sair
+                        </button>
                     </div>
                 </div>
             </div>
@@ -476,6 +596,21 @@
     </main>
 
     <script>
+        function showToast(message, type = 'success') {
+            const existing = document.querySelector('.toast-futuristic');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            const icon = type === 'error' ? 'fa-circle-xmark' : type === 'warning' ? 'fa-triangle-exclamation' : 'fa-circle-check';
+            toast.className = 'toast-futuristic';
+            toast.innerHTML = `<i class="fas ${icon}" style="margin-right:8px;color:${type === 'error' ? '#fca5a5' : type === 'warning' ? '#fde68a' : '#86efac'}"></i>${message}`;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 220);
+            }, 2200);
+        }
+
         // Tab functionality
         function showTab(tabName) {
             // Hide all tab contents
@@ -499,21 +634,21 @@
 
         // Order functions
         function openNewOrderModal() {
-            alert('Modal de novo pedido será implementado!');
+            showToast('Modal de novo pedido será implementado!');
         }
 
         function viewOrderDetails(orderId) {
-            alert(`Ver detalhes do pedido ${orderId}`);
+            showToast(`Ver detalhes do pedido ${orderId}`);
         }
 
         function confirmDelivery(orderId) {
             if (confirm(`Confirmar recebimento do pedido ${orderId}?`)) {
-                alert('Recebimento confirmado! Fundos serão liberados.');
+                showToast('Recebimento confirmado! Fundos serão liberados.');
             }
         }
 
         function rateOrder(orderId) {
-            alert(`Avaliar pedido ${orderId}`);
+            showToast(`Avaliar pedido ${orderId}`);
         }
 
         // Payment functions
@@ -522,37 +657,168 @@
         }
 
         function viewPaymentDetails(reference) {
-            alert(`Ver detalhes do pagamento ${reference}`);
+            showToast(`Ver detalhes do pagamento ${reference}`);
         }
 
         // Delivery functions
         function contactDelivery(orderId) {
-            alert(`Contactar entregador do pedido ${orderId}`);
+            showToast(`Contactar entregador do pedido ${orderId}`);
         }
 
         // Profile functions
         function editProfile() {
-            alert('Editar perfil será implementado!');
+            openEditProfileModal();
         }
 
         function changePassword() {
-            alert('Alterar senha será implementado!');
+            openChangePasswordModal();
+        }
+
+        function togglePillState(button) {
+            const isActive = button.classList.contains('bg-green-100');
+            if (isActive) {
+                button.classList.remove('bg-green-100', 'text-green-800');
+                button.classList.add('bg-gray-100', 'text-gray-800');
+                button.textContent = 'Desativado';
+            } else {
+                button.classList.remove('bg-gray-100', 'text-gray-800');
+                button.classList.add('bg-green-100', 'text-green-800');
+                button.textContent = 'Ativado';
+            }
         }
 
         function toggle2FA() {
-            alert('Configurar 2FA será implementado!');
+            togglePillState(event.target);
+            showToast('Estado de 2FA atualizado.');
         }
 
         function toggleEmailNotifications() {
-            alert('Configurar notificações por email será implementado!');
+            togglePillState(event.target);
+            showToast('Preferência de email atualizada.');
         }
 
         function toggleSMSNotifications() {
-            alert('Configurar notificações por SMS será implementado!');
+            togglePillState(event.target);
+            showToast('Preferência de SMS atualizada.');
         }
 
         function toggleNotifications() {
-            alert('Painel de notificações será implementado!');
+            const panel = document.getElementById('notificationsPanel');
+            const profile = document.getElementById('profileMenu');
+            profile.classList.add('hidden');
+            panel.classList.toggle('hidden');
+        }
+
+        function markNotificationAsRead(btn) {
+            const item = btn.closest('.notification-item');
+            item.dataset.read = 'true';
+            btn.outerHTML = '<span class="text-xs text-green-600">Lida</span>';
+            updateNotificationBadge();
+            showToast('Notificação marcada como lida.');
+        }
+
+        function markAllNotificationsAsRead() {
+            const unreadButtons = document.querySelectorAll('#notificationsList .notification-item[data-read="false"] button');
+            unreadButtons.forEach(btn => {
+                const item = btn.closest('.notification-item');
+                item.dataset.read = 'true';
+                btn.outerHTML = '<span class="text-xs text-green-600">Lida</span>';
+            });
+            updateNotificationBadge();
+            showToast('Todas as notificações foram lidas.');
+        }
+
+        function updateNotificationBadge() {
+            const unreadCount = document.querySelectorAll('#notificationsList .notification-item[data-read="false"]').length;
+            const dot = document.getElementById('notificationDot');
+            if (!dot) return;
+            if (unreadCount > 0) dot.classList.remove('hidden');
+            else dot.classList.add('hidden');
+        }
+
+        function toggleProfileMenu() {
+            const profile = document.getElementById('profileMenu');
+            const panel = document.getElementById('notificationsPanel');
+            panel.classList.add('hidden');
+            profile.classList.toggle('hidden');
+        }
+
+        function goToProfileTab() {
+            showTab('profile');
+            document.getElementById('profileMenu').classList.add('hidden');
+        }
+
+        function openEditProfileModal() {
+            document.getElementById('editProfileModal').classList.remove('hidden');
+            document.getElementById('editProfileModal').classList.add('flex');
+            document.getElementById('profileMenu')?.classList.add('hidden');
+        }
+
+        function closeEditProfileModal() {
+            const modal = document.getElementById('editProfileModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveProfile(e) {
+            e.preventDefault();
+            const name = document.getElementById('profileNameInput').value.trim();
+            const email = document.getElementById('profileEmailInput').value.trim();
+            const phone = document.getElementById('profilePhoneInput').value.trim();
+            if (!name || !email || !phone) {
+                showToast('Preencha todos os campos do perfil.', 'warning');
+                return;
+            }
+            document.getElementById('userName').textContent = name.split(' ').slice(0, 2).join(' ');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            localStorage.setItem('user', JSON.stringify({ ...user, name, email, phone }));
+            closeEditProfileModal();
+            showToast('Perfil atualizado com sucesso.');
+        }
+
+        function openChangePasswordModal() {
+            document.getElementById('changePasswordModal').classList.remove('hidden');
+            document.getElementById('changePasswordModal').classList.add('flex');
+            document.getElementById('profileMenu')?.classList.add('hidden');
+        }
+
+        function closeChangePasswordModal() {
+            const modal = document.getElementById('changePasswordModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function savePassword(e) {
+            e.preventDefault();
+            const current = document.getElementById('currentPassword').value;
+            const next = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+            if (!current || !next || !confirmPass) {
+                showToast('Preencha todos os campos da senha.', 'warning');
+                return;
+            }
+            if (next.length < 8) {
+                showToast('A nova senha deve ter pelo menos 8 caracteres.', 'warning');
+                return;
+            }
+            if (next !== confirmPass) {
+                showToast('A confirmação de senha não coincide.', 'error');
+                return;
+            }
+            closeChangePasswordModal();
+            showToast('Senha alterada com sucesso.');
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            showToast('Sessão terminada.');
+            setTimeout(() => window.location.href = '/login', 600);
+        }
+
+        function closeOverlays() {
+            document.getElementById('notificationsPanel')?.classList.add('hidden');
+            document.getElementById('profileMenu')?.classList.add('hidden');
         }
 
         // Load user data
@@ -561,6 +827,29 @@
             if (user.name) {
                 document.getElementById('userName').textContent = user.name;
             }
+            updateNotificationBadge();
+
+            document.addEventListener('click', function(e) {
+                const notificationsPanel = document.getElementById('notificationsPanel');
+                const profileMenu = document.getElementById('profileMenu');
+                const bellBtn = e.target.closest('button[onclick="toggleNotifications()"]');
+                const profileBtn = e.target.closest('div[onclick="toggleProfileMenu()"]');
+
+                if (!notificationsPanel.contains(e.target) && !bellBtn) {
+                    notificationsPanel.classList.add('hidden');
+                }
+                if (!profileMenu.contains(e.target) && !profileBtn) {
+                    profileMenu.classList.add('hidden');
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeOverlays();
+                    closeEditProfileModal();
+                    closeChangePasswordModal();
+                }
+            });
         });
     </script>
 </body>

@@ -6,9 +6,10 @@
     "orientation": "portrait",
     "platforms": [
       "android",
-      "ios"
+      "ios",
+      "web"
     ],
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "android": {
       "package": "ao.securepay.mobile"
     },

@@ -1,30 +1,53 @@
 import React, { useMemo, useState } from 'react';
-import { ActivityIndicator, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, SafeAreaView, StyleSheet, Text, TouchableOpacity, useColorScheme, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import HomeScreen from './src/screens/HomeScreen';
-import LoginScreen from './src/screens/LoginScreen';
-import ApiScreen from './src/screens/ApiScreen';
+import WalletScreen from './src/screens/WalletScreen';
+import EscrowScreen from './src/screens/EscrowScreen';
+import ActivityScreen from './src/screens/ActivityScreen';
+import ProfileScreen from './src/screens/ProfileScreen';
 import { securePayApi } from './src/services/api';
+import { themes } from './src/theme';
 
 const SESSION_KEY = 'securepay.mobile.session';
+const THEME_KEY = 'securepay.mobile.theme';
 
 const TABS = {
   home: 'home',
-  login: 'login',
-  api: 'api',
+  wallet: 'wallet',
+  escrow: 'escrow',
+  activity: 'activity',
+  profile: 'profile',
 };
 
+const TAB_ITEMS = [
+  { key: TABS.home, label: 'Home' },
+  { key: TABS.wallet, label: 'Carteira' },
+  { key: TABS.escrow, label: 'Escrow' },
+  { key: TABS.activity, label: 'Atividade' },
+  { key: TABS.profile, label: 'Perfil' },
+];
+
 export default function App() {
+  const systemScheme = useColorScheme();
   const [activeTab, setActiveTab] = useState(TABS.home);
   const [session, setSession] = useState(null);
   const [booting, setBooting] = useState(true);
+  const [themeMode, setThemeMode] = useState(systemScheme === 'dark' ? 'dark' : 'light');
+  const theme = themes[themeMode];
+  const styles = useMemo(() => createStyles(theme), [theme]);
 
   React.useEffect(() => {
     let mounted = true;
 
     async function hydrateSession() {
       try {
+        const storedTheme = await AsyncStorage.getItem(THEME_KEY);
+        if (mounted && themes[storedTheme]) {
+          setThemeMode(storedTheme);
+        }
+
         const storedSession = await AsyncStorage.getItem(SESSION_KEY);
         if (!storedSession || !mounted) {
           return;
@@ -63,6 +86,12 @@ export default function App() {
     };
   }, []);
 
+  async function toggleTheme() {
+    const nextTheme = themeMode === 'dark' ? 'light' : 'dark';
+    setThemeMode(nextTheme);
+    await AsyncStorage.setItem(THEME_KEY, nextTheme);
+  }
+
   async function handleLoggedIn(payload) {
     setSession(payload);
     setActiveTab(TABS.home);
@@ -75,31 +104,54 @@ export default function App() {
   }
 
   const Screen = useMemo(() => {
-    if (activeTab === TABS.login) {
+    if (activeTab === TABS.wallet) {
       return (
-        <LoginScreen
-          onLoggedIn={handleLoggedIn}
+        <WalletScreen
+          theme={theme}
+          session={session}
+          onRequireLogin={() => setActiveTab(TABS.profile)}
         />
       );
     }
 
-    if (activeTab === TABS.api) {
-      return <ApiScreen />;
+    if (activeTab === TABS.escrow) {
+      return (
+        <EscrowScreen
+          theme={theme}
+          session={session}
+          onRequireLogin={() => setActiveTab(TABS.profile)}
+        />
+      );
+    }
+
+    if (activeTab === TABS.activity) {
+      return <ActivityScreen theme={theme} />;
+    }
+
+    if (activeTab === TABS.profile) {
+      return (
+        <ProfileScreen
+          theme={theme}
+          session={session}
+          onLoggedIn={handleLoggedIn}
+          onLogout={handleLogout}
+        />
+      );
     }
 
     return (
       <HomeScreen
+        theme={theme}
         session={session}
-        onGoToLogin={() => setActiveTab(TABS.login)}
-        onLogout={handleLogout}
+        onNavigate={setActiveTab}
       />
     );
-  }, [activeTab, session]);
+  }, [activeTab, session, theme]);
 
   if (booting) {
     return (
       <SafeAreaView style={styles.loadingArea}>
-        <ActivityIndicator size="large" color="#0d4fdd" />
+        <ActivityIndicator size="large" color={theme.primary} />
         <Text style={styles.loadingText}>A restaurar sessao...</Text>
       </SafeAreaView>
     );
@@ -107,37 +159,37 @@ export default function App() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar style="dark" />
+      <StatusBar style={theme.statusBar} />
 
       <View style={styles.header}>
-        <Text style={styles.title}>SecurePay Mobile</Text>
-        <Text style={styles.subtitle}>Android e iOS</Text>
+        <View>
+          <Text style={styles.eyebrow}>Escrow Angola</Text>
+          <Text style={styles.title}>SecurePay</Text>
+          <Text style={styles.subtitle}>Android e iOS com tema {themeMode === 'dark' ? 'escuro' : 'claro'}</Text>
+        </View>
+        <TouchableOpacity onPress={toggleTheme} style={styles.themeButton} activeOpacity={0.82}>
+          <Text style={styles.themeButtonText}>{themeMode === 'dark' ? 'Claro' : 'Escuro'}</Text>
+        </TouchableOpacity>
       </View>
 
       <View style={styles.content}>{Screen}</View>
 
       <View style={styles.tabBar}>
-        <TabButton
-          label="Home"
-          active={activeTab === TABS.home}
-          onPress={() => setActiveTab(TABS.home)}
-        />
-        <TabButton
-          label="Login"
-          active={activeTab === TABS.login}
-          onPress={() => setActiveTab(TABS.login)}
-        />
-        <TabButton
-          label="API"
-          active={activeTab === TABS.api}
-          onPress={() => setActiveTab(TABS.api)}
-        />
+        {TAB_ITEMS.map(tab => (
+          <TabButton
+            key={tab.key}
+            styles={styles}
+            label={tab.label}
+            active={activeTab === tab.key}
+            onPress={() => setActiveTab(tab.key)}
+          />
+        ))}
       </View>
     </SafeAreaView>
   );
 }
 
-function TabButton({ label, active, onPress }) {
+function TabButton({ label, active, onPress, styles }) {
   return (
     <TouchableOpacity
       onPress={onPress}
@@ -148,36 +200,59 @@ function TabButton({ label, active, onPress }) {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(theme) {
+  return StyleSheet.create({
   loadingArea: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#f5f7fa',
+    backgroundColor: theme.background,
     gap: 12,
   },
   loadingText: {
-    color: '#284067',
+    color: theme.muted,
     fontWeight: '600',
   },
   safeArea: {
     flex: 1,
-    backgroundColor: '#f5f7fa',
+    backgroundColor: theme.background,
   },
   header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingHorizontal: 20,
     paddingTop: 16,
-    paddingBottom: 8,
+    paddingBottom: 14,
+  },
+  eyebrow: {
+    color: theme.primary,
+    fontSize: 12,
+    fontWeight: '800',
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
   },
   title: {
-    fontSize: 26,
-    fontWeight: '800',
-    color: '#0b1c3d',
+    fontSize: 30,
+    fontWeight: '900',
+    color: theme.text,
   },
   subtitle: {
     fontSize: 13,
-    color: '#4c5970',
+    color: theme.muted,
     marginTop: 2,
+  },
+  themeButton: {
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    backgroundColor: theme.surface,
+  },
+  themeButtonText: {
+    color: theme.primary,
+    fontWeight: '800',
   },
   content: {
     flex: 1,
@@ -185,33 +260,34 @@ const styles = StyleSheet.create({
   },
   tabBar: {
     flexDirection: 'row',
-    gap: 8,
-    paddingHorizontal: 12,
+    gap: 6,
+    paddingHorizontal: 10,
     paddingTop: 8,
     paddingBottom: 20,
     borderTopWidth: 1,
-    borderTopColor: '#d9deea',
-    backgroundColor: '#ffffff',
+    borderTopColor: theme.border,
+    backgroundColor: theme.surface,
   },
   tabButton: {
     flex: 1,
-    paddingVertical: 12,
+    paddingVertical: 11,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#d9deea',
+    borderColor: theme.border,
     alignItems: 'center',
-    backgroundColor: '#f8faff',
+    backgroundColor: theme.surfaceAlt,
   },
   tabButtonActive: {
-    borderColor: '#0d4fdd',
-    backgroundColor: '#0d4fdd',
+    borderColor: theme.primary,
+    backgroundColor: theme.primary,
   },
   tabButtonText: {
-    fontSize: 14,
+    fontSize: 11,
     fontWeight: '700',
-    color: '#0b1c3d',
+    color: theme.text,
   },
   tabButtonTextActive: {
     color: '#ffffff',
   },
 });
+}
