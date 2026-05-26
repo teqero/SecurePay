@@ -1,14 +1,137 @@
 const express = require('express');
+const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
+const Joi = require('joi');
+
 const router = express.Router();
 
-// Simulação de banco de dados de usuários
+const JWT_SECRET = process.env.JWT_SECRET || 'securepay_dev_secret_change_me';
+const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '8h';
+const BCRYPT_ROUNDS = Number(process.env.BCRYPT_ROUNDS || 10);
+
+const emailSchema = Joi.string().email({ tlds: { allow: false } }).required();
+const strongPasswordSchema = Joi.string()
+    .min(8)
+    .max(128)
+    .pattern(new RegExp('^(?=.*[A-Za-z])(?=.*\\d).+$'))
+    .required();
+
+const loginSchema = Joi.object({
+    email: emailSchema,
+    password: Joi.string().required(),
+    remember: Joi.boolean().optional()
+});
+
+const registerSchema = Joi.object({
+    firstName: Joi.string().trim().min(2).max(50).required(),
+    lastName: Joi.string().trim().min(2).max(50).required(),
+    email: emailSchema,
+    phone: Joi.string().trim().min(6).max(20).required(),
+    accountType: Joi.string().valid('admin', 'seller', 'delivery', 'buyer', 'employee').required(),
+    password: strongPasswordSchema,
+    confirmPassword: Joi.valid(Joi.ref('password')).required(),
+    zone: Joi.string().allow('', null),
+    deliveryFee: Joi.number().min(2000).max(15000).allow(null),
+    storeName: Joi.string().allow('', null),
+    storeDescription: Joi.string().allow('', null),
+    category: Joi.string().allow('', null),
+    address: Joi.string().allow('', null)
+});
+
+const changePasswordSchema = Joi.object({
+    currentPassword: Joi.string().required(),
+    newPassword: strongPasswordSchema,
+    confirmPassword: Joi.valid(Joi.ref('newPassword')).required()
+});
+
+const forgotPasswordSchema = Joi.object({
+    email: emailSchema
+});
+
+const resetPasswordSchema = Joi.object({
+    token: Joi.string().required(),
+    newPassword: strongPasswordSchema,
+    confirmPassword: Joi.valid(Joi.ref('newPassword')).required()
+});
+
+function normalizeEmail(email) {
+    return String(email || '').trim().toLowerCase();
+}
+
+function sanitizeUser(user) {
+    return {
+        id: user.id,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        email: user.email,
+        phone: user.phone,
+        role: user.role,
+        status: user.status,
+        zone: user.zone,
+        storeName: user.storeName,
+        storeDescription: user.storeDescription,
+        category: user.category,
+        deliveryFee: user.deliveryFee,
+        rating: user.rating,
+        totalDeliveries: user.totalDeliveries,
+        address: user.address,
+        createdAt: user.createdAt,
+        lastLogin: user.lastLogin
+    };
+}
+
+function generateToken(user) {
+    return jwt.sign(
+        {
+            sub: user.id,
+            role: user.role,
+            email: user.email
+        },
+        JWT_SECRET,
+        { expiresIn: JWT_EXPIRES_IN }
+    );
+}
+
+function getUserFromToken(req) {
+    const authHeader = req.headers.authorization || '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
+
+    if (!token) {
+        return { error: 'Token não fornecido', status: 401 };
+    }
+
+    try {
+        const payload = jwt.verify(token, JWT_SECRET);
+        const userId = Number(payload.sub);
+
+        if (!Number.isInteger(userId)) {
+            return { error: 'Token inválido', status: 401 };
+        }
+
+        const user = users.find(u => u.id === userId);
+
+        if (!user) {
+            return { error: 'Usuário não encontrado', status: 401 };
+        }
+
+        if (user.status !== 'active') {
+            return { error: 'Conta desativada', status: 403 };
+        }
+
+        return { user };
+    } catch (error) {
+        return { error: 'Token inválido ou expirado', status: 401 };
+    }
+}
+
+// Simulação de banco de dados de usuários (com hash de senha)
 let users = [
     {
         id: 1,
         firstName: 'João',
         lastName: 'Silva',
         email: 'admin@securepay.ao',
-        password: 'admin123',
+        passwordHash: bcrypt.hashSync('admin123', BCRYPT_ROUNDS),
         phone: '923000000',
         role: 'admin',
         status: 'active',
@@ -20,7 +143,7 @@ let users = [
         firstName: 'Maria',
         lastName: 'Santos',
         email: 'maria@securepay.ao',
-        password: 'vendedor123',
+        passwordHash: bcrypt.hashSync('vendedor123', BCRYPT_ROUNDS),
         phone: '923000001',
         role: 'seller',
         status: 'active',
@@ -36,7 +159,7 @@ let users = [
         firstName: 'Carlos',
         lastName: 'Mendes',
         email: 'carlos@delivery.ao',
-        password: 'entregador123',
+        passwordHash: bcrypt.hashSync('entregador123', BCRYPT_ROUNDS),
         phone: '923000002',
         role: 'delivery',
         status: 'active',
@@ -52,7 +175,7 @@ let users = [
         firstName: 'Pedro',
         lastName: 'Costa',
         email: 'pedro@email.com',
-        password: 'comprador123',
+        passwordHash: bcrypt.hashSync('comprador123', BCRYPT_ROUNDS),
         phone: '923000003',
         role: 'buyer',
         status: 'active',
@@ -63,71 +186,54 @@ let users = [
 ];
 
 // Login
-router.post('/login', (req, res) => {
+router.post('/login', async (req, res) => {
     try {
-        const { email, password, remember } = req.body;
-        
-        if (!email || !password) {
+        const { error, value } = loginSchema.validate(req.body, { abortEarly: false });
+        if (error) {
             return res.status(400).json({
                 success: false,
-                error: 'Email e senha são obrigatórios'
+                error: 'Dados inválidos',
+                details: error.details.map(d => d.message)
             });
         }
-        
-        // Buscar usuário
-        const user = users.find(u => u.email === email && u.password === password);
-        
+
+        const normalizedEmail = normalizeEmail(value.email);
+        const user = users.find(u => u.email === normalizedEmail);
+
         if (!user) {
             return res.status(401).json({
                 success: false,
                 error: 'Credenciais inválidas'
             });
         }
-        
+
+        const passwordMatch = await bcrypt.compare(value.password, user.passwordHash);
+        if (!passwordMatch) {
+            return res.status(401).json({
+                success: false,
+                error: 'Credenciais inválidas'
+            });
+        }
+
         if (user.status !== 'active') {
             return res.status(403).json({
                 success: false,
                 error: 'Conta desativada. Entre em contato com o suporte.'
             });
         }
-        
-        // Atualizar último login
+
         user.lastLogin = new Date().toISOString();
-        
-        // Gerar token simples (em produção, usar JWT)
-        const token = `token_${user.id}_${Date.now()}`;
-        
-        // Preparar dados do usuário (sem senha)
-        const userData = {
-            id: user.id,
-            firstName: user.firstName,
-            lastName: user.lastName,
-            email: user.email,
-            phone: user.phone,
-            role: user.role,
-            status: user.status,
-            zone: user.zone,
-            storeName: user.storeName,
-            storeDescription: user.storeDescription,
-            category: user.category,
-            deliveryFee: user.deliveryFee,
-            rating: user.rating,
-            totalDeliveries: user.totalDeliveries,
-            address: user.address,
-            createdAt: user.createdAt,
-            lastLogin: user.lastLogin
-        };
-        
-        res.json({
+        const token = generateToken(user);
+
+        return res.json({
             success: true,
             message: 'Login realizado com sucesso',
-            token: token,
-            user: userData
+            token,
+            user: sanitizeUser(user)
         });
-        
     } catch (error) {
         console.error('Erro no login:', error);
-        res.status(500).json({
+        return res.status(500).json({
             success: false,
             error: 'Erro interno do servidor'
         });
@@ -135,139 +241,80 @@ router.post('/login', (req, res) => {
 });
 
 // Registro
-router.post('/register', (req, res) => {
+router.post('/register', async (req, res) => {
     try {
-        const {
-            firstName,
-            lastName,
-            email,
-            phone,
-            accountType,
-            password,
-            confirmPassword,
-            zone,
-            deliveryFee,
-            storeName,
-            storeDescription,
-            category,
-            address
-        } = req.body;
-        
-        // Validações básicas
-        if (!firstName || !lastName || !email || !phone || !accountType || !password) {
+        const { error, value } = registerSchema.validate(req.body, { abortEarly: false });
+        if (error) {
             return res.status(400).json({
                 success: false,
-                error: 'Todos os campos obrigatórios devem ser preenchidos'
+                error: 'Dados inválidos',
+                details: error.details.map(d => d.message)
             });
         }
-        
-        if (password !== confirmPassword) {
-            return res.status(400).json({
-                success: false,
-                error: 'As senhas não coincidem'
-            });
-        }
-        
-        if (password.length < 8) {
-            return res.status(400).json({
-                success: false,
-                error: 'A senha deve ter pelo menos 8 caracteres'
-            });
-        }
-        
-        // Verificar se email já existe
-        const existingUser = users.find(u => u.email === email);
+
+        const normalizedEmail = normalizeEmail(value.email);
+        const existingUser = users.find(u => u.email === normalizedEmail);
+
         if (existingUser) {
             return res.status(409).json({
                 success: false,
                 error: 'Email já está em uso'
             });
         }
-        
-        // Validações específicas por tipo de conta
-        if (accountType === 'delivery') {
-            if (!zone || !deliveryFee) {
+
+        if (value.accountType === 'delivery') {
+            if (!value.zone || !value.deliveryFee) {
                 return res.status(400).json({
                     success: false,
                     error: 'Para entregadores, zona e taxa de entrega são obrigatórios'
                 });
             }
-            
-            if (deliveryFee < 2000 || deliveryFee > 15000) {
-                return res.status(400).json({
-                    success: false,
-                    error: 'Taxa de entrega deve estar entre AOA 2.000 e AOA 15.000'
-                });
-            }
         }
-        
-        if (accountType === 'seller') {
-            if (!zone || !storeName) {
+
+        if (value.accountType === 'seller') {
+            if (!value.zone || !value.storeName) {
                 return res.status(400).json({
                     success: false,
                     error: 'Para vendedores, zona e nome da loja são obrigatórios'
                 });
             }
         }
-        
-        // Criar novo usuário
+
+        const passwordHash = await bcrypt.hash(value.password, BCRYPT_ROUNDS);
+
         const newUser = {
             id: users.length + 1,
-            firstName,
-            lastName,
-            email,
-            phone,
-            password,
-            role: accountType,
+            firstName: value.firstName,
+            lastName: value.lastName,
+            email: normalizedEmail,
+            phone: value.phone,
+            passwordHash,
+            role: value.accountType,
             status: 'active',
-            zone,
-            deliveryFee: accountType === 'delivery' ? deliveryFee : null,
-            storeName: accountType === 'seller' ? storeName : null,
-            storeDescription: accountType === 'seller' ? storeDescription : null,
-            category: accountType === 'seller' ? category : null,
-            address: accountType === 'buyer' ? address : null,
-            rating: accountType === 'delivery' ? 0 : null,
-            totalDeliveries: accountType === 'delivery' ? 0 : null,
+            zone: value.zone || null,
+            deliveryFee: value.accountType === 'delivery' ? value.deliveryFee : null,
+            storeName: value.accountType === 'seller' ? value.storeName : null,
+            storeDescription: value.accountType === 'seller' ? value.storeDescription : null,
+            category: value.accountType === 'seller' ? value.category : null,
+            address: value.accountType === 'buyer' ? value.address : null,
+            rating: value.accountType === 'delivery' ? 0 : null,
+            totalDeliveries: value.accountType === 'delivery' ? 0 : null,
             createdAt: new Date().toISOString(),
             lastLogin: new Date().toISOString()
         };
-        
+
         users.push(newUser);
-        
-        // Preparar dados do usuário (sem senha)
-        const userData = {
-            id: newUser.id,
-            firstName: newUser.firstName,
-            lastName: newUser.lastName,
-            email: newUser.email,
-            phone: newUser.phone,
-            role: newUser.role,
-            status: newUser.status,
-            zone: newUser.zone,
-            deliveryFee: newUser.deliveryFee,
-            storeName: newUser.storeName,
-            storeDescription: newUser.storeDescription,
-            category: newUser.category,
-            address: newUser.address,
-            rating: newUser.rating,
-            totalDeliveries: newUser.totalDeliveries,
-            createdAt: newUser.createdAt,
-            lastLogin: newUser.lastLogin
-        };
-        
-        // Gerar token
-        const token = `token_${newUser.id}_${Date.now()}`;
-        
-        res.status(201).json({
+        const token = generateToken(newUser);
+
+        return res.status(201).json({
             success: true,
             message: 'Conta criada com sucesso',
-            token: token,
-            user: userData
+            token,
+            user: sanitizeUser(newUser)
         });
-        
     } catch (error) {
         console.error('Erro no registro:', error);
-        res.status(500).json({
+        return res.status(500).json({
             success: false,
             error: 'Erro interno do servidor'
         });
@@ -277,87 +324,37 @@ router.post('/register', (req, res) => {
 // Logout
 router.post('/logout', (req, res) => {
     try {
-        // Em produção, invalidar token
-        res.json({
+        return res.json({
             success: true,
             message: 'Logout realizado com sucesso'
         });
     } catch (error) {
         console.error('Erro no logout:', error);
-        res.status(500).json({
+        return res.status(500).json({
             success: false,
             error: 'Erro interno do servidor'
         });
     }
 });
 
-// Verificar token (middleware)
+// Verificar token
 router.get('/verify', (req, res) => {
     try {
-        const token = req.headers.authorization?.replace('Bearer ', '');
-        
-        if (!token) {
-            return res.status(401).json({
+        const authResult = getUserFromToken(req);
+        if (authResult.error) {
+            return res.status(authResult.status).json({
                 success: false,
-                error: 'Token não fornecido'
+                error: authResult.error
             });
         }
-        
-        // Em produção, verificar JWT
-        const tokenParts = token.split('_');
-        if (tokenParts.length !== 3) {
-            return res.status(401).json({
-                success: false,
-                error: 'Token inválido'
-            });
-        }
-        
-        const userId = parseInt(tokenParts[1]);
-        const user = users.find(u => u.id === userId);
-        
-        if (!user) {
-            return res.status(401).json({
-                success: false,
-                error: 'Usuário não encontrado'
-            });
-        }
-        
-        if (user.status !== 'active') {
-            return res.status(403).json({
-                success: false,
-                error: 'Conta desativada'
-            });
-        }
-        
-        // Preparar dados do usuário (sem senha)
-        const userData = {
-            id: user.id,
-            firstName: user.firstName,
-            lastName: user.lastName,
-            email: user.email,
-            phone: user.phone,
-            role: user.role,
-            status: user.status,
-            zone: user.zone,
-            storeName: user.storeName,
-            storeDescription: user.storeDescription,
-            category: user.category,
-            deliveryFee: user.deliveryFee,
-            rating: user.rating,
-            totalDeliveries: user.totalDeliveries,
-            address: user.address,
-            createdAt: user.createdAt,
-            lastLogin: user.lastLogin
-        };
-        
-        res.json({
+
+        return res.json({
             success: true,
-            user: userData
+            user: sanitizeUser(authResult.user)
         });
-        
     } catch (error) {
         console.error('Erro na verificação:', error);
-        res.status(500).json({
+        return res.status(500).json({
             success: false,
             error: 'Erro interno do servidor'
         });
@@ -365,60 +362,44 @@ router.get('/verify', (req, res) => {
 });
 
 // Alterar senha
-router.put('/change-password', (req, res) => {
+router.put('/change-password', async (req, res) => {
     try {
-        const { currentPassword, newPassword, confirmPassword } = req.body;
-        const token = req.headers.authorization?.replace('Bearer ', '');
-        
-        if (!token) {
-            return res.status(401).json({
+        const authResult = getUserFromToken(req);
+        if (authResult.error) {
+            return res.status(authResult.status).json({
                 success: false,
-                error: 'Token não fornecido'
+                error: authResult.error
             });
         }
-        
-        const tokenParts = token.split('_');
-        const userId = parseInt(tokenParts[1]);
-        const user = users.find(u => u.id === userId);
-        
-        if (!user) {
-            return res.status(401).json({
+
+        const { error, value } = changePasswordSchema.validate(req.body, { abortEarly: false });
+        if (error) {
+            return res.status(400).json({
                 success: false,
-                error: 'Usuário não encontrado'
+                error: 'Dados inválidos',
+                details: error.details.map(d => d.message)
             });
         }
-        
-        if (user.password !== currentPassword) {
+
+        const user = authResult.user;
+        const currentPasswordMatch = await bcrypt.compare(value.currentPassword, user.passwordHash);
+
+        if (!currentPasswordMatch) {
             return res.status(400).json({
                 success: false,
                 error: 'Senha atual incorreta'
             });
         }
-        
-        if (newPassword !== confirmPassword) {
-            return res.status(400).json({
-                success: false,
-                error: 'As senhas não coincidem'
-            });
-        }
-        
-        if (newPassword.length < 8) {
-            return res.status(400).json({
-                success: false,
-                error: 'A nova senha deve ter pelo menos 8 caracteres'
-            });
-        }
-        
-        user.password = newPassword;
-        
-        res.json({
+
+        user.passwordHash = await bcrypt.hash(value.newPassword, BCRYPT_ROUNDS);
+
+        return res.json({
             success: true,
             message: 'Senha alterada com sucesso'
         });
-        
     } catch (error) {
         console.error('Erro ao alterar senha:', error);
-        res.status(500).json({
+        return res.status(500).json({
             success: false,
             error: 'Erro interno do servidor'
         });
@@ -428,33 +409,32 @@ router.put('/change-password', (req, res) => {
 // Esqueci a senha
 router.post('/forgot-password', (req, res) => {
     try {
-        const { email } = req.body;
-        
-        if (!email) {
+        const { error, value } = forgotPasswordSchema.validate(req.body, { abortEarly: false });
+        if (error) {
             return res.status(400).json({
                 success: false,
-                error: 'Email é obrigatório'
+                error: 'Dados inválidos',
+                details: error.details.map(d => d.message)
             });
         }
-        
-        const user = users.find(u => u.email === email);
-        
+
+        const normalizedEmail = normalizeEmail(value.email);
+        const user = users.find(u => u.email === normalizedEmail);
+
         if (!user) {
-            return res.status(404).json({
-                success: false,
-                error: 'Email não encontrado'
+            return res.json({
+                success: true,
+                message: 'Se o email existir, será enviado um link de recuperação'
             });
         }
-        
-        // Em produção, enviar email com link de reset
-        res.json({
+
+        return res.json({
             success: true,
-            message: 'Email de recuperação enviado com sucesso'
+            message: 'Se o email existir, será enviado um link de recuperação'
         });
-        
     } catch (error) {
         console.error('Erro ao solicitar reset de senha:', error);
-        res.status(500).json({
+        return res.status(500).json({
             success: false,
             error: 'Erro interno do servidor'
         });
@@ -462,42 +442,38 @@ router.post('/forgot-password', (req, res) => {
 });
 
 // Reset de senha
-router.post('/reset-password', (req, res) => {
+router.post('/reset-password', async (req, res) => {
     try {
-        const { token, newPassword, confirmPassword } = req.body;
-        
-        if (!token || !newPassword || !confirmPassword) {
+        const { error, value } = resetPasswordSchema.validate(req.body, { abortEarly: false });
+        if (error) {
             return res.status(400).json({
                 success: false,
-                error: 'Todos os campos são obrigatórios'
+                error: 'Dados inválidos',
+                details: error.details.map(d => d.message)
             });
         }
-        
-        if (newPassword !== confirmPassword) {
+
+        const decoded = jwt.verify(value.token, JWT_SECRET);
+        const userId = Number(decoded.sub);
+        const user = users.find(u => u.id === userId);
+
+        if (!user) {
             return res.status(400).json({
                 success: false,
-                error: 'As senhas não coincidem'
+                error: 'Token inválido'
             });
         }
-        
-        if (newPassword.length < 8) {
-            return res.status(400).json({
-                success: false,
-                error: 'A nova senha deve ter pelo menos 8 caracteres'
-            });
-        }
-        
-        // Em produção, verificar token de reset
-        res.json({
+
+        user.passwordHash = await bcrypt.hash(value.newPassword, BCRYPT_ROUNDS);
+
+        return res.json({
             success: true,
             message: 'Senha redefinida com sucesso'
         });
-        
     } catch (error) {
-        console.error('Erro ao resetar senha:', error);
-        res.status(500).json({
+        return res.status(400).json({
             success: false,
-            error: 'Erro interno do servidor'
+            error: 'Token inválido ou expirado'
         });
     }
 });
@@ -505,59 +481,34 @@ router.post('/reset-password', (req, res) => {
 // Listar usuários (apenas admin)
 router.get('/users', (req, res) => {
     try {
-        const token = req.headers.authorization?.replace('Bearer ', '');
-        
-        if (!token) {
-            return res.status(401).json({
+        const authResult = getUserFromToken(req);
+        if (authResult.error) {
+            return res.status(authResult.status).json({
                 success: false,
-                error: 'Token não fornecido'
+                error: authResult.error
             });
         }
-        
-        const tokenParts = token.split('_');
-        const userId = parseInt(tokenParts[1]);
-        const user = users.find(u => u.id === userId);
-        
-        if (!user || user.role !== 'admin') {
+
+        if (authResult.user.role !== 'admin') {
             return res.status(403).json({
                 success: false,
                 error: 'Acesso negado'
             });
         }
-        
-        // Preparar lista de usuários (sem senhas)
-        const usersList = users.map(u => ({
-            id: u.id,
-            firstName: u.firstName,
-            lastName: u.lastName,
-            email: u.email,
-            phone: u.phone,
-            role: u.role,
-            status: u.status,
-            zone: u.zone,
-            storeName: u.storeName,
-            storeDescription: u.storeDescription,
-            category: u.category,
-            deliveryFee: u.deliveryFee,
-            rating: u.rating,
-            totalDeliveries: u.totalDeliveries,
-            address: u.address,
-            createdAt: u.createdAt,
-            lastLogin: u.lastLogin
-        }));
-        
-        res.json({
+
+        const usersList = users.map(sanitizeUser);
+
+        return res.json({
             success: true,
             users: usersList
         });
-        
     } catch (error) {
         console.error('Erro ao listar usuários:', error);
-        res.status(500).json({
+        return res.status(500).json({
             success: false,
             error: 'Erro interno do servidor'
         });
     }
 });
 
-module.exports = router; 
+module.exports = router;

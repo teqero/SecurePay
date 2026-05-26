@@ -2,15 +2,26 @@ const express = require('express');
 const router = express.Router();
 const crypto = require('crypto');
 
-// Configurações EMIS fictícias para teste
+const isProduction = process.env.NODE_ENV === 'production';
+
+// Configurações EMIS. Em produção, defina todas via variáveis de ambiente.
 const emisConfig = {
-    merchantId: 'EMIS987654321',
-    terminalId: 'E001',
-    apiKey: 'emis_test_api_key_2024',
-    apiUrl: 'https://api.emis.ao',
-    callbackUrl: 'https://securepay.ao/api/emis/callback',
-    secretKey: 'emis_test_secret_key_2024'
+    merchantId: process.env.EMIS_MERCHANT_ID || (isProduction ? '' : 'EMIS987654321'),
+    terminalId: process.env.EMIS_TERMINAL_ID || (isProduction ? '' : 'E001'),
+    apiKey: process.env.EMIS_API_KEY || (isProduction ? '' : 'emis_dev_api_key'),
+    apiUrl: process.env.EMIS_API_URL || 'https://api.emis.ao',
+    callbackUrl: process.env.EMIS_CALLBACK_URL || 'https://securepay.ao/api/emis/callback',
+    secretKey: process.env.EMIS_SECRET_KEY || (isProduction ? '' : 'emis_dev_secret_key')
 };
+
+function hasRequiredConfig() {
+    return Boolean(
+        emisConfig.merchantId &&
+        emisConfig.terminalId &&
+        emisConfig.apiKey &&
+        emisConfig.secretKey
+    );
+}
 
 // Função para gerar assinatura HMAC
 function generateSignature(data, secretKey) {
@@ -55,6 +66,13 @@ async function makeRequest(url, method, data, headers = {}) {
 router.post('/generate-reference', async (req, res) => {
     try {
         const { orderId, amount, description, customerPhone, customerEmail } = req.body;
+
+        if (!hasRequiredConfig()) {
+            return res.status(503).json({
+                success: false,
+                error: 'Configuração EMIS incompleta'
+            });
+        }
         
         if (!amount || !description) {
             return res.status(400).json({
@@ -284,7 +302,8 @@ router.get('/config', (req, res) => {
             terminalId: emisConfig.terminalId,
             apiUrl: emisConfig.apiUrl,
             callbackUrl: emisConfig.callbackUrl,
-            environment: 'test'
+            environment: isProduction ? 'production' : 'sandbox',
+            configured: hasRequiredConfig()
         }
     });
 });

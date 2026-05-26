@@ -35,6 +35,7 @@ async function request(path, options = {}) {
 export const securePayApi = {
   getHealth: () => request('/health'),
   getApiTest: () => request('/api/test'),
+  getPaymentMethods: () => request('/api/payments/methods'),
   verify: (token) =>
     request('/api/auth/verify', {
       headers: {

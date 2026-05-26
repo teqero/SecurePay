@@ -2,15 +2,26 @@ const express = require('express');
 const router = express.Router();
 const crypto = require('crypto');
 
-// Configurações Multicaixa fictícias para teste
+const isProduction = process.env.NODE_ENV === 'production';
+
+// Configurações Multicaixa. Em produção, defina todas via variáveis de ambiente.
 const multicaixaConfig = {
-    merchantId: 'MCX123456789',
-    terminalId: 'T001',
-    apiKey: 'multicaixa_test_api_key_2024',
-    apiUrl: 'https://api.multicaixa.ao',
-    callbackUrl: 'https://securepay.ao/api/multicaixa/callback',
-    secretKey: 'multicaixa_test_secret_key_2024'
+    merchantId: process.env.MULTICAIXA_MERCHANT_ID || (isProduction ? '' : 'MCX123456789'),
+    terminalId: process.env.MULTICAIXA_TERMINAL_ID || (isProduction ? '' : 'T001'),
+    apiKey: process.env.MULTICAIXA_API_KEY || (isProduction ? '' : 'multicaixa_dev_api_key'),
+    apiUrl: process.env.MULTICAIXA_API_URL || 'https://api.multicaixa.ao',
+    callbackUrl: process.env.MULTICAIXA_CALLBACK_URL || 'https://securepay.ao/api/multicaixa/callback',
+    secretKey: process.env.MULTICAIXA_SECRET_KEY || (isProduction ? '' : 'multicaixa_dev_secret_key')
 };
+
+function hasRequiredConfig() {
+    return Boolean(
+        multicaixaConfig.merchantId &&
+        multicaixaConfig.terminalId &&
+        multicaixaConfig.apiKey &&
+        multicaixaConfig.secretKey
+    );
+}
 
 // Função para gerar assinatura HMAC
 function generateSignature(data, secretKey) {
@@ -55,6 +66,13 @@ async function makeRequest(url, method, data, headers = {}) {
 router.post('/generate-reference', async (req, res) => {
     try {
         const { orderId, amount, description, customerPhone, customerEmail } = req.body;
+
+        if (!hasRequiredConfig()) {
+            return res.status(503).json({
+                success: false,
+                error: 'Configuração Multicaixa incompleta'
+            });
+        }
         
         if (!amount || !description) {
             return res.status(400).json({
@@ -284,7 +302,8 @@ router.get('/config', (req, res) => {
             terminalId: multicaixaConfig.terminalId,
             apiUrl: multicaixaConfig.apiUrl,
             callbackUrl: multicaixaConfig.callbackUrl,
-            environment: 'test'
+            environment: isProduction ? 'production' : 'sandbox',
+            configured: hasRequiredConfig()
         }
     });
 });

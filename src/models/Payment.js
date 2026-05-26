@@ -17,12 +17,13 @@ const Payment = sequelize.define('Payment', {
   },
   payment_method: {
     type: DataTypes.ENUM(
-      'credit_card',
-      'debit_card',
-      'pix',
+      'multicaixa_express',
+      'multicaixa_reference',
+      'emis_qr',
+      'unitel_money',
+      'afrimoney',
       'bank_transfer',
-      'digital_wallet',
-      'crypto'
+      'cash_deposit'
     ),
     allowNull: false
   },
@@ -36,12 +37,13 @@ const Payment = sequelize.define('Payment', {
   currency: {
     type: DataTypes.STRING(3),
     allowNull: false,
-    defaultValue: 'BRL'
+    defaultValue: 'AOA'
   },
   status: {
     type: DataTypes.ENUM(
       'pending',
       'processing',
+      'held_in_escrow',
       'completed',
       'failed',
       'cancelled',

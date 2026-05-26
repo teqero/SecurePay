@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,541 +7,108 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* Fallback CSS */
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #f8fafc;
-        }
-        
-        .header {
-            background: white;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            border-bottom: 1px solid #e5e7eb;
-        }
-        
-        .header-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 24px;
-        }
-        
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-        
-        .logo {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .logo i {
-            color: white;
-            font-size: 18px;
-        }
-        
-        .header-title {
-            font-size: 24px;
-            font-weight: bold;
-            color: #111827;
-            margin: 0;
-        }
-        
-        .header-subtitle {
-            font-size: 14px;
-            color: #6b7280;
-            margin: 0;
-        }
-        
-        .main-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 24px;
-        }
-        
-        .tracking-grid {
-            display: grid;
-            grid-template-columns: 1fr 400px;
-            gap: 24px;
-            margin-bottom: 24px;
-        }
-        
-        .map-container {
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            border: 1px solid #e5e7eb;
-            height: 500px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .map-placeholder {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: #0ea5e9;
-        }
-        
-        .map-placeholder i {
-            font-size: 48px;
-            margin-bottom: 16px;
-        }
-        
-        .map-placeholder h3 {
-            font-size: 18px;
-            font-weight: 600;
-            margin: 0 0 8px 0;
-        }
-        
-        .map-placeholder p {
-            font-size: 14px;
-            color: #6b7280;
-            margin: 0;
-        }
-        
-        .delivery-info {
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            border: 1px solid #e5e7eb;
-            padding: 24px;
-        }
-        
-        .delivery-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid #e5e7eb;
-        }
-        
-        .delivery-title {
-            font-size: 20px;
-            font-weight: 600;
-            color: #111827;
-            margin: 0;
-        }
-        
-        .delivery-status {
-            padding: 6px 12px;
-            border-radius: 9999px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-        
-        .status-active {
-            background-color: #dbeafe;
-            color: #1e40af;
-        }
-        
-        .status-pending {
-            background-color: #fef3c7;
-            color: #92400e;
-        }
-        
-        .status-completed {
-            background-color: #d1fae5;
-            color: #065f46;
-        }
-        
-        .delivery-details {
-            margin-bottom: 24px;
-        }
-        
-        .detail-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-        }
-        
-        .detail-item:last-child {
-            margin-bottom: 0;
-        }
-        
-        .detail-label {
-            font-size: 14px;
-            color: #6b7280;
-        }
-        
-        .detail-value {
-            font-size: 14px;
-            font-weight: 500;
-            color: #111827;
-        }
-        
-        .progress-container {
-            margin-bottom: 24px;
-        }
-        
-        .progress-title {
-            font-size: 16px;
-            font-weight: 600;
-            color: #111827;
-            margin: 0 0 16px 0;
-        }
-        
-        .progress-steps {
-            position: relative;
-        }
-        
-        .progress-step {
-            display: flex;
-            align-items: center;
-            margin-bottom: 20px;
-            position: relative;
-        }
-        
-        .progress-step:last-child {
-            margin-bottom: 0;
-        }
-        
-        .step-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 16px;
-            flex-shrink: 0;
-        }
-        
-        .step-icon.completed {
-            background: #10b981;
-            color: white;
-        }
-        
-        .step-icon.active {
-            background: #3b82f6;
-            color: white;
-        }
-        
-        .step-icon.pending {
-            background: #e5e7eb;
-            color: #6b7280;
-        }
-        
-        .step-content {
-            flex: 1;
-        }
-        
-        .step-title {
-            font-size: 14px;
-            font-weight: 500;
-            color: #111827;
-            margin: 0 0 2px 0;
-        }
-        
-        .step-time {
-            font-size: 12px;
-            color: #6b7280;
-            margin: 0;
-        }
-        
-        .step-line {
-            position: absolute;
-            left: 15px;
-            top: 32px;
-            width: 2px;
-            height: 20px;
-            background: #e5e7eb;
-        }
-        
-        .step-line.completed {
-            background: #10b981;
-        }
-        
-        .contact-info {
-            background: #f8fafc;
-            border-radius: 8px;
-            padding: 16px;
-            margin-bottom: 24px;
-        }
-        
-        .contact-title {
-            font-size: 14px;
-            font-weight: 600;
-            color: #111827;
-            margin: 0 0 12px 0;
-        }
-        
-        .contact-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-        
-        .contact-item:last-child {
-            margin-bottom: 0;
-        }
-        
-        .contact-icon {
-            width: 16px;
-            margin-right: 8px;
-            color: #6b7280;
-        }
-        
-        .contact-text {
-            font-size: 14px;
-            color: #374151;
-        }
-        
-        .action-buttons {
-            display: flex;
-            gap: 12px;
-        }
-        
-        .btn {
-            flex: 1;
-            padding: 12px 16px;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 500;
-            border: none;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .btn-primary {
-            background: #0ea5e9;
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background: #0284c7;
-        }
-        
-        .btn-secondary {
-            background: #f3f4f6;
-            color: #374151;
-        }
-        
-        .btn-secondary:hover {
-            background: #e5e7eb;
-        }
-        
-        .btn i {
-            margin-right: 8px;
-        }
-        
-        .deliveries-list {
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            border: 1px solid #e5e7eb;
-        }
-        
-        .list-header {
-            padding: 24px;
-            border-bottom: 1px solid #e5e7eb;
-        }
-        
-        .list-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: #111827;
-            margin: 0;
-        }
-        
-        .delivery-card {
-            padding: 20px 24px;
-            border-bottom: 1px solid #e5e7eb;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        
-        .delivery-card:hover {
-            background: #f9fafb;
-        }
-        
-        .delivery-card:last-child {
-            border-bottom: none;
-        }
-        
-        .delivery-card.active {
-            background: #f0f9ff;
-            border-left: 4px solid #0ea5e9;
-        }
-        
-        .card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-        }
-        
-        .card-title {
-            font-size: 16px;
-            font-weight: 600;
-            color: #111827;
-            margin: 0;
-        }
-        
-        .card-status {
-            padding: 4px 8px;
-            border-radius: 9999px;
-            font-size: 11px;
-            font-weight: 600;
-        }
-        
-        .card-details {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 8px;
-        }
-        
-        .card-info {
-            font-size: 14px;
-            color: #6b7280;
-        }
-        
-        .card-time {
-            font-size: 12px;
-            color: #9ca3af;
-        }
-        
-        .card-progress {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .progress-bar {
-            flex: 1;
-            height: 4px;
-            background: #e5e7eb;
-            border-radius: 2px;
-            overflow: hidden;
-        }
-        
-        .progress-fill {
-            height: 100%;
-            background: #0ea5e9;
-            transition: width 0.3s ease;
-        }
-        
-        .progress-text {
-            font-size: 12px;
-            color: #6b7280;
-            min-width: 40px;
-        }
-        
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            padding: 16px;
-            max-width: 300px;
-            z-index: 1000;
-            transform: translateX(100%);
-            transition: transform 0.3s ease;
-        }
-        
-        .notification.show {
-            transform: translateX(0);
-        }
-        
-        .notification-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-        
-        .notification-icon {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 8px;
-            font-size: 12px;
-        }
-        
-        .notification-icon.success {
-            background: #10b981;
-            color: white;
-        }
-        
-        .notification-icon.info {
-            background: #3b82f6;
-            color: white;
-        }
-        
-        .notification-title {
-            font-size: 14px;
-            font-weight: 600;
-            color: #111827;
-            margin: 0;
-        }
-        
-        .notification-message {
-            font-size: 13px;
-            color: #6b7280;
-            margin: 0;
-        }
-        
-        @media (max-width: 768px) {
-            .tracking-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .main-container {
-                padding: 16px;
-            }
+        :root{--bg:#f8fafc;--card:#fff;--soft:#f1f5f9;--border:#e5e7eb;--text:#111827;--muted:#6b7280;--accent:#0ea5e9;}
+        html[data-theme="dark"]{--bg:#070b1a;--card:rgba(17,27,58,.62);--soft:rgba(15,23,42,.75);--border:rgba(100,140,255,.25);--text:#e7ecff;--muted:#99a9d6;--accent:#22d3ee;}
+        body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);}
+        .theme-card{background:var(--card);border:1px solid var(--border);}
+        .header{box-shadow:0 1px 3px rgba(0,0,0,.12);}
+        .header-content{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+        .header-left{display:flex;align-items:center;gap:16px;}
+        .logo{width:40px;height:40px;background:linear-gradient(135deg,#0ea5e9 0%,#8b5cf6 100%);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+        .logo i{color:#fff;font-size:18px;}
+        .header-title{font-size:24px;font-weight:700;color:var(--text);margin:0;}
+        .header-subtitle{font-size:14px;color:var(--muted);margin:0;}
+        .main-container{max-width:1200px;margin:0 auto;padding:24px;}
+        .tracking-grid{display:grid;grid-template-columns:1fr 400px;gap:24px;margin-bottom:24px;}
+        .map-container{border-radius:12px;height:500px;position:relative;overflow:hidden;}
+        .map-placeholder{width:100%;height:100%;background:linear-gradient(135deg,rgba(14,165,233,.12),rgba(139,92,246,.16));display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--accent);}
+        .map-placeholder i{font-size:48px;margin-bottom:16px;}
+        .map-placeholder h3{font-size:18px;font-weight:600;margin:0 0 8px 0;}
+        .map-placeholder p{font-size:14px;color:var(--muted);margin:0;}
+        .delivery-info{border-radius:12px;padding:24px;}
+        .delivery-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border);}
+        .delivery-title{font-size:20px;font-weight:600;color:var(--text);margin:0;}
+        .delivery-status{padding:6px 12px;border-radius:9999px;font-size:12px;font-weight:600;}
+        .status-active{background-color:#dbeafe;color:#1e40af;}
+        .status-pending{background-color:#fef3c7;color:#92400e;}
+        .status-completed{background-color:#d1fae5;color:#065f46;}
+        .delivery-details{margin-bottom:24px;}
+        .detail-item{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+        .detail-label{font-size:14px;color:var(--muted);}
+        .detail-value{font-size:14px;font-weight:500;color:var(--text);}
+        .progress-container{margin-bottom:24px;}
+        .progress-title{font-size:16px;font-weight:600;color:var(--text);margin:0 0 16px 0;}
+        .progress-steps{position:relative;}
+        .progress-step{display:flex;align-items:center;margin-bottom:20px;position:relative;}
+        .step-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:16px;flex-shrink:0;}
+        .step-icon.completed{background:#10b981;color:#fff;}
+        .step-icon.active{background:#3b82f6;color:#fff;}
+        .step-icon.pending{background:#e5e7eb;color:#6b7280;}
+        .step-title{font-size:14px;font-weight:500;color:var(--text);margin:0 0 2px 0;}
+        .step-time{font-size:12px;color:var(--muted);margin:0;}
+        .step-line{position:absolute;left:15px;top:32px;width:2px;height:20px;background:#e5e7eb;}
+        .step-line.completed{background:#10b981;}
+        .contact-info{background:var(--soft);border-radius:8px;padding:16px;margin-bottom:24px;}
+        .contact-title{font-size:14px;font-weight:600;color:var(--text);margin:0 0 12px 0;}
+        .contact-item{display:flex;align-items:center;margin-bottom:8px;}
+        .contact-icon{width:16px;margin-right:8px;color:var(--muted);}
+        .contact-text{font-size:14px;color:var(--text);}
+        .action-buttons{display:flex;gap:12px;}
+        .btn{flex:1;padding:12px 16px;border-radius:8px;font-size:14px;font-weight:500;border:none;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;}
+        .btn-primary{background:var(--accent);color:white;}
+        .btn-primary:hover{opacity:.92}
+        .btn-secondary{background:var(--soft);color:var(--text);}
+        .btn i{margin-right:8px;}
+        .deliveries-list{border-radius:12px;overflow:hidden;}
+        .list-header{padding:24px;border-bottom:1px solid var(--border);}
+        .list-title{font-size:18px;font-weight:600;color:var(--text);margin:0;}
+        .delivery-card{padding:20px 24px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .2s;}
+        .delivery-card:hover{background:var(--soft);}
+        .delivery-card.active{background:rgba(14,165,233,.10);border-left:4px solid var(--accent);}
+        .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+        .card-title{font-size:16px;font-weight:600;color:var(--text);margin:0;}
+        .card-status{padding:4px 8px;border-radius:9999px;font-size:11px;font-weight:600;}
+        .card-details{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+        .card-info{font-size:14px;color:var(--muted);}
+        .card-time{font-size:12px;color:var(--muted);}
+        .card-progress{display:flex;align-items:center;gap:8px;}
+        .progress-bar{flex:1;height:4px;background:#e5e7eb;border-radius:2px;overflow:hidden;}
+        .progress-fill{height:100%;background:var(--accent);transition:width .3s ease;}
+        .progress-text{font-size:12px;color:var(--muted);min-width:40px;}
+        .toast{position:fixed;top:20px;right:20px;padding:12px 14px;border-radius:12px;color:#fff;z-index:1000;box-shadow:0 8px 22px rgba(0,0,0,.25);font-weight:500;transition:opacity .2s ease,transform .2s ease;}
+        .toast.success{background:linear-gradient(135deg,rgba(52,211,153,.92),rgba(16,185,129,.9));}
+        .toast.info{background:linear-gradient(135deg,rgba(56,189,248,.92),rgba(14,165,233,.92));}
+        .toast.warn{background:linear-gradient(135deg,rgba(251,191,36,.95),rgba(245,158,11,.92));color:#111827;}
+        @media (max-width:1024px){.tracking-grid{grid-template-columns:1fr;}.map-container{height:360px;}}
+        @media (max-width:768px){
+            .main-container{padding:16px;}
+            .header-content{padding:12px 16px;gap:10px;flex-wrap:wrap;}
+            .header-title{font-size:20px}
+            .delivery-info{padding:16px}
+            .list-header,.delivery-card{padding:16px}
+            .action-buttons{flex-direction:column}
+            .btn{width:100%}
+            .toast{left:16px;right:16px;top:auto;bottom:16px}
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
+    <header class="header theme-card">
         <div class="header-content">
             <div class="header-left">
-                <div class="logo">
-                    <i class="fas fa-shield-alt"></i>
-                </div>
-                <div>
-                    <h1 class="header-title">SecurePay</h1>
-                    <p class="header-subtitle">Acompanhamento de Entregas</p>
-                </div>
+                <div class="logo"><i class="fas fa-shield-alt"></i></div>
+                <div><h1 class="header-title">SecurePay</h1><p class="header-subtitle">Acompanhamento de Entregas</p></div>
             </div>
-            <div>
-                <button onclick="window.location.href='/'" class="btn btn-secondary">
-                    <i class="fas fa-arrow-left"></i>Voltar
-                </button>
+            <div class="flex gap-2">
+                <button onclick="toggleTheme()" class="btn btn-secondary"><i id="themeIcon" class="fas fa-moon"></i><span id="themeLabel">Escuro</span></button>
+                <button onclick="window.location.href='/'" class="btn btn-secondary"><i class="fas fa-arrow-left"></i>Voltar</button>
             </div>
         </div>
     </header>
 
-    <!-- Main Content -->
     <div class="main-container">
-        <!-- Tracking Grid -->
         <div class="tracking-grid">
-            <!-- Map Container -->
-            <div class="map-container">
+            <div class="map-container theme-card">
                 <div class="map-placeholder">
                     <i class="fas fa-map-marked-alt"></i>
                     <h3>Mapa de Rastreamento</h3>
@@ -549,337 +116,153 @@
                 </div>
             </div>
 
-            <!-- Delivery Info -->
-            <div class="delivery-info">
+            <div class="delivery-info theme-card">
                 <div class="delivery-header">
                     <h2 class="delivery-title">Pedido #TXN002</h2>
                     <span class="delivery-status status-active">Em Andamento</span>
                 </div>
 
                 <div class="delivery-details">
-                    <div class="detail-item">
-                        <span class="detail-label">Produto:</span>
-                        <span class="detail-value">Laptop Dell Inspiron</span>
-                    </div>
-                    <div class="detail-item">
-                        <span class="detail-label">Valor:</span>
-                        <span class="detail-value">AOA 75.000,00</span>
-                    </div>
-                    <div class="detail-item">
-                        <span class="detail-label">Entregador:</span>
-                        <span class="detail-value">Carlos Mendes</span>
-                    </div>
-                    <div class="detail-item">
-                        <span class="detail-label">Telefone:</span>
-                        <span class="detail-value">923000001</span>
-                    </div>
-                    <div class="detail-item">
-                        <span class="detail-label">Taxa de Entrega:</span>
-                        <span class="detail-value">AOA 5.000,00</span>
-                    </div>
-                    <div class="detail-item">
-                        <span class="detail-label">Estimativa:</span>
-                        <span class="detail-value">2-3 horas</span>
-                    </div>
+                    <div class="detail-item"><span class="detail-label">Produto:</span><span class="detail-value">Laptop Dell Inspiron</span></div>
+                    <div class="detail-item"><span class="detail-label">Valor:</span><span class="detail-value">AOA 75.000,00</span></div>
+                    <div class="detail-item"><span class="detail-label">Entregador:</span><span class="detail-value">Carlos Mendes</span></div>
+                    <div class="detail-item"><span class="detail-label">Telefone:</span><span class="detail-value">923000001</span></div>
+                    <div class="detail-item"><span class="detail-label">Taxa de Entrega:</span><span class="detail-value">AOA 5.000,00</span></div>
+                    <div class="detail-item"><span class="detail-label">Estimativa:</span><span class="detail-value">2-3 horas</span></div>
                 </div>
 
                 <div class="progress-container">
                     <h3 class="progress-title">Progresso da Entrega</h3>
                     <div class="progress-steps">
-                        <div class="progress-step">
-                            <div class="step-icon completed">
-                                <i class="fas fa-check"></i>
-                            </div>
-                            <div class="step-content">
-                                <h4 class="step-title">Pedido Confirmado</h4>
-                                <p class="step-time">Hoje, 12:15</p>
-                            </div>
-                        </div>
-                        <div class="step-line completed"></div>
-                        
-                        <div class="progress-step">
-                            <div class="step-icon completed">
-                                <i class="fas fa-check"></i>
-                            </div>
-                            <div class="step-content">
-                                <h4 class="step-title">Pagamento Processado</h4>
-                                <p class="step-time">Hoje, 12:20</p>
-                            </div>
-                        </div>
-                        <div class="step-line completed"></div>
-                        
-                        <div class="progress-step">
-                            <div class="step-icon active">
-                                <i class="fas fa-truck"></i>
-                            </div>
-                            <div class="step-content">
-                                <h4 class="step-title">Em Rota para Entrega</h4>
-                                <p class="step-time">Hoje, 13:00</p>
-                            </div>
-                        </div>
-                        <div class="step-line"></div>
-                        
-                        <div class="progress-step">
-                            <div class="step-icon pending">
-                                <i class="fas fa-home"></i>
-                            </div>
-                            <div class="step-content">
-                                <h4 class="step-title">Entregue</h4>
-                                <p class="step-time">Pendente</p>
-                            </div>
-                        </div>
+                        <div class="progress-step"><div class="step-icon completed"><i class="fas fa-check"></i></div><div class="step-content"><h4 class="step-title">Pedido Confirmado</h4><p class="step-time">Hoje, 12:15</p></div></div><div class="step-line completed"></div>
+                        <div class="progress-step"><div class="step-icon completed"><i class="fas fa-check"></i></div><div class="step-content"><h4 class="step-title">Pagamento Processado</h4><p class="step-time">Hoje, 12:20</p></div></div><div class="step-line completed"></div>
+                        <div class="progress-step"><div class="step-icon active"><i class="fas fa-truck"></i></div><div class="step-content"><h4 class="step-title">Em Rota para Entrega</h4><p class="step-time">Hoje, 13:00</p></div></div><div class="step-line"></div>
+                        <div class="progress-step"><div class="step-icon pending"><i class="fas fa-home"></i></div><div class="step-content"><h4 class="step-title">Entregue</h4><p class="step-time">Pendente</p></div></div>
                     </div>
                 </div>
 
                 <div class="contact-info">
                     <h4 class="contact-title">Informações de Contato</h4>
-                    <div class="contact-item">
-                        <i class="fas fa-user contact-icon"></i>
-                        <span class="contact-text">Carlos Mendes</span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-phone contact-icon"></i>
-                        <span class="contact-text">923000001</span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt contact-icon"></i>
-                        <span class="contact-text">Zona: Luanda Centro</span>
-                    </div>
+                    <div class="contact-item"><i class="fas fa-user contact-icon"></i><span class="contact-text">Carlos Mendes</span></div>
+                    <div class="contact-item"><i class="fas fa-phone contact-icon"></i><span class="contact-text">923000001</span></div>
+                    <div class="contact-item"><i class="fas fa-map-marker-alt contact-icon"></i><span class="contact-text">Zona: Luanda Centro</span></div>
                 </div>
 
                 <div class="action-buttons">
-                    <button class="btn btn-primary" onclick="callDriver()">
-                        <i class="fas fa-phone"></i>Ligar
-                    </button>
-                    <button class="btn btn-secondary" onclick="sendMessage()">
-                        <i class="fas fa-comment"></i>Mensagem
-                    </button>
+                    <button class="btn btn-primary" onclick="callDriver()"><i class="fas fa-phone"></i>Ligar</button>
+                    <button class="btn btn-secondary" onclick="sendMessage()"><i class="fas fa-comment"></i>Mensagem</button>
                 </div>
             </div>
         </div>
 
-        <!-- Deliveries List -->
-        <div class="deliveries-list">
-            <div class="list-header">
-                <h3 class="list-title">Minhas Entregas</h3>
+        <div class="deliveries-list theme-card">
+            <div class="list-header"><h3 class="list-title">Minhas Entregas</h3></div>
+            <div class="delivery-card active" onclick="selectDelivery('TXN002', event)">
+                <div class="card-header"><h4 class="card-title">#TXN002 - Laptop Dell Inspiron</h4><span class="card-status status-active">Em Andamento</span></div>
+                <div class="card-details"><span class="card-info">Carlos Mendes • AOA 5.000</span><span class="card-time">13:00</span></div>
+                <div class="card-progress"><div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div><span class="progress-text">75%</span></div>
             </div>
-            
-            <div class="delivery-card active" onclick="selectDelivery('TXN002')">
-                <div class="card-header">
-                    <h4 class="card-title">#TXN002 - Laptop Dell Inspiron</h4>
-                    <span class="card-status status-active">Em Andamento</span>
-                </div>
-                <div class="card-details">
-                    <span class="card-info">Carlos Mendes • AOA 5.000</span>
-                    <span class="card-time">13:00</span>
-                </div>
-                <div class="card-progress">
-                    <div class="progress-bar">
-                        <div class="progress-fill" style="width: 75%"></div>
-                    </div>
-                    <span class="progress-text">75%</span>
-                </div>
+            <div class="delivery-card" onclick="selectDelivery('TXN004', event)">
+                <div class="card-header"><h4 class="card-title">#TXN004 - iPhone 15 Pro</h4><span class="card-status status-pending">Pendente</span></div>
+                <div class="card-details"><span class="card-info">António Silva • AOA 7.500</span><span class="card-time">14:30</span></div>
+                <div class="card-progress"><div class="progress-bar"><div class="progress-fill" style="width:25%"></div></div><span class="progress-text">25%</span></div>
             </div>
-            
-            <div class="delivery-card" onclick="selectDelivery('TXN004')">
-                <div class="card-header">
-                    <h4 class="card-title">#TXN004 - iPhone 15 Pro</h4>
-                    <span class="card-status status-pending">Pendente</span>
-                </div>
-                <div class="card-details">
-                    <span class="card-info">António Silva • AOA 7.500</span>
-                    <span class="card-time">14:30</span>
-                </div>
-                <div class="card-progress">
-                    <div class="progress-bar">
-                        <div class="progress-fill" style="width: 25%"></div>
-                    </div>
-                    <span class="progress-text">25%</span>
-                </div>
-            </div>
-            
-            <div class="delivery-card" onclick="selectDelivery('TXN001')">
-                <div class="card-header">
-                    <h4 class="card-title">#TXN001 - Telefone Samsung S23</h4>
-                    <span class="card-status status-completed">Concluído</span>
-                </div>
-                <div class="card-details">
-                    <span class="card-info">Carlos Mendes • AOA 5.000</span>
-                    <span class="card-time">14:30</span>
-                </div>
-                <div class="card-progress">
-                    <div class="progress-bar">
-                        <div class="progress-fill" style="width: 100%"></div>
-                    </div>
-                    <span class="progress-text">100%</span>
-                </div>
+            <div class="delivery-card" onclick="selectDelivery('TXN001', event)">
+                <div class="card-header"><h4 class="card-title">#TXN001 - Telefone Samsung S23</h4><span class="card-status status-completed">Concluído</span></div>
+                <div class="card-details"><span class="card-info">Carlos Mendes • AOA 5.000</span><span class="card-time">14:30</span></div>
+                <div class="card-progress"><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div><span class="progress-text">100%</span></div>
             </div>
         </div>
-    </div>
-
-    <!-- Notification -->
-    <div id="notification" class="notification">
-        <div class="notification-header">
-            <div class="notification-icon success">
-                <i class="fas fa-check"></i>
-            </div>
-            <h4 class="notification-title">Atualização de Status</h4>
-        </div>
-        <p class="notification-message">Sua entrega foi atualizada com sucesso!</p>
     </div>
 
     <script>
-        // Simulated real-time updates
         let currentDelivery = 'TXN002';
         let updateInterval;
 
-        function selectDelivery(deliveryId) {
+        function showToast(message, type='info'){
+            const existing = document.querySelector('.toast');
+            if(existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(()=>{toast.style.opacity='0';toast.style.transform='translateY(6px)';setTimeout(()=>toast.remove(),220)},2600);
+        }
+
+        function applyTheme(theme){
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('securepay_theme', theme);
+            document.getElementById('themeLabel').textContent = theme === 'dark' ? 'Claro' : 'Escuro';
+            document.getElementById('themeIcon').className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        function toggleTheme(){
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        }
+
+        function selectDelivery(deliveryId, e) {
             currentDelivery = deliveryId;
             updateDeliveryInfo(deliveryId);
-            
-            // Remove active class from all cards
-            document.querySelectorAll('.delivery-card').forEach(card => {
-                card.classList.remove('active');
-            });
-            
-            // Add active class to selected card
-            event.currentTarget.classList.add('active');
-            
-            showNotification('Entrega selecionada', 'Você está agora acompanhando a entrega ' + deliveryId);
+            document.querySelectorAll('.delivery-card').forEach(card => card.classList.remove('active'));
+            (e?.currentTarget || event.currentTarget).classList.add('active');
+            showToast('Você está agora acompanhando a entrega ' + deliveryId, 'info');
         }
 
         function updateDeliveryInfo(deliveryId) {
             const deliveryData = {
-                'TXN002': {
-                    title: 'Laptop Dell Inspiron',
-                    status: 'Em Andamento',
-                    value: 'AOA 75.000,00',
-                    driver: 'Carlos Mendes',
-                    phone: '923000001',
-                    fee: 'AOA 5.000,00',
-                    estimate: '2-3 horas'
-                },
-                'TXN004': {
-                    title: 'iPhone 15 Pro',
-                    status: 'Pendente',
-                    value: 'AOA 200.000,00',
-                    driver: 'António Silva',
-                    phone: '923000002',
-                    fee: 'AOA 7.500,00',
-                    estimate: '1-2 horas'
-                },
-                'TXN001': {
-                    title: 'Telefone Samsung S23',
-                    status: 'Concluído',
-                    value: 'AOA 150.000,00',
-                    driver: 'Carlos Mendes',
-                    phone: '923000001',
-                    fee: 'AOA 5.000,00',
-                    estimate: 'Concluído'
-                }
+                'TXN002': {title:'Laptop Dell Inspiron',status:'Em Andamento',value:'AOA 75.000,00',driver:'Carlos Mendes',phone:'923000001',fee:'AOA 5.000,00',estimate:'2-3 horas'},
+                'TXN004': {title:'iPhone 15 Pro',status:'Pendente',value:'AOA 200.000,00',driver:'António Silva',phone:'923000002',fee:'AOA 7.500,00',estimate:'1-2 horas'},
+                'TXN001': {title:'Telefone Samsung S23',status:'Concluído',value:'AOA 150.000,00',driver:'Carlos Mendes',phone:'923000001',fee:'AOA 5.000,00',estimate:'Concluído'}
             };
-
             const data = deliveryData[deliveryId];
             if (data) {
                 document.querySelector('.delivery-title').textContent = 'Pedido #' + deliveryId;
                 document.querySelector('.delivery-status').textContent = data.status;
                 document.querySelector('.delivery-status').className = 'delivery-status ' + getStatusClass(data.status);
-                
                 const details = document.querySelectorAll('.detail-value');
-                details[0].textContent = data.title;
-                details[1].textContent = data.value;
-                details[2].textContent = data.driver;
-                details[3].textContent = data.phone;
-                details[4].textContent = data.fee;
-                details[5].textContent = data.estimate;
-                
-                // Update contact info
+                details[0].textContent = data.title; details[1].textContent = data.value; details[2].textContent = data.driver;
+                details[3].textContent = data.phone; details[4].textContent = data.fee; details[5].textContent = data.estimate;
                 const contactTexts = document.querySelectorAll('.contact-text');
-                contactTexts[0].textContent = data.driver;
-                contactTexts[1].textContent = data.phone;
+                contactTexts[0].textContent = data.driver; contactTexts[1].textContent = data.phone;
             }
         }
 
         function getStatusClass(status) {
-            switch(status) {
-                case 'Em Andamento': return 'status-active';
-                case 'Pendente': return 'status-pending';
-                case 'Concluído': return 'status-completed';
-                default: return 'status-pending';
-            }
+            switch(status){case 'Em Andamento': return 'status-active'; case 'Pendente': return 'status-pending'; case 'Concluído': return 'status-completed'; default: return 'status-pending';}
         }
 
-        function callDriver() {
-            showNotification('Ligando...', 'Conectando com o entregador...');
-            setTimeout(() => {
-                showNotification('Chamada', 'Ligação iniciada com Carlos Mendes');
-            }, 1000);
-        }
+        function callDriver(){showToast('Conectando com o entregador...', 'info');setTimeout(()=>showToast('Ligação iniciada com Carlos Mendes','success'),1000);}
+        function sendMessage(){showToast('Abrindo chat com o entregador...', 'info');}
 
-        function sendMessage() {
-            showNotification('Mensagem', 'Abrindo chat com o entregador...');
-        }
-
-        function showNotification(title, message) {
-            const notification = document.getElementById('notification');
-            const titleElement = notification.querySelector('.notification-title');
-            const messageElement = notification.querySelector('.notification-message');
-            
-            titleElement.textContent = title;
-            messageElement.textContent = message;
-            
-            notification.classList.add('show');
-            
-            setTimeout(() => {
-                notification.classList.remove('show');
-            }, 3000);
-        }
-
-        // Simulate real-time updates
         function startRealTimeUpdates() {
             updateInterval = setInterval(() => {
-                // Simulate random status updates
                 const statuses = ['Em Andamento', 'Pendente', 'Concluído'];
                 const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
-                
-                if (Math.random() < 0.1) { // 10% chance of update
+                if (Math.random() < 0.1) {
                     const deliveryCards = document.querySelectorAll('.delivery-card');
                     const randomCard = deliveryCards[Math.floor(Math.random() * deliveryCards.length)];
                     const statusElement = randomCard.querySelector('.card-status');
-                    
                     statusElement.textContent = randomStatus;
                     statusElement.className = 'card-status ' + getStatusClass(randomStatus);
-                    
-                    showNotification('Atualização', 'Status da entrega foi atualizado');
+                    showToast('Status da entrega foi atualizado', 'success');
                 }
-            }, 5000); // Update every 5 seconds
+            }, 5000);
         }
 
-        // Initialize
         document.addEventListener('DOMContentLoaded', function() {
+            applyTheme(localStorage.getItem('securepay_theme') || 'light');
             startRealTimeUpdates();
-            
-            // Simulate map updates
             setInterval(() => {
                 const mapPlaceholder = document.querySelector('.map-placeholder');
-                const messages = [
-                    'Atualizando localização...',
-                    'Entregador em movimento',
-                    'Aproximando do destino',
-                    'Localização atualizada'
-                ];
-                
-                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
-                mapPlaceholder.querySelector('p').textContent = randomMessage;
+                const messages = ['Atualizando localização...','Entregador em movimento','Aproximando do destino','Localização atualizada'];
+                mapPlaceholder.querySelector('p').textContent = messages[Math.floor(Math.random() * messages.length)];
             }, 3000);
+
+            showToast('Painel de acompanhamento pronto.', 'success');
         });
 
-        // Cleanup on page unload
-        window.addEventListener('beforeunload', function() {
-            if (updateInterval) {
-                clearInterval(updateInterval);
-            }
-        });
+        window.addEventListener('beforeunload', function(){ if (updateInterval) clearInterval(updateInterval); });
     </script>
 </body>
-</html> 
+</html>
