@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "buildCommand": "npm install",
+  "devCommand": "npm run dev",
+  "env": {
+    "DB_HOST": "@db_host",
+    "DB_PORT": "@db_port",
+    "DB_NAME": "@db_name",
+    "DB_USER": "@db_user",
+    "DB_PASSWORD": "@db_password",
+    "JWT_SECRET": "@jwt_secret",
+    "CORS_ORIGIN": "@cors_origin",
+    "NODE_ENV": "production"
+  },
+  "public": "public",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "src/app.js"
+    },
+    {
+      "source": "/((?!api).*)",
+      "destination": "public/$1"
+    }
+  ],
+  "functions": {
+    "src/app.js": {
+      "memory": 512,
+      "maxDuration": 30
+    }
+  }
+}

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<![DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -7,16 +7,32 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* Fallback CSS caso Tailwind não carregue */
+        :root {
+            --bg-main: #070b1a;
+            --bg-accent: #111b3a;
+            --card-bg: rgba(17, 27, 58, 0.55);
+            --card-border: rgba(100, 140, 255, 0.28);
+            --text-main: #e7ecff;
+            --text-muted: #99a9d6;
+            --neon-cyan: #22d3ee;
+            --neon-purple: #8b5cf6;
+            --neon-green: #34d399;
+            --danger: #f87171;
+        }
+
         body {
             margin: 0;
             padding: 0;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            background:
+                radial-gradient(1000px 500px at -10% -20%, rgba(34, 211, 238, 0.20), transparent 60%),
+                radial-gradient(900px 500px at 120% 120%, rgba(139, 92, 246, 0.18), transparent 60%),
+                linear-gradient(140deg, var(--bg-main) 0%, var(--bg-accent) 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
+            color: var(--text-main);
         }
         
         .login-container {
@@ -33,12 +49,13 @@
         .logo {
             width: 80px;
             height: 80px;
-            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
             border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 16px;
+            box-shadow: 0 10px 30px rgba(34, 211, 238, 0.3);
         }
         
         .logo i {
@@ -49,18 +66,21 @@
         .title {
             font-size: 32px;
             font-weight: bold;
-            color: #111827;
+            color: var(--text-main);
             margin-bottom: 8px;
         }
         
         .subtitle {
-            color: #6b7280;
+            color: var(--text-muted);
         }
         
         .form-container {
-            background: white;
+            background: var(--card-bg);
             border-radius: 16px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             padding: 32px;
         }
         
@@ -72,28 +92,34 @@
             display: block;
             font-size: 14px;
             font-weight: 500;
-            color: #374151;
+            color: #c5d3ff;
             margin-bottom: 8px;
         }
         
         .form-label i {
             margin-right: 8px;
-            color: #0ea5e9;
+            color: var(--neon-cyan);
         }
         
         .form-input {
             width: 100%;
             padding: 12px 16px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
+            border: 1px solid rgba(120, 154, 255, 0.35);
+            border-radius: 10px;
             font-size: 16px;
-            transition: all 0.2s;
+            transition: all 0.25s ease;
+            background: rgba(10, 16, 34, 0.55);
+            color: var(--text-main);
         }
-        
+
+        .form-input::placeholder {
+            color: #7f90bd;
+        }
+
         .form-input:focus {
             outline: none;
-            border-color: #0ea5e9;
-            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14), 0 0 18px rgba(34, 211, 238, 0.25);
         }
         
         .password-container {
@@ -107,12 +133,12 @@
             transform: translateY(-50%);
             background: none;
             border: none;
-            color: #6b7280;
+            color: #8fa2d6;
             cursor: pointer;
         }
         
         .toggle-password:hover {
-            color: #374151;
+            color: var(--neon-cyan);
         }
         
         .form-options {
@@ -120,6 +146,7 @@
             align-items: center;
             justify-content: space-between;
             margin-bottom: 24px;
+            color: var(--text-muted);
         }
         
         .checkbox-container {
@@ -132,31 +159,32 @@
         }
         
         .forgot-password {
-            color: #0ea5e9;
+            color: var(--neon-cyan);
             text-decoration: none;
             font-weight: 500;
         }
         
         .forgot-password:hover {
-            color: #0284c7;
+            color: #67e8f9;
         }
         
         .login-button {
             width: 100%;
-            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
             color: white;
             padding: 12px 16px;
             border: none;
-            border-radius: 8px;
-            font-weight: 500;
+            border-radius: 10px;
+            font-weight: 600;
             font-size: 16px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 25px rgba(34, 211, 238, 0.22);
         }
         
         .login-button:hover {
-            background: linear-gradient(135deg, #0284c7 0%, #7c3aed 100%);
-            transform: scale(1.02);
+            transform: translateY(-1px) scale(1.01);
+            box-shadow: 0 16px 30px rgba(139, 92, 246, 0.28);
         }
         
         .divider {
@@ -169,12 +197,12 @@
         .divider::after {
             content: '';
             flex: 1;
-            border-top: 1px solid #d1d5db;
+            border-top: 1px solid rgba(136, 161, 232, 0.3);
         }
         
         .divider span {
             padding: 0 16px;
-            color: #6b7280;
+            color: var(--text-muted);
             font-size: 14px;
         }
         
@@ -211,16 +239,17 @@
         .register-link {
             text-align: center;
             margin-top: 24px;
+            color: var(--text-muted);
         }
         
         .register-link a {
-            color: #0ea5e9;
+            color: var(--neon-cyan);
             text-decoration: none;
             font-weight: 500;
         }
         
         .register-link a:hover {
-            color: #0284c7;
+            color: #67e8f9;
         }
         
         .security-info {
@@ -233,7 +262,7 @@
             align-items: center;
             margin: 0 16px;
             font-size: 14px;
-            color: #6b7280;
+            color: var(--text-muted);
         }
         
         .security-item i {
@@ -251,80 +280,40 @@
         .security-item.protection i {
             color: #8b5cf6;
         }
-        
-        .modal {
+
+        .toast-futuristic {
             position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.5);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 50;
+            top: 24px;
+            right: 24px;
+            min-width: 280px;
+            max-width: 420px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: 500;
+            z-index: 9999;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: toastIn 220ms ease;
+            backdrop-filter: blur(8px);
         }
-        
-        .modal.show {
-            display: flex;
+
+        .toast-success {
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.9), rgba(16, 185, 129, 0.9));
         }
-        
-        .modal-content {
-            background: white;
-            border-radius: 8px;
-            padding: 24px;
-            max-width: 400px;
-            width: 100%;
-            margin: 0 16px;
-        }
-        
-        .modal-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-        
-        .modal-icon {
-            width: 40px;
-            height: 40px;
-            background: #fef2f2;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 12px;
-        }
-        
-        .modal-icon i {
-            color: #dc2626;
-        }
-        
-        .modal-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: #111827;
-        }
-        
-        .modal-message {
-            color: #6b7280;
-            margin-bottom: 16px;
-        }
-        
-        .modal-button {
-            width: 100%;
-            background: #dc2626;
-            color: white;
-            padding: 8px 16px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        
-        .modal-button:hover {
-            background: #b91c1c;
+
+        .toast-error {
+            background: linear-gradient(135deg, rgba(248, 113, 113, 0.92), rgba(239, 68, 68, 0.92));
         }
         
         .loading {
             opacity: 0.7;
             pointer-events: none;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
     </style>
     <script>
@@ -353,7 +342,6 @@
 </head>
 <body>
     <div class="login-container">
-        <!-- Logo e Título -->
         <div class="logo-container">
             <div class="logo">
                 <i class="fas fa-shield-alt"></i>
@@ -362,74 +350,42 @@
             <p class="subtitle">Faça login na sua conta</p>
         </div>
 
-        <!-- Formulário de Login -->
         <div class="form-container">
             <form id="loginForm" class="space-y-6">
-                <!-- Email -->
                 <div class="form-group">
                     <label for="email" class="form-label">
                         <i class="fas fa-envelope"></i>Email
                     </label>
-                    <input 
-                        type="email" 
-                        id="email" 
-                        name="email" 
-                        required
-                        class="form-input"
-                        placeholder="seu@email.com"
-                    >
+                    <input type="email" id="email" name="email" required class="form-input" placeholder="seu@email.com">
                 </div>
 
-                <!-- Senha -->
                 <div class="form-group">
                     <label for="password" class="form-label">
                         <i class="fas fa-lock"></i>Senha
                     </label>
                     <div class="password-container">
-                        <input 
-                            type="password" 
-                            id="password" 
-                            name="password" 
-                            required
-                            class="form-input"
-                            placeholder="••••••••"
-                        >
-                        <button 
-                            type="button" 
-                            id="togglePassword"
-                            class="toggle-password"
-                        >
+                        <input type="password" id="password" name="password" required class="form-input" placeholder="••••••••">
+                        <button type="button" id="togglePassword" class="toggle-password">
                             <i class="fas fa-eye"></i>
                         </button>
                     </div>
                 </div>
 
-                <!-- Lembrar de mim e Esqueci a senha -->
                 <div class="form-options">
                     <label class="checkbox-container">
                         <input type="checkbox" id="remember">
                         <span>Lembrar de mim</span>
                     </label>
-                    <a href="#" class="forgot-password">
-                        Esqueci a senha
-                    </a>
+                    <a href="#" class="forgot-password">Esqueci a senha</a>
                 </div>
 
-                <!-- Botão de Login -->
-                <button 
-                    type="submit" 
-                    class="login-button"
-                >
+                <button type="submit" class="login-button">
                     <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i>Entrar
                 </button>
             </form>
 
-            <!-- Divisor -->
-            <div class="divider">
-                <span>ou</span>
-            </div>
+            <div class="divider"><span>ou</span></div>
 
-            <!-- Botões de Login Social -->
             <div>
                 <button class="social-button facebook">
                     <i class="fab fa-facebook-f" style="margin-right: 8px;"></i>Continuar com Facebook
@@ -439,54 +395,22 @@
                 </button>
             </div>
 
-            <!-- Link para Registro -->
             <div class="register-link">
-                <p>
-                    Não tem uma conta? 
-                    <a href="/register">Registre-se aqui</a>
-                </p>
+                <p>Não tem uma conta? <a href="/register">Registre-se aqui</a></p>
             </div>
         </div>
 
-        <!-- Informações de Segurança -->
         <div class="security-info">
-            <div class="security-item ssl">
-                <i class="fas fa-shield-alt"></i>
-                <span>SSL Seguro</span>
-            </div>
-            <div class="security-item twofa">
-                <i class="fas fa-lock"></i>
-                <span>2FA Disponível</span>
-            </div>
-            <div class="security-item protection">
-                <i class="fas fa-user-shield"></i>
-                <span>Proteção de Dados</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal de Erro -->
-    <div id="errorModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="modal-icon">
-                    <i class="fas fa-exclamation-triangle"></i>
-                </div>
-                <h3 class="modal-title">Erro de Login</h3>
-            </div>
-            <p id="errorMessage" class="modal-message">Credenciais inválidas. Tente novamente.</p>
-            <button onclick="closeErrorModal()" class="modal-button">
-                OK
-            </button>
+            <div class="security-item ssl"><i class="fas fa-shield-alt"></i><span>SSL Seguro</span></div>
+            <div class="security-item twofa"><i class="fas fa-lock"></i><span>2FA Disponível</span></div>
+            <div class="security-item protection"><i class="fas fa-user-shield"></i><span>Proteção de Dados</span></div>
         </div>
     </div>
 
     <script>
-        // Toggle password visibility
         document.getElementById('togglePassword').addEventListener('click', function() {
             const passwordInput = document.getElementById('password');
             const icon = this.querySelector('i');
-            
             if (passwordInput.type === 'password') {
                 passwordInput.type = 'text';
                 icon.classList.remove('fa-eye');
@@ -498,62 +422,58 @@
             }
         });
 
-        // Handle form submission
+        function showToast(message, type = 'success') {
+            const existing = document.querySelector('.toast-futuristic');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.className = `toast-futuristic ${type === 'error' ? 'toast-error' : 'toast-success'}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-8px)';
+                setTimeout(() => toast.remove(), 200);
+            }, 2600);
+        }
+
+        function showError(message) {
+            showToast(message, 'error');
+        }
+
         document.getElementById('loginForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
             const remember = document.getElementById('remember').checked;
-            
-            // Show loading state
+
             const submitBtn = this.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerHTML;
             submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right: 8px;"></i>Entrando...';
             submitBtn.disabled = true;
             this.classList.add('loading');
-            
+
             try {
                 const response = await fetch('/api/auth/login', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        email,
-                        password,
-                        remember
-                    })
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password, remember })
                 });
-                
                 const data = await response.json();
-                
+
                 if (data.success) {
-                    // Store token if provided
-                    if (data.token) {
-                        localStorage.setItem('token', data.token);
-                    }
-                    
-                    // Store user info
-                    if (data.user) {
-                        localStorage.setItem('user', JSON.stringify(data.user));
-                    }
-                    
-                    // Redirect based on user role
+                    if (data.token) localStorage.setItem('token', data.token);
+                    if (data.user) localStorage.setItem('user', JSON.stringify(data.user));
+                    showToast('Login realizado com sucesso!', 'success');
+
                     const role = data.user?.role || 'buyer';
-                    switch(role) {
-                        case 'admin':
-                            window.location.href = '/admin';
-                            break;
-                        case 'seller':
-                            window.location.href = '/seller-dashboard';
-                            break;
-                        case 'delivery':
-                            window.location.href = '/delivery-dashboard';
-                            break;
-                        default:
-                            window.location.href = '/dashboard';
-                    }
+                    setTimeout(() => {
+                        switch(role) {
+                            case 'admin': window.location.href = '/admin'; break;
+                            case 'seller': window.location.href = '/seller-dashboard'; break;
+                            case 'delivery': window.location.href = '/delivery-dashboard'; break;
+                            default: window.location.href = '/dashboard';
+                        }
+                    }, 400);
                 } else {
                     showError(data.error || 'Erro ao fazer login');
                 }
@@ -561,25 +481,13 @@
                 console.error('Erro no login:', error);
                 showError('Erro de conexão. Tente novamente.');
             } finally {
-                // Restore button
                 submitBtn.innerHTML = originalText;
                 submitBtn.disabled = false;
                 this.classList.remove('loading');
             }
         });
 
-        function showError(message) {
-            document.getElementById('errorMessage').textContent = message;
-            document.getElementById('errorModal').classList.add('show');
-        }
-
-        function closeErrorModal() {
-            document.getElementById('errorModal').classList.remove('show');
-        }
-
-        // Auto-fill for demo
         document.addEventListener('DOMContentLoaded', function() {
-            // Check if we're in demo mode
             const urlParams = new URLSearchParams(window.location.search);
             if (urlParams.get('demo') === 'true') {
                 document.getElementById('email').value = 'admin@securepay.ao';
@@ -588,4 +496,4 @@
         });
     </script>
 </body>
-</html> 
+</html>
